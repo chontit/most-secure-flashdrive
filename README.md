@@ -125,6 +125,10 @@ Fingerprint: EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
 
 ช่องทางสนับสนุนผู้เขียน (Lightning): `chontit@getalby.com`
 
+<img src="Pix/tip-qr-white.png" width="200" alt="QR Code Lightning Address chontit@getalby.com">
+
+สแกนด้วย Lightning Wallet ใดก็ได้ ⚡
+
 ### สัญญาอนุญาต (License)
 
 © 2026 Chollatis Maneewong — บทความ ภาพประกอบ และหน้าเว็บใน Repository นี้ เผยแพร่ภายใต้สัญญาอนุญาต **[Creative Commons แสดงที่มา-ไม่ใช้เพื่อการค้า-อนุญาตแบบเดียวกัน 4.0 สากล (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.th)**
@@ -252,6 +256,10 @@ Verify with Kleopatra (Windows / Tails) or GPG Suite (macOS): import the public 
 **Chollatis Maneewong — Korat Bitcoiner** · [learning.chontit.win](https://learning.chontit.win/)
 
 Support the author (Lightning): `chontit@getalby.com`
+
+<img src="Pix/tip-qr-white.png" width="200" alt="Lightning Address QR code: chontit@getalby.com">
+
+Scan with any Lightning wallet ⚡
 
 ### License
 
