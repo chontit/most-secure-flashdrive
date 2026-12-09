@@ -17,9 +17,9 @@
 
 ### บทความนี้คืออะไร
 
-คู่มือ E-Learning แบบจับมือทำทีละขั้นตอน สำหรับสร้าง **Flashdrive ที่ปลอดภัยที่สุดเท่าที่ทำได้ด้วยตนเอง** เพื่อใช้สร้าง Seedphrase จาก Entropy ทางกายภาพ (ทอยเหรียญ/ลูกเต๋า) และใช้ Sign Transaction แบบ Offline โดยไม่ต้องเชื่อใจตัวสุ่มของอุปกรณ์ใด ๆ
+คู่มือ E-Learning แบบจับมือทำทีละขั้นตอน สำหรับสร้าง **Flashdrive ที่ปลอดภัยที่สุดเท่าที่ทำได้ด้วยตนเอง** สำหรับสร้าง Seedphrase จาก Entropy ทางกายภาพ (โยนเหรียญ/ทอยลูกเต๋า) และใช้เซ็นธุรกรรม (Sign Transaction) แบบ Offline โดยไม่ต้องเชื่อใจตัวสุ่มของอุปกรณ์ใด ๆ
 
-แนวคิดหลัก : Flashdrive 1 อันแบ่งเป็น 3 ส่วน
+**แนวคิดหลัก:** Flashdrive 1 อัน แบ่งเป็น 3 ส่วน
 
 | ส่วน | หน้าที่ |
 |---|---|
@@ -27,7 +27,7 @@
 | **VAULT** (LUKS + Ext4) | พื้นที่เข้ารหัส เก็บ Sparrow Wallet เครื่องมือ และไฟล์ Wallet |
 | **SHARED** (FAT32) | พื้นที่แลกเปลี่ยนไฟล์ (เช่น PSBT) กับคอมพิวเตอร์หลัก |
 
-การโอนออกใช้ **PSBT** : สร้างธุรกรรมบนคอมพิวเตอร์หลัก (Watch-Only) → Sign บน Tails แบบ Offline → Broadcast บนคอมพิวเตอร์หลัก
+**การโอนออกใช้ PSBT:** สร้างธุรกรรมบนคอมพิวเตอร์หลัก (Watch-Only) → เซ็น (Sign) บน Tails แบบ Offline → ส่งเข้าเครือข่าย (Broadcast) บนคอมพิวเตอร์หลัก
 
 ### ⚠️ คำเตือนก่อนลงมือ
 
@@ -62,9 +62,9 @@
 |---|---|
 | 0 | ภาพรวมแนวคิด (Main Concept) — เลือก 1 ใน 3 แนวทาง |
 | 1 | ทำความเข้าใจพื้นฐาน Multisig |
-| 2 | แนวทางที่ 1 : Hardware Wallet 3 อัน |
-| 3 | แนวทางที่ 2 : แบบผสม Hardware Wallet 2 อัน + Flashdrive |
-| 4 | แนวทางที่ 3 : Flashdrive ล้วน 3 อัน |
+| 2 | แนวทางที่ 1: Hardware Wallet 3 อัน |
+| 3 | แนวทางที่ 2: แบบผสม Hardware Wallet 2 อัน + Flashdrive |
+| 4 | แนวทางที่ 3: Flashdrive ล้วน 3 อัน |
 | 5 | เปรียบเทียบข้อดีข้อเสียของแต่ละแบบ |
 | 6 | คำแนะนำสำคัญและความเสี่ยงของ Multisig (รวมถึงการเก็บ Output Descriptor ให้ปลอดภัย) |
 
@@ -72,8 +72,8 @@
 
 - ทำตามได้ทั้ง Desktop, Tablet และมือถือ พร้อมเมนูด้านข้างเป็นทางลัดไปยังทุกหัวข้อ
 - ติ๊ก **"ทำแล้ว"** ได้ทุกขั้นตอน มีวงแหวนความคืบหน้า และปุ่ม **"ทำต่อจากเดิม"**
-- ความคืบหน้าบันทึกไว้ในเบราว์เซอร์ของผู้อ่านเท่านั้น (localStorage) ไม่มีการส่งข้อมูลออกไปที่ใด
-- ธีมมืด / สว่าง, ปรับขนาดตัวอักษร (A− / A+), คลิกขยายภาพ
+- บันทึกความคืบหน้าไว้ในเบราว์เซอร์ของผู้อ่านเท่านั้น (`localStorage`) ไม่มีการส่งข้อมูลออกไปที่ใด
+- รองรับธีมมืด / สว่าง, ปรับขนาดตัวอักษร (A− / A+) และคลิกขยายภาพได้
 - ปุ่มคัดลอก Fingerprint, ค่า SHA-256 และคำสั่ง
 - PART 2 มีตัวเลือก **"แนวทาง"** (แบบ 1 / 2 / 3) ให้นับความคืบหน้าเฉพาะแนวทางที่ลงมือทำ
 - เมนู **MISSION SERIES** สลับไปมาระหว่าง PART 1 ⇄ PART 2
@@ -81,8 +81,8 @@
 ### โครงสร้างไฟล์
 
 ```
-├── index.html          PART 1 : The Most Secure Flashdrive
-├── multisig.html       PART 2 : Multisig Wallet ด้วย Flashdrive
+├── index.html          PART 1: The Most Secure Flashdrive
+├── multisig.html       PART 2: Multisig Wallet ด้วย Flashdrive
 ├── Pix/                ภาพประกอบของ PART 1 (ตั้งชื่อตามเลขภาพ เช่น 04-02.png = ภาพ 4-2)
 ├── Pix-Multisig/       ภาพประกอบของ PART 2
 └── README.md
@@ -92,50 +92,50 @@
 
 ### วิธีเปิดใช้งาน
 
-- **อ่านออนไลน์ :** [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive/)
-- **เปิดในเครื่อง :** ดาวน์โหลด Repository นี้ (Code ▸ Download ZIP) แตกไฟล์ แล้วดับเบิลคลิก `index.html`
-- **โฮสต์เอง :** คัดลอกไฟล์และโฟลเดอร์ทั้งหมดไปไว้ในโฟลเดอร์เดียวกันบนเว็บเซิร์ฟเวอร์ใดก็ได้ (Apache, Nginx, Docker, GitHub Pages)
+- **อ่านออนไลน์:** [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive/)
+- **เปิดในเครื่อง:** ดาวน์โหลด Repository นี้ (Code ▸ Download ZIP) แตกไฟล์ แล้วดับเบิลคลิก `index.html`
+- **โฮสต์เอง:** คัดลอกไฟล์และโฟลเดอร์ทั้งหมดไปไว้ในโฟลเดอร์เดียวกันบนเว็บเซิร์ฟเวอร์ใดก็ได้ (Apache, Nginx, Docker, GitHub Pages)
 - ฟอนต์ Sarabun และ JetBrains Mono โหลดจาก Google Fonts ถ้าไม่มีอินเทอร์เน็ต หน้าเว็บจะใช้ฟอนต์ของเครื่องแทน และยังใช้งานได้ตามปกติ
 
 ### เครื่องมือที่ใช้ในบทความ
 
 - [Tails OS](https://tails.net/install/) · [Sparrow Wallet](https://sparrowwallet.com/download/) · BlueWallet ([iOS](https://apps.apple.com/us/app/bluewallet-bitcoin-wallet/id1376878040) / [Android](https://play.google.com/store/apps/details?id=io.bluewallet.bluewallet)) · [Rufus](https://rufus.ie/en/#download) / [balenaEtcher](https://etcher.balena.io/)
-- เครื่องมือของผู้เขียน (Open Source) : [bip39-generator](https://github.com/chontit/bip39-generator) · [elias-bip39-generator](https://github.com/chontit/elias-bip39-generator) · [d16-entropy-roller](https://github.com/chontit/d16-entropy-roller) · [passphrase-forge](https://github.com/chontit/passphrase-forge)
-- เครื่องมือทำความเข้าใจเพิ่มเติม : [learning.chontit.win](https://learning.chontit.win/)
+- เครื่องมือของผู้เขียน (Open Source): [bip39-generator](https://github.com/chontit/bip39-generator) · [elias-bip39-generator](https://github.com/chontit/elias-bip39-generator) · [d16-entropy-roller](https://github.com/chontit/d16-entropy-roller) · [passphrase-forge](https://github.com/chontit/passphrase-forge)
+- เครื่องมือทำความเข้าใจเพิ่มเติม: [learning.chontit.win](https://learning.chontit.win/)
 
 ### ตรวจสอบความถูกต้อง (Don't Trust, Verify.)
 
-ไฟล์ใน [Releases](../../releases) ที่แนบ `SHA256SUMS` และ `SHA256SUMS.asc` ลงนามด้วยกุญแจ OpenPGP ของผู้เขียน
+ไฟล์ใน [Releases](https://github.com/chontit/most-secure-flashdrive/releases) ที่แนบ `SHA256SUMS` และ `SHA256SUMS.asc` ลงนามด้วยกุญแจ OpenPGP ของผู้เขียน
 
 ```
 Chollatis Maneewong - Bitcoiner <chon_tit@hotmail.com>
-Fingerprint : EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
+Fingerprint: EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
 ```
 
-ตรวจด้วย Kleopatra (Windows / Tails) หรือ GPG Suite (macOS) : นำเข้ากุญแจสาธารณะ ▸ ตรวจว่า Fingerprint ตรงกับด้านบนทุกตัวอักษร ▸ Decrypt/Verify ไฟล์ `SHA256SUMS.asc` ▸ เทียบค่า SHA-256 ของไฟล์ที่ดาวน์โหลดกับใน `SHA256SUMS`
+ตรวจด้วย Kleopatra (Windows / Tails) หรือ GPG Suite (macOS): นำเข้ากุญแจสาธารณะ ▸ ตรวจว่า Fingerprint ตรงกับด้านบนทุกตัวอักษร ▸ Decrypt/Verify ไฟล์ `SHA256SUMS.asc` ▸ เทียบค่า SHA-256 ของไฟล์ที่ดาวน์โหลดกับใน `SHA256SUMS`
 
 ### บทความต้นฉบับ (ปี 2022)
 
-- [How to Flash Drive Sign Transaction : Highly Secure Device](https://rightshift.to/articles/how-to-flash-drive-sign-transaction-highly-secure-device)
+- [How to Flash Drive Sign Transaction: Highly Secure Device](https://rightshift.to/articles/how-to-flash-drive-sign-transaction-highly-secure-device)
 - [Multisig Wallet](https://rightshift.to/articles/multisig-wallet)
 
 ### ผู้เขียน
 
 **Chollatis Maneewong (ชลธิศ มณีวงษ์) — Korat Bitcoiner** · [learning.chontit.win](https://learning.chontit.win/)
 
-ช่องทางสนับสนุนผู้เขียน (Lightning) : `chontit@getalby.com`
+ช่องทางสนับสนุนผู้เขียน (Lightning): `chontit@getalby.com`
 
 ### สัญญาอนุญาต (License)
 
 © 2026 Chollatis Maneewong — บทความ ภาพประกอบ และหน้าเว็บใน Repository นี้ เผยแพร่ภายใต้สัญญาอนุญาต **[Creative Commons แสดงที่มา-ไม่ใช้เพื่อการค้า-อนุญาตแบบเดียวกัน 4.0 สากล (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.th)**
 
-ท่านสามารถคัดลอก แจกจ่าย แปล และดัดแปลงเนื้อหานี้ได้ ภายใต้เงื่อนไข :
+ท่านสามารถคัดลอก แจกจ่าย แปล และดัดแปลงเนื้อหานี้ได้ ภายใต้เงื่อนไข:
 
 - **แสดงที่มา (BY)** — ต้องให้เครดิตผู้เขียน ใส่ลิงก์ไปยังต้นฉบับและสัญญาอนุญาต และระบุว่ามีการดัดแปลงหรือไม่
 - **ไม่ใช้เพื่อการค้า (NC)** — ห้ามนำไปขาย หรือใช้ในหลักสูตร สินค้า หรือบริการที่เก็บเงิน
-- **อนุญาตแบบเดียวกัน (SA)** — ถ้าแปลหรือดัดแปลง ต้องเผยแพร่ผลงานนั้นภายใต้ CC BY-NC-SA 4.0 เช่นกัน
+- **อนุญาตแบบเดียวกัน (SA)** — หากแปลหรือดัดแปลง ต้องเผยแพร่ผลงานต่อภายใต้สัญญาอนุญาต CC BY-NC-SA 4.0 เช่นกัน
 
-ตัวอย่างการให้เครดิต : *“The Most Secure Flashdrive” โดย Chollatis Maneewong (learning.chontit.win) — CC BY-NC-SA 4.0*
+ตัวอย่างการให้เครดิต: *“The Most Secure Flashdrive” โดย Chollatis Maneewong (learning.chontit.win) — CC BY-NC-SA 4.0*
 
 หากต้องการใช้เพื่อการค้า กรุณาติดต่อผู้เขียน · ซอฟต์แวร์ เครื่องมือ เครื่องหมายการค้า และโลโก้ของผู้อื่นที่อ้างถึงหรือปรากฏในภาพหน้าจอ เป็นของเจ้าของแต่ละราย และไม่อยู่ภายใต้สัญญาอนุญาตนี้ · ข้อความสัญญาอนุญาตฉบับเต็มอยู่ในไฟล์ [`LICENSE`](LICENSE)
 
@@ -145,17 +145,17 @@ Fingerprint : EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
 
 ### What is this?
 
-A hands-on, step-by-step E-Learning guide (in Thai) for building **the most secure flashdrive you can make yourself**: a device for generating a Seedphrase from physical entropy (coin flips / dice) and signing transactions fully offline, without trusting any device's random number generator.
+A hands-on, step-by-step e-learning guide (in Thai) for building **the most secure flashdrive you can make yourself**—a portable offline device for generating a seedphrase from physical entropy (coin flips or dice rolls) and signing transactions without trusting any hardware or software random number generator.
 
-Core idea: one flashdrive, three areas.
+**Core concept:** one flashdrive, three partitions.
 
-| Area | Purpose |
+| Partition | Purpose |
 |---|---|
 | **Tails OS** | Amnesic operating system booted from the flashdrive, used offline |
 | **VAULT** (LUKS + Ext4) | Encrypted storage for Sparrow Wallet, tools and wallet files |
 | **SHARED** (FAT32) | Exchange area for files (e.g. PSBTs) with the everyday computer |
 
-Spending uses **PSBT**: build the transaction on the everyday computer (watch-only) → sign offline on Tails → broadcast from the everyday computer.
+**Spending uses PSBT:** build the transaction on the everyday computer (watch-only) → sign offline on Tails → broadcast from the everyday computer.
 
 ### ⚠️ Read before you start
 
@@ -199,8 +199,8 @@ This material is for educational purposes. Study it and assess the risks yoursel
 ### Page features
 
 - Works on desktop, tablet and mobile, with a sidebar menu linking to every section
-- A **"done"** checkbox on every step, a progress ring and a **"resume"** button
-- Progress is stored only in the reader's own browser (localStorage); nothing is sent anywhere
+- A **"Done"** checkbox on every step, a progress ring, and a **"Resume"** button
+- Progress is stored only in the reader's own browser (`localStorage`); nothing is sent anywhere
 - Dark / light theme, font size (A− / A+), click-to-zoom images
 - Copy buttons for fingerprints, SHA-256 values and commands
 - PART 2 has a **route selector** (1 / 2 / 3) so progress counts only the chosen route
@@ -233,14 +233,14 @@ Each page is a single self-contained HTML file: no server-side code and no build
 
 ### Verify (Don't Trust, Verify.)
 
-Files in [Releases](../../releases) that come with `SHA256SUMS` and `SHA256SUMS.asc` are signed with the author's OpenPGP key:
+Files in [Releases](https://github.com/chontit/most-secure-flashdrive/releases) that come with `SHA256SUMS` and `SHA256SUMS.asc` are signed with the author's OpenPGP key:
 
 ```
 Chollatis Maneewong - Bitcoiner <chon_tit@hotmail.com>
 Fingerprint: EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
 ```
 
-Verify with Kleopatra (Windows / Tails) or GPG Suite (macOS): import the public key ▸ check that the fingerprint matches the one above character for character ▸ Decrypt/Verify `SHA256SUMS.asc` ▸ compare the SHA-256 of your downloaded files with the values in `SHA256SUMS`.
+Verify with Kleopatra (Windows / Tails) or GPG Suite (macOS): import the public key ▸ verify that the fingerprint matches the one above character for character ▸ Decrypt/Verify `SHA256SUMS.asc` ▸ compare the SHA-256 checksums of your downloaded files against `SHA256SUMS`.
 
 ### Original articles (2022)
 
