@@ -6,10 +6,10 @@
 
 **ภาษา / Language:** [ภาษาไทย](#ภาษาไทย) · [English](#english)
 
-| | บทความ / Article | เปิดอ่าน / Read online |
-|---|---|---|
-| 🟧 **PART 1** | The Most Secure Flashdrive สำหรับสร้าง Seedphrase และ Sign Transaction | [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive/) |
-| 🟦 **PART 2** | Multisig Wallet ด้วย Flashdrive (ภาคต่อ) | [learning.chontit.win/flashdrive/multisig.html](https://learning.chontit.win/flashdrive/multisig.html) |
+| | บทความ / Article | เว็บหลัก / Main site | GitHub Pages (สำรอง / Mirror) |
+|---|---|---|---|
+| 🟧 **PART 1** | The Most Secure Flashdrive สำหรับสร้าง Seedphrase และ Sign Transaction | [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive) | [chontit.github.io/most-secure-flashdrive](https://chontit.github.io/most-secure-flashdrive) |
+| 🟦 **PART 2** | Multisig Wallet ด้วย Flashdrive (ภาคต่อ) | [learning.chontit.win/flashdrive/multisig.html](https://learning.chontit.win/flashdrive/multisig.html) | [chontit.github.io/most-secure-flashdrive/multisig.html](https://chontit.github.io/most-secure-flashdrive/multisig.html) |
 
 ---
 
@@ -92,7 +92,7 @@
 
 ### วิธีเปิดใช้งาน
 
-- **อ่านออนไลน์:** [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive/)
+- **อ่านออนไลน์:** เว็บหลัก [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive) · สำรองบน GitHub Pages [chontit.github.io/most-secure-flashdrive](https://chontit.github.io/most-secure-flashdrive) (ทั้งสองเว็บมีเนื้อหาเดียวกัน แต่ความคืบหน้าที่ติ๊กไว้จะแยกกันตามเว็บที่เปิด)
 - **เปิดในเครื่อง:** ดาวน์โหลด Repository นี้ (Code ▸ Download ZIP) แตกไฟล์ แล้วดับเบิลคลิก `index.html`
 - **โฮสต์เอง:** คัดลอกไฟล์และโฟลเดอร์ทั้งหมดไปไว้ในโฟลเดอร์เดียวกันบนเว็บเซิร์ฟเวอร์ใดก็ได้ (Apache, Nginx, Docker, GitHub Pages)
 - ฟอนต์ Sarabun และ JetBrains Mono โหลดจาก Google Fonts ถ้าไม่มีอินเทอร์เน็ต หน้าเว็บจะใช้ฟอนต์ของเครื่องแทน และยังใช้งานได้ตามปกติ
@@ -220,7 +220,7 @@ Each page is a single self-contained HTML file: no server-side code and no build
 
 ### How to use
 
-- **Read online:** [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive/)
+- **Read online:** main site [learning.chontit.win/flashdrive](https://learning.chontit.win/flashdrive) · GitHub Pages mirror [chontit.github.io/most-secure-flashdrive](https://chontit.github.io/most-secure-flashdrive) (same content; ticked progress is saved separately for each site)
 - **Open locally:** download this repository (Code ▸ Download ZIP), extract it and double-click `index.html`
 - **Self-host:** copy all files and folders into one folder on any web server (Apache, Nginx, Docker, GitHub Pages)
 - Fonts (Sarabun, JetBrains Mono) load from Google Fonts; without internet the pages fall back to system fonts and still work normally
