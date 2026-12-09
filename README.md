@@ -103,10 +103,6 @@
 - เครื่องมือของผู้เขียน (Open Source): [bip39-generator](https://github.com/chontit/bip39-generator) · [elias-bip39-generator](https://github.com/chontit/elias-bip39-generator) · [d16-entropy-roller](https://github.com/chontit/d16-entropy-roller) · [passphrase-forge](https://github.com/chontit/passphrase-forge)
 - เครื่องมือทำความเข้าใจเพิ่มเติม: [learning.chontit.win](https://learning.chontit.win/)
 
-### ตรวจสอบความถูกต้อง (Don't Trust, Verify.)
-
-ไฟล์ใน [Releases](https://github.com/chontit/most-secure-flashdrive/releases) ที่แนบ `SHA256SUMS` และ `SHA256SUMS.asc` ลงนามด้วยกุญแจ OpenPGP ของผู้เขียน
-
 ```
 Chollatis Maneewong - Bitcoiner <chon_tit@hotmail.com>
 Fingerprint: EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
@@ -125,7 +121,7 @@ Fingerprint: EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
 
 ช่องทางสนับสนุนผู้เขียน (Lightning): `chontit@getalby.com`
 
-<img src="Pix/tip-qr-white.png" width="200" alt="QR Code Lightning Address chontit@getalby.com">
+<img src="https://learning.chontit.win/flashdrive/Pix/tip-qr.png" width="200" alt="QR Code Lightning Address chontit@getalby.com">
 
 สแกนด้วย Lightning Wallet ใดก็ได้ ⚡
 
@@ -235,10 +231,6 @@ Each page is a single self-contained HTML file: no server-side code and no build
 - The author's open-source tools: [bip39-generator](https://github.com/chontit/bip39-generator) · [elias-bip39-generator](https://github.com/chontit/elias-bip39-generator) · [d16-entropy-roller](https://github.com/chontit/d16-entropy-roller) · [passphrase-forge](https://github.com/chontit/passphrase-forge)
 - Interactive learning tools: [learning.chontit.win](https://learning.chontit.win/)
 
-### Verify (Don't Trust, Verify.)
-
-Files in [Releases](https://github.com/chontit/most-secure-flashdrive/releases) that come with `SHA256SUMS` and `SHA256SUMS.asc` are signed with the author's OpenPGP key:
-
 ```
 Chollatis Maneewong - Bitcoiner <chon_tit@hotmail.com>
 Fingerprint: EEFC F3F0 928D 0199 BA7E  56EC 2DB5 4085 AB23 3A47
@@ -257,7 +249,7 @@ Verify with Kleopatra (Windows / Tails) or GPG Suite (macOS): import the public 
 
 Support the author (Lightning): `chontit@getalby.com`
 
-<img src="Pix/tip-qr-white.png" width="200" alt="Lightning Address QR code: chontit@getalby.com">
+<img src="https://learning.chontit.win/flashdrive/Pix/tip-qr.png" width="200" alt="Lightning Address QR code: chontit@getalby.com">
 
 Scan with any Lightning wallet ⚡
 
