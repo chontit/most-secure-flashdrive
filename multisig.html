@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multisig Wallet ด้วย Flashdrive — ภาคต่อ The Most Secure Flashdrive (ฉบับปรับปรุง 2026)</title>
+<meta name="description" content="E-Learning จับมือทำ Multisig Wallet 2-of-3 ด้วย Hardware Wallet และ Flashdrive (Tails + Sparrow) ภาคต่อของ The Most Secure Flashdrive — Chollatis Bitcoiner">
+<meta name="author" content="Chollatis Maneewong - Korat Bitcoiner">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='14' fill='#050c16' stroke='#3da9ff' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M32 33L16 19M32 33L48 19M32 33L32 50' stroke='#3da9ff' stroke-width='3' stroke-linecap='round' stroke-opacity='.8'/%3E%3Ccircle cx='16' cy='19' r='7' fill='#ffb02e'/%3E%3Ccircle cx='48' cy='19' r='7' fill='#b98cff'/%3E%3Ccircle cx='32' cy='51' r='6' fill='#050c16' stroke='#3ee6a0' stroke-width='3'/%3E%3Ccircle cx='32' cy='33' r='6.5' fill='#3da9ff'/%3E%3Crect x='30.4' y='31' width='3.2' height='5' rx='1' fill='#050c16'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAFJklEQVRYhb1XbUxTVxh+zr23lFJbWvoBgiDIIh8u4AdzTgXEDMeMM8FPZmQbC4lm+zGzP25uS3Sbmm1ZtpmZ8cPMGOIC4gIumxOVOKcuVFEn6kDSCPJRBHrbSrGlvbf37AdrQTtoi9Hn173ve87zPOee93xcgonYTZn8bOS7+8wbJcG9iHAyNQhD8ASgko9C8tm4mNjznC655q8ycmtiPkCeX01numzmA862C8utpoYEt6UdomsYoNKT6IMwLDilFsq0+dRY+GbXjOTs6hH9rL23NxFvwEB+NZ3pGvynrvvnvUscrWfZJ1KcygwnQ2Lxdqe+YOtxd3zq9tubiJfFbsoYYP6xu25PsaO16amJAwAkCU7zFTmrUM3RJKT7LL9+fZHJz0a+s+3C8qcuHgDF/dMHY0f77lQuraHpjLvPvNFqakh4NuJjkLweDJw7kiba+8o4SXAvclvaH2mQFMdi32YVinOiAABnWr3YVetEn80XloBOnYiKlz/GgueKAADXzedw+Ozn4IctgTYPO68y4oi9mCMsqxFdw4GEUk5w7pM4pBrGZ+T1ZdF4aa4MCz6w4qGHTikeLYvBl2+fQLwmJRBbkbMeWSkv4N2DhRgVXAAAYdgKMIyRAQgzcamtzZM/Iu5HqoHFa4vkIUe/JOvVR8T9iNek4MXMksA7lXwgICzzeMMUHTcp+Wz95Dk/jOpZk+biY5ODYkEG7lnFSQmmyvkx8KAnolyQgV+uenB3MLjYegUjLnFrQhroUHKwwRMUv2/vQnP770HxoG/q8lAUfWbDvs0zUJwzNudnbgn43rESsYWrIcYY0d9YFbxFEwJjwVboCsrx1Z0avOKdgflzCoEJq8AjuEMbAIB+uw8VVQ8eE/gOxgIexoJyyNQGuPs7oH1+JQDAfrMJ8vg50GSvAH+lAf2NVbgZ5hkSuqr8oBSD56shDPNIK/8CUbHGQCouby28jiHcq/0I/OUTYVPi/2ogFEY6ryFKbQAA2K+dhP3vUwCAqFg9nB3NkdJF8AX+Q7QuGSBjp3jvb98CALTzSwBCINelwOsYeLoGRvmesQIkDGRK7XiCSvDw3ZHSRW5AcNyHpbEKiSXvIPP92kDc0vhDxKOflgEA6D7+KR52tyK59EMAQE/9fvCXG6ZDNT0DoBS8qR7qjGUAAN5UPy2a6RsAQGQsOAMNPFMhvKP6cUS8DAFAW5SFhU07od9God9GsbBpJ7RFWc/GQExGAuYeKId30ImOHUfRseMovINOzD1QjpiMyC9WDAX1ESb866ChNA9UENFWcQj8yRvgT95AW8UhUEGEoTQvfGXCAKASA8lnlan0YfdTpBng7hyC6Bw/WESnG+7OISjSDGHzyJQaUCrZGFYVd1qZtmDqe9YE+IU4lSIQ41SKgLGwB5KUCYZVXGW4uKQaY9FbdxlZ6OsWAAzVt4DIOGQdroRudS50q3ORdbgSRMZhqL4lbAO6xev65QnpdWxv3R7b7C37lYST5zk7mqNDdRT4EbjaLdCvyYVxw2LoSnIASmHeWQtnS1dY4trcVaKxoPyUqTLuGwIA847RKMVAV5X1wtH1/Weq1JLgDUlCZCyiZ+sAAKP3+LD3AW3uKjG5dFczl5i1wbSFDAR+Tucdo1EqvnfXSE/bG4N/HEkd6bpOxBE7qDS9DWbcKQOZUgNFUiZ0i9f1qzOW/ska098zbSEDmPh37Meyn+g80dZTJrgchSDECJBp75YAQAgRKZVsDKdokSek110qw0UQEij6fwEUI+z2ySkszgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="theme-color" content="#050c16">
+<script>(function(){var t='dark';try{var v=localStorage.getItem('tmsf2026:theme');if(v)t=JSON.parse(v)}catch(e){}if(t!=='light')t='dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<meta property="og:title" content="Multisig Wallet ด้วย Flashdrive — ภาคต่อ The Most Secure Flashdrive (ฉบับปรับปรุง 2026)">
+<meta property="og:image" content="Pix-Multisig/Cover-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050c16; --bg2:#081220; --panel:#0b1727; --panel2:#0f1f34; --line:#17293f; --line2:#24405f;
+  --text:#d6e3f2; --mute:#86a0bd; --dim:#56718f;
+  --or:#3da9ff; --or2:#7cc4ff; --cy:#ffb547; --on-or:#03111f;
+  --ka:#ffb02e; --kb:#b98cff; --kc:#3ee6a0; --grid:rgba(61,169,255,.045); --red:#ff4d5e; --yel:#ffcc33; --grn:#3ddc84; --vio:#9b8cff;
+  --fs:17px; --side:300px; --radius:14px;
+  --sans:'Sarabun','TH SarabunPSK','Leelawadee UI','Tahoma',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Consolas','Menlo',monospace;
+  --strong:#fff; --cy-hi:#ffd48f; --code-bg:rgba(255,181,71,.08); --code-fg:#ffd08a; --code-line:rgba(255,181,71,.22);
+  --side-bg:rgba(6,14,26,.96); --top-bg:rgba(5,12,22,.92); --hero-bg:#03080f; --stripe:rgba(255,255,255,.02); --td1:rgba(11,23,39,.6);
+  --glow1:rgba(61,169,255,.10); --glow2:rgba(255,176,46,.05);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f3f6fb; --bg2:#eaf0f8; --panel:#ffffff; --panel2:#eef3fa; --line:#d6e0ec; --line2:#bfcde0;
+  --text:#152235; --mute:#4f6580; --dim:#7a8ea6;
+  --or:#1a6fd6; --or2:#1257ab; --cy:#a85f00; --on-or:#ffffff;
+  --ka:#b8730a; --kb:#7446d9; --kc:#0e9a63; --grid:rgba(26,111,214,.06); --red:#cf2638; --yel:#9a6f00; --grn:#16884a; --vio:#5b4bc9;
+  --strong:#08121f; --cy-hi:#7a4500; --code-bg:rgba(168,95,0,.07); --code-fg:#8a4e00; --code-line:rgba(168,95,0,.22);
+  --side-bg:rgba(255,255,255,.97); --top-bg:rgba(255,255,255,.92); --hero-bg:#f3f6fb; --stripe:rgba(0,0,0,.03); --td1:#f5f8fc;
+  --glow1:rgba(26,111,214,.07); --glow2:rgba(184,115,10,.05);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);transition:background-color .25s,color .25s;color:var(--text);font-family:var(--sans);line-height:1.8;
+  background-image:radial-gradient(1200px 600px at 110% -10%,var(--glow1),transparent 60%),
+  radial-gradient(900px 500px at -10% 30%,var(--glow2),transparent 60%),
+  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,auto,32px 32px,32px 32px;
+  background-attachment:fixed}
+a{color:var(--cy);text-decoration:none;border-bottom:1px dashed rgba(255,181,71,.35)}
+a:hover{color:var(--cy-hi);border-bottom-color:var(--cy-hi)}
+code{font-family:var(--mono);font-size:.82em;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--code-line);
+  padding:.05em .4em;border-radius:6px;word-break:break-word}
+strong{color:var(--strong);font-weight:600}
+.arr{color:var(--or);font-weight:700;padding:0 .1em}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+
+/* ---------- reading bar ---------- */
+#readbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--or),var(--cy));z-index:60;box-shadow:0 0 10px var(--or)}
+
+/* ---------- sidebar ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--side-bg);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:50;backdrop-filter:blur(8px)}
+.brand{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.brand .b1{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--or)}
+.brand .b2{font-weight:700;font-size:1rem;line-height:1.35;margin-top:4px}
+.brand .b2 span{color:var(--mute);font-weight:400;font-size:.8rem;display:block}
+.hud{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--or) calc(var(--p)*1%),var(--line) 0)}
+.ring::before{content:attr(data-v);width:46px;height:46px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;
+  font-family:var(--mono);font-size:.7rem;color:var(--strong)}
+.hud-t{font-size:.78rem;color:var(--mute);line-height:1.5}
+.hud-t b{color:var(--strong);font-family:var(--mono)}
+.hud-t button{margin-top:6px}
+.toc{flex:1;overflow-y:auto;padding:10px 8px 24px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{border:0;color:var(--mute);display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;line-height:1.4;font-size:.86rem}
+.toc a:hover{background:var(--panel);color:var(--text)}
+.toc .tn{font-family:var(--mono);font-size:.62rem;color:var(--dim);min-width:38px;padding-top:.25em;letter-spacing:.05em}
+.toc .tt{flex:1}
+.toc .tc{font-family:var(--mono);font-size:.62rem;color:var(--dim);padding-top:.25em;white-space:nowrap}
+.toc .tc.full{color:var(--grn)}
+.toc .t2{display:none;margin:0 0 4px 48px;border-left:1px solid var(--line)}
+.toc .t2 a{font-size:.8rem;padding:4px 10px}
+.toc li.active>.t2,.toc li.open>.t2{display:block}
+.toc li.active>a{background:linear-gradient(90deg,rgba(61,169,255,.16),transparent);color:var(--strong);box-shadow:inset 2px 0 0 var(--or)}
+.toc li.active>a .tn{color:var(--or)}
+.toc .t2 a.active{color:var(--cy)}
+.side-foot{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:.8rem;background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:5px 10px;cursor:pointer}
+.btn:hover{border-color:var(--or);color:var(--strong)}
+.btn.danger{color:var(--red);border-color:rgba(255,77,94,.4)}
+.fsz{display:flex;gap:4px}
+.fsz .btn{font-family:var(--mono);padding:4px 9px}
+
+/* ---------- topbar (mobile/tablet) ---------- */
+.top{display:none}
+.scrim{display:none}
+
+/* ---------- main ---------- */
+.main{margin-left:var(--side);min-width:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px}
+
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--hero-bg),var(--bg))}
+.hero-img{display:block;width:min(100%,1400px,calc((100vh - 150px) * 1.7778));height:auto;margin:0 auto;aspect-ratio:2688/1512;object-fit:contain;
+  -webkit-mask-image:linear-gradient(180deg,#000 75%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 75%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.hero-in{position:relative;width:100%;max-width:880px;margin:-40px auto 0;padding:0 28px 40px}
+.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;color:var(--or);display:flex;gap:10px;align-items:center}
+.kicker::before{content:"";width:28px;height:1px;background:var(--or)}
+.hero h1{font-size:clamp(1.55rem,3.6vw,2.4rem);line-height:1.3;margin:.35em 0 .5em;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{font-size:.8rem;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{border:0;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:.95rem}
+.cta .p{background:var(--or);color:var(--on-or);box-shadow:0 6px 24px rgba(61,169,255,.35)}
+.cta .p:hover{background:var(--or2);color:var(--on-or)}
+.cta .s{background:var(--panel);color:var(--text);border:1px solid var(--line2)}
+.cta .s:hover{border-color:var(--cy);color:var(--strong)}
+
+.intro{padding:44px 0 8px}
+.intro p:first-of-type{font-size:1.07rem}
+.intro .go{font-family:var(--mono);color:var(--or);font-size:.95rem;letter-spacing:.04em}
+.intro .go::before{content:"▶ "}
+
+/* parts */
+.part{padding:56px 0 18px;border-top:1px solid var(--line);margin-top:28px}
+.part-h{margin-bottom:22px}
+.part-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--or)}
+.part-h h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.35;margin:.25em 0 .4em}
+.part-h h2 .pn{display:block;font-size:.55em;color:var(--mute);font-weight:500;letter-spacing:.02em}
+.env{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;padding:4px 11px;border-radius:999px;border:1px solid;margin-right:8px}
+.env .dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.env-offline{color:var(--grn);border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.06)}
+.env-online{color:var(--yel);border-color:rgba(255,204,51,.35);background:rgba(255,204,51,.06)}
+.env-mixed{color:var(--vio);border-color:rgba(155,140,255,.35);background:rgba(155,140,255,.06)}
+.part-prog{display:inline-block;font-family:var(--mono);font-size:.7rem;color:var(--mute)}
+.part-prog:empty{display:none}
+.sub{margin-top:34px}
+.sub>h3{font-size:1.18rem;line-height:1.45;margin:0 0 12px;padding-left:12px;border-left:3px solid var(--cy)}
+h4.lbl{font-size:.95rem;margin:22px 0 6px;color:var(--or2);font-weight:600}
+p{margin:.6em 0 .9em}
+ul.bul{padding-left:1.2em;margin:.4em 0 1em}
+ul.bul li{margin:.35em 0;padding-left:.2em}
+ul.bul li::marker{color:var(--or)}
+
+/* steps */
+.step{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
+  margin:20px 0;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2);transition:background .25s}
+.step:target,.step.flash{border-color:var(--or);box-shadow:0 0 0 3px rgba(61,169,255,.18)}
+.step.done{border-color:rgba(61,220,132,.35)}
+.step.done::before{background:var(--grn)}
+.step-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px 0 18px}
+.step-no{font-family:var(--mono);font-weight:700;font-size:1.05rem;color:var(--or);display:flex;align-items:baseline;gap:6px}
+.step-no small{font-size:.58rem;letter-spacing:.18em;color:var(--dim);font-weight:500}
+.step.done .step-no{color:var(--grn)}
+.chip{font-size:.74rem;padding:2px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);color:var(--text)}
+.chip-opt{color:var(--vio);border-color:rgba(155,140,255,.4)}
+.chip-online{color:var(--yel);border-color:rgba(255,204,51,.4)}
+.chip-offline{color:var(--grn);border-color:rgba(61,220,132,.4)}
+.mark{margin-left:auto;display:flex;align-items:center;gap:7px;cursor:pointer;font-size:.8rem;color:var(--mute);user-select:none;padding:4px 2px}
+.mark input,.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;transition:.2s;background:var(--bg)}
+.box::after{content:"";width:10px;height:6px;border:2px solid transparent;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+input:checked+.box{background:var(--grn);border-color:var(--grn)}
+input:checked+.box::after{border-color:#04150b}
+input:focus-visible+.box{outline:2px solid var(--or);outline-offset:2px}
+.mark:hover .box{border-color:var(--grn)}
+.step.done .done-t{color:var(--grn)}
+.step-b{padding:4px 18px 10px 18px}
+.step-b>p:first-child{margin-top:.3em}
+.step-note{font-size:.86rem;color:var(--vio);margin:.4em 0 .2em;padding:6px 10px;border-left:2px solid var(--vio);background:rgba(155,140,255,.06);border-radius:0 8px 8px 0;line-height:1.6}
+
+/* callouts */
+.call{display:flex;gap:12px;padding:12px 16px;border-radius:12px;margin:16px 0;border:1px solid;font-size:.95rem;line-height:1.75}
+.call>div{min-width:0}
+.call-i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.85rem;font-weight:700;margin-top:2px}
+.call-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--cy);margin-bottom:2px}
+.call-note{background:rgba(255,181,71,.05);border-color:rgba(255,181,71,.22)} .call-note .call-i{background:rgba(255,181,71,.15);color:var(--cy)}
+.call-learn{background:linear-gradient(90deg,rgba(255,181,71,.08),rgba(255,181,71,.02));border-color:rgba(255,181,71,.3)} .call-learn .call-i{background:var(--cy);color:#1f1200}
+.call-learn a{font-weight:600}
+.call-warn{background:rgba(255,204,51,.06);border-color:rgba(255,204,51,.3)} .call-warn .call-i{background:rgba(255,204,51,.18);color:var(--yel)}
+.call-danger{background:rgba(255,77,94,.07);border-color:rgba(255,77,94,.38)} .call-danger .call-i{background:rgba(255,77,94,.2);color:var(--red)}
+.call-tip{background:rgba(155,140,255,.06);border-color:rgba(155,140,255,.3)} .call-tip .call-i{background:rgba(155,140,255,.18);color:var(--vio)}
+.call-q{background:var(--panel);border-color:var(--line2)} .call-q .call-i{background:var(--or);color:var(--on-or)}
+.call-sum{background:linear-gradient(120deg,rgba(61,169,255,.1),rgba(61,169,255,.02));border-color:rgba(61,169,255,.4)} .call-sum .call-i{background:var(--or);color:var(--on-or)}
+
+/* figures */
+.fig{margin:16px 0 22px}
+.fig-frame{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2)}
+.fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig .ph{display:none;min-height:180px;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dim);
+  background:repeating-linear-gradient(45deg,transparent 0 12px,var(--stripe) 12px 24px);font-size:.85rem;padding:20px;text-align:center}
+.fig .ph-ico{font-size:1.8rem;color:var(--line2)}
+.fig.missing img{display:none}
+.fig.missing .ph{display:flex}
+.fig.missing .fig-frame{border-style:dashed}
+.fig figcaption{font-size:.84rem;color:var(--mute);padding:8px 2px 0;line-height:1.55}
+.fnum{font-family:var(--mono);font-size:.72rem;color:var(--or);margin-right:8px;white-space:nowrap}
+.step .fig{margin:12px 0 16px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.88rem;line-height:1.6}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--strong);font-weight:600;font-size:.84rem;position:sticky;top:0}
+td:first-child{color:var(--strong);font-weight:600;background:var(--td1)}
+tbody tr:hover td{background:rgba(61,169,255,.04)}
+tbody tr:last-child td{border-bottom:0}
+.drivemap{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--line2);margin:-6px 0 24px;font-size:.82rem;line-height:1.35}
+.dm-seg{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.dm-seg small{color:var(--mute);font-size:.72rem}
+.dm-tails{flex:3;background:rgba(155,140,255,.1);border-right:1px solid var(--line2)}
+.dm-vault{flex:2;background:rgba(61,220,132,.1);border-right:1px solid var(--line2)}
+.dm-shared{flex:3;background:rgba(255,204,51,.08)}
+
+/* lists special */
+.checklist,.roadmap,.aud-list{list-style:none;padding:0;margin:.5em 0 1.2em}
+.checklist li{margin:6px 0}
+.chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;position:relative}
+.chk .box{margin-top:.25em}
+.chk:has(input:checked){border-color:rgba(61,220,132,.35)}
+.chk:has(input:checked) span:last-child{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--dim)}
+.roadmap{display:grid;gap:6px;counter-reset:r}
+.roadmap a{border:0;display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.roadmap a:hover{border-color:var(--or);background:var(--panel2)}
+.roadmap .rn{font-family:var(--mono);font-weight:700;color:var(--or);font-size:.85rem;min-width:24px}
+.roadmap .rt{flex:1;line-height:1.5}
+.roadmap .rs{font-family:var(--mono);font-size:.68rem;color:var(--dim);white-space:nowrap}
+.roadmap .rs.full{color:var(--grn)}
+.aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.aud-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.aud-card.yes{border-top:3px solid var(--grn)}
+.aud-card.no{border-top:3px solid var(--red)}
+.aud-h{font-size:1.02rem;margin:0 0 8px}
+.yes .aud-h{color:var(--grn)} .no .aud-h{color:var(--red)}
+.aud-list li{position:relative;padding-left:22px;margin:.55em 0;font-size:.92rem;line-height:1.7}
+.aud-list li::before{position:absolute;left:0;top:.05em;font-weight:700}
+.yes .aud-list li::before{content:"✓";color:var(--grn)}
+.no .aud-list li::before{content:"✗";color:var(--red)}
+
+/* fingerprint & copy */
+.fp{display:inline-flex;align-items:center;gap:4px;max-width:100%;vertical-align:middle}
+.fp code{color:var(--or2);background:rgba(61,169,255,.08);border-color:rgba(61,169,255,.25)}
+.fp.hash code{font-size:.74em;word-break:break-all}
+.copy{font-size:.8rem;line-height:1;padding:4px 7px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--mute);cursor:pointer}
+.copy:hover{color:var(--strong);border-color:var(--or)}
+.copy.ok{color:var(--grn);border-color:var(--grn)}
+
+hr.div{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:36px 0}
+
+/* author */
+.author{border-top:1px solid var(--line);margin-top:36px;padding:48px 0 30px}
+.author-in{display:grid;grid-template-columns:1fr 200px;gap:28px;align-items:center;background:linear-gradient(135deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.author h3{margin:.2em 0 .3em;font-size:1.25rem}
+.author p{font-size:.92rem;color:var(--text)}
+.tip{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.tip-k{font-size:.8rem;color:var(--mute)}
+.motto{font-family:var(--mono);color:var(--or);letter-spacing:.06em}
+.qr{margin:0}
+.qr .fig-frame{border:0;background:transparent;border-radius:0;overflow:visible}
+.qr img{background:#fff;border-radius:9.5%;box-shadow:0 0 0 1px rgba(255,223,111,.25),0 10px 30px rgba(0,0,0,.35)}
+.qr figcaption{text-align:center;font-size:.78rem;color:var(--mute);padding-top:10px}
+.qr img{cursor:zoom-in}
+footer.foot{text-align:center;font-size:.78rem;color:var(--dim);padding:20px 0 60px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(3,5,8,.94);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:84vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{color:var(--mute);font-size:.88rem;margin:12px 0 0;text-align:center;max-width:900px}
+.lb .x{position:absolute;top:14px;right:16px;font-size:1.3rem}
+.lb img.qr-lb{background:#fff;border-radius:9.5%;width:min(80vh,86vw);height:auto;max-height:none;image-rendering:auto}
+
+#totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);
+  color:var(--or);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:40}
+#totop.on{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--panel2);border:1px solid var(--grn);color:var(--strong);
+  padding:8px 16px;border-radius:10px;font-size:.85rem;opacity:0;transition:.25s;z-index:120;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* ===== Multisig edition: key colours, route picker, pros/cons ===== */
+.kp{display:inline-block;font-family:var(--mono);font-size:.78em;font-weight:700;padding:0 .5em;border-radius:6px;line-height:1.6;white-space:nowrap;border:1px solid;vertical-align:baseline}
+.kp-a{color:var(--ka);border-color:color-mix(in srgb,var(--ka) 45%,transparent);background:color-mix(in srgb,var(--ka) 12%,transparent)}
+.kp-b{color:var(--kb);border-color:color-mix(in srgb,var(--kb) 45%,transparent);background:color-mix(in srgb,var(--kb) 12%,transparent)}
+.kp-c{color:var(--kc);border-color:color-mix(in srgb,var(--kc) 45%,transparent);background:color-mix(in srgb,var(--kc) 12%,transparent)}
+.kt{font-weight:600;white-space:nowrap}.kt-a{color:var(--ka)}.kt-b{color:var(--kb)}.kt-c{color:var(--kc)}
+th .kp{font-size:.85em}
+.chip-key{font-family:var(--mono);font-weight:700}
+.kc-a{color:var(--ka);border-color:color-mix(in srgb,var(--ka) 50%,transparent)}
+.kc-b{color:var(--kb);border-color:color-mix(in srgb,var(--kb) 50%,transparent)}
+.kc-c{color:var(--kc);border-color:color-mix(in srgb,var(--kc) 50%,transparent)}
+.pathtag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;padding:4px 11px;border-radius:999px;margin-right:8px;
+  color:var(--on-or);background:var(--or);font-weight:700;letter-spacing:.04em}
+.toc .tp{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:.6rem;padding:0 6px;border-radius:5px;border:1px solid var(--line2);color:var(--or);vertical-align:middle}
+.toc li.off>a{opacity:.38}
+.toc li.off>a:hover{opacity:.8}
+section.part.off .part-h::after{content:"ไม่ใช่แนวทางที่เลือก — อ่านเพื่อเปรียบเทียบได้";display:block;margin-top:8px;font-size:.8rem;color:var(--dim)}
+.seg{display:flex;gap:3px;margin-top:8px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{flex:1;font-family:var(--mono);font-size:.68rem;padding:4px 0;border:0;border-radius:6px;background:transparent;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--or);color:var(--on-or);font-weight:700}
+.seg button:hover:not([aria-pressed="true"]){color:var(--strong)}
+.hud{flex-wrap:wrap}
+.hud .hud-t{flex:1;min-width:0}
+.hud .seg{width:100%}
+.picker{margin:18px 0 26px;padding:18px;border:1px solid var(--line2);border-radius:16px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--or) 10%,var(--panel)),var(--panel))}
+.picker-h{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.picker-h b{font-size:1.05rem;color:var(--strong)}
+.picker-h small{color:var(--mute);font-size:.8rem}
+.picker-o{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.picker-o button{font-family:var(--sans);text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;cursor:pointer;
+  background:var(--bg2);border:1.5px solid var(--line2);color:var(--text);transition:border-color .2s,transform .2s}
+.picker-o button:hover{border-color:var(--or);transform:translateY(-1px)}
+.picker-o button[aria-pressed="true"]{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 22%,transparent);background:color-mix(in srgb,var(--or) 8%,var(--bg2))}
+.pk-n{font-family:var(--mono);font-weight:700;color:var(--or);font-size:.8rem}
+.pk-n::before{content:"ROUTE 0"}
+.pk-t{font-weight:600;line-height:1.35;color:var(--strong)}
+.pk-k{display:flex;gap:6px}
+.kd{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:.7rem}
+.kd.hw::before{content:"HW";font-family:var(--mono);font-size:.55rem;font-weight:700}
+.kd.fd::before{content:"FD";font-family:var(--mono);font-size:.55rem;font-weight:700}
+.kd:nth-child(1){background:color-mix(in srgb,var(--ka) 20%,transparent);color:var(--ka);border:1px solid var(--ka)}
+.kd:nth-child(2){background:color-mix(in srgb,var(--kb) 20%,transparent);color:var(--kb);border:1px solid var(--kb)}
+.kd:nth-child(3){background:color-mix(in srgb,var(--kc) 20%,transparent);color:var(--kc);border:1px solid var(--kc)}
+.picker-o small{color:var(--mute);font-size:.76rem;line-height:1.4}
+.picker-all{margin-top:10px;font-family:var(--sans);font-size:.8rem;background:none;border:0;color:var(--mute);cursor:pointer;padding:4px 0;text-decoration:underline dotted}
+.picker-all[aria-pressed="true"]{color:var(--or)}
+/* highlight chosen route in tables */
+body[data-path="1"] .tbl-paths tbody tr:nth-child(1) td,
+body[data-path="2"] .tbl-paths tbody tr:nth-child(2) td,
+body[data-path="3"] .tbl-paths tbody tr:nth-child(3) td{background:color-mix(in srgb,var(--or) 12%,transparent)}
+body[data-path="1"] .tbl-paths tbody tr:nth-child(1) td:first-child,
+body[data-path="2"] .tbl-paths tbody tr:nth-child(2) td:first-child,
+body[data-path="3"] .tbl-paths tbody tr:nth-child(3) td:first-child{box-shadow:inset 3px 0 0 var(--or)}
+body[data-path="1"] .tbl-cmp tr>*:nth-child(2),
+body[data-path="2"] .tbl-cmp tr>*:nth-child(3),
+body[data-path="3"] .tbl-cmp tr>*:nth-child(4){background:color-mix(in srgb,var(--or) 11%,transparent)}
+body[data-path="1"] .tbl-cmp th:nth-child(2),
+body[data-path="2"] .tbl-cmp th:nth-child(3),
+body[data-path="3"] .tbl-cmp th:nth-child(4){box-shadow:inset 0 -3px 0 var(--or);color:var(--or)}
+/* pros / cons */
+h4.lbl-pro{color:var(--grn)} h4.lbl-con{color:var(--red)}
+ul.pc{list-style:none;padding:0;margin:.3em 0 1.1em}
+ul.pc li{position:relative;padding:6px 10px 6px 34px;margin:5px 0;border-radius:10px;background:var(--panel);border:1px solid var(--line);line-height:1.65}
+ul.pc li::before{position:absolute;left:11px;top:6px;font-weight:700}
+ul.pros li::before{content:"+";color:var(--grn)} ul.cons li::before{content:"−";color:var(--red)}
+ul.pros li{border-left:3px solid var(--grn)} ul.cons li{border-left:3px solid var(--red)}
+.sequel{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:.82rem;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:4px 12px 4px 6px;background:var(--panel)}
+.sequel b{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--on-or);background:var(--cy);padding:2px 8px;border-radius:999px}
+.sequel a{border:0}
+.brand .back{display:inline-block;margin-top:8px;font-size:.74rem;border:0;color:var(--cy)}
+@media (max-width:720px){
+  .picker-o{grid-template-columns:1fr}
+  .picker-o button{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .picker-o small{width:100%}
+}
+
+
+.call-know{background:linear-gradient(90deg,rgba(255,204,51,.10),rgba(255,204,51,.03));border:1px solid rgba(255,204,51,.45);border-left:4px solid var(--yel)}
+.call-know .call-i{background:rgba(255,204,51,.18);color:var(--yel)}
+.know-t{font-weight:700;color:var(--yel);margin-bottom:4px}
+.know-t strong{color:var(--yel)}
+.call-know p{margin:.5em 0 0}
+h4.stage{display:flex;align-items:center;gap:10px;margin:30px 0 4px;font-size:1.02rem;color:var(--strong)}
+.stage-k{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--or);color:var(--on-or);font-weight:700;font-size:.95rem}
+details.adv{margin:18px 0;border:1px dashed var(--line2);border-radius:12px;background:var(--bg2);padding:0 16px}
+details.adv summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--mute);list-style:none}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--or);transition:transform .2s}
+details.adv[open] summary::before{transform:rotate(90deg)}
+details.adv summary span{font-family:var(--mono);color:var(--or)}
+details.adv summary small{font-weight:400;color:var(--dim)}
+details.adv[open]{padding-bottom:10px}
+.cmd{position:relative;margin:10px 0;border:1px solid var(--line2);border-radius:10px;background:#02070e}
+.cmd pre{margin:0;padding:12px 46px 12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.cmd code{background:none;border:0;padding:0;color:#9fe0ff;font-size:.82rem}
+.cmd .copy{position:absolute;top:8px;right:8px}
+:root[data-theme="light"] .cmd{background:#0b1626}
+
+
+/* series switcher: PART 1 ⇄ PART 2 (relative links → same folder on any server) */
+.series{display:grid;gap:6px;padding:10px 14px 12px;border-bottom:1px solid var(--line)}
+.series-h{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:var(--dim);margin-bottom:2px}
+.sr{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);line-height:1.3;transition:border-color .2s,background .2s}
+.sr:hover{color:var(--strong)}
+.sr-n{flex:none;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.08em;padding:3px 6px;border-radius:6px}
+.sr-t{flex:1;min-width:0;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-go{flex:none;font-size:.75rem;color:var(--dim)}
+.sr-1 .sr-n{background:rgba(247,147,26,.16);color:#f7931a;border:1px solid rgba(247,147,26,.45)}
+.sr-2 .sr-n{background:rgba(61,169,255,.16);color:#3da9ff;border:1px solid rgba(61,169,255,.45)}
+:root[data-theme="light"] .sr-1 .sr-n{color:#b45f06}
+:root[data-theme="light"] .sr-2 .sr-n{color:#1a6fd6}
+.sr-1:hover{border-color:rgba(247,147,26,.6)} .sr-2:hover{border-color:rgba(61,169,255,.6)}
+.sr[aria-current="page"]{cursor:default;background:var(--panel2);border-color:var(--line2)}
+.sr[aria-current="page"] .sr-t{color:var(--strong);font-weight:600}
+.sr[aria-current="page"] .sr-go::before{content:"●";font-size:.7rem;color:var(--or)}
+.sr:not([aria-current]) .sr-go::before{content:"→"}
+
+/* light-theme tweaks */
+:root[data-theme="light"] .step{background:var(--panel);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+:root[data-theme="light"] .side{box-shadow:1px 0 0 var(--line)}
+:root[data-theme="light"] .fig-frame{background:#fff}
+:root[data-theme="light"] .fp code{background:rgba(26,111,214,.08);border-color:rgba(26,111,214,.3)}
+:root[data-theme="light"] .hero-in .kicker,:root[data-theme="light"] .hero h1{text-shadow:none}
+:root[data-theme="light"] #readbar{box-shadow:none}
+:root[data-theme="light"] .hero-in{margin-top:0;padding-top:18px}
+:root[data-theme="light"] .author-in{background:linear-gradient(135deg,#fff,var(--bg2))}
+:root[data-theme="light"] .cta .p{box-shadow:0 6px 18px rgba(26,111,214,.25)}
+.theme-btn{font-family:var(--sans);display:inline-flex;align-items:center;gap:6px}
+.theme-btn .ti::before{content:"☀"}
+:root[data-theme="light"] .theme-btn .ti::before{content:"☾"}
+.top .theme-btn{width:40px;height:40px;justify-content:center;border-radius:10px;font-size:1rem;flex:none;padding:0}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  :root{--side:300px}
+  .top{display:flex;position:sticky;top:0;z-index:45;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));
+    background:var(--top-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .menu{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--strong);font-size:1.1rem;cursor:pointer;flex:none}
+  .top .tt{flex:1;min-width:0;font-size:.85rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .tt small{display:block;font-family:var(--mono);font-size:.6rem;color:var(--or);letter-spacing:.14em}
+  .top .ring{width:40px;height:40px}
+  .top .ring::before{width:31px;height:31px;font-size:.58rem}
+  .side{transform:translateX(-102%);transition:transform .28s ease;width:min(86vw,330px);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  body.nav-open .side{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:49;display:block;opacity:0;pointer-events:none;transition:opacity .28s}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .main{margin-left:0}
+  html{scroll-padding-top:76px}
+}
+@media (max-width:720px){
+  :root{--fs:16px}
+  .wrap,.hero-in{padding-left:16px;padding-right:16px}
+  .hero-in{margin-top:-14px;padding-bottom:30px}
+  .cta a{flex:1 1 auto;justify-content:center}
+  .aud-grid{grid-template-columns:1fr}
+  .author-in{grid-template-columns:1fr;padding:20px}
+  .qr{max-width:220px}
+  .step-h{padding:10px 12px 0 14px}
+  .step-b{padding:2px 14px 8px}
+  .done-t{display:none}
+  .drivemap{flex-direction:column}
+  .dm-tails,.dm-vault{border-right:0;border-bottom:1px solid var(--line2)}
+  /* tables become cards on phones */
+  .tbl-wrap{border:0;overflow:visible}
+  table{min-width:0}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--panel)}
+  td{border-bottom:1px solid var(--line);padding:8px 12px}
+  td:first-child{background:var(--panel2);color:var(--or2)}
+  td:not(:first-child)::before{content:attr(data-h);display:block;font-size:.72rem;color:var(--dim);font-family:var(--sans);font-weight:600}
+  #totop{display:none}
+  .call{padding:11px 12px;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  body{background:#fff;color:#000}
+  .side,.top,.scrim,#totop,#readbar,.mark,.cta{display:none!important}
+  .main{margin:0}
+  .hero-img{display:none}
+  .step,.call,.aud-card,.author-in{background:#fff;border-color:#bbb;break-inside:avoid}
+  strong,.hero h1,td:first-child{color:#000}
+  a{color:#000}
+  code{color:#000;background:#f3f3f3}
+}
+</style>
+</head>
+<body>
+<div id="readbar"></div>
+
+<div class="top">
+  <button class="menu" id="menuBtn" aria-label="เปิดเมนูสารบัญ" aria-controls="side" aria-expanded="false">☰</button>
+  <div class="tt"><small id="topSec">MISSION BRIEF</small>Multisig Wallet · Part 2</div>
+  <button class="btn theme-btn" data-theme-toggle aria-label="สลับธีม มืด/สว่าง"><span class="ti"></span></button>
+  <div class="ring" data-ring data-v="0%" style="--p:0"></div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<aside class="side" id="side">
+  <div class="brand">
+    <div class="b1">CHOLLATIS BITCOINER · E-LEARNING</div>
+    <div class="b2">Multisig Wallet ด้วย Flashdrive<span>ภาคต่อ The Most Secure Flashdrive · 2026</span></div>
+  </div>
+  <nav class="series" aria-label="บทความในชุดนี้">
+    <div class="series-h">MISSION SERIES</div>
+    <a class="sr sr-1" href="index.html"><span class="sr-n">PART 1</span><span class="sr-t">The Most Secure Flashdrive</span><span class="sr-go"></span></a>
+    <a class="sr sr-2" href="multisig.html" aria-current="page"><span class="sr-n">PART 2</span><span class="sr-t">Multisig Wallet ด้วย Flashdrive</span><span class="sr-go"></span></a>
+  </nav>
+  <div class="hud">
+    <div class="ring" data-ring data-v="0%" style="--p:0"></div>
+    <div class="hud-t">ความคืบหน้า <b id="doneN">0</b> / <b id="totN">60</b> ขั้นตอน<br>
+      <button class="btn" id="resumeBtn">▶ ทำต่อจากเดิม</button></div>
+    <div class="seg" role="group" aria-label="แนวทางที่ลงมือทำ"><button data-path-set="0">ทั้งหมด</button><button data-path-set="1">แบบ 1</button><button data-path-set="2">แบบ 2</button><button data-path-set="3">แบบ 3</button></div>
+  </div>
+  <nav class="toc" aria-label="สารบัญบทความ"><ol>
+<li class="t1"><a href="#intro"><span class="tn">INTRO</span><span class="tt">บทนำ: ก้าวต่อจาก Single Signature</span></a></li>
+<li class="t1" data-toc="audience"><a href="#audience"><span class="tn">BRIEF</span><span class="tt">เหมาะ / ไม่เหมาะกับใคร</span><span class="tc" data-count="audience"></span></a>
+<ol class="t2">
+</ol></li>
+<li class="t1" data-toc="part-0"><a href="#part-0"><span class="tn">00</span><span class="tt">ภาพรวมแนวคิด (Main Concept)</span><span class="tc" data-count="part-0"></span></a>
+<ol class="t2">
+</ol></li>
+<li class="t1" data-toc="part-1"><a href="#part-1"><span class="tn">01</span><span class="tt">ทำความเข้าใจพื้นฐาน Multisig</span><span class="tc" data-count="part-1"></span></a>
+<ol class="t2">
+<li><a href="#sec-1-1">1.1 Multisig คืออะไร?</a></li>
+<li><a href="#sec-1-2">1.2 ตัวเลข m-of-n หมายถึงอะไร?</a></li>
+<li><a href="#sec-1-3">1.3 ส่วนประกอบสำคัญที่ต้องรู้จัก</a></li>
+<li><a href="#sec-1-4">1.4 ทำไม Output Descriptor (พิมพ์เขียวของ Wallet) ถึงสำคัญมาก?</a></li>
+<li><a href="#sec-1-5">1.5 เปรียบเทียบ Single Signature กับ Multisig</a></li>
+<li><a href="#sec-1-6">1.6 ซอฟต์แวร์ที่รองรับ Multisig</a></li>
+</ol></li>
+<li class="t1" data-toc="part-2" data-path="1"><a href="#part-2"><span class="tn">02</span><span class="tt">หลักการทำ Multisig อย่างง่ายด้วย Hardware Wallet 3 อัน<span class="tp">แบบ 1</span></span><span class="tc" data-count="part-2"></span></a>
+<ol class="t2">
+<li><a href="#sec-2-1">2.1 Hardware Wallet ที่รองรับ Multisig กับ Sparrow</a></li>
+<li><a href="#sec-2-2">2.2 ขั้นตอนโดยรวม</a></li>
+<li><a href="#sec-2-3">2.3 การสาธิต : Trezor Model One + Trezor Safe 3 + Ledger Nano X</a></li>
+<li><a href="#sec-2-4">2.4 จุดแข็งและจุดอ่อนของแบบ Hardware Wallet 3 อัน</a></li>
+</ol></li>
+<li class="t1" data-toc="part-3" data-path="2"><a href="#part-3"><span class="tn">03</span><span class="tt">แบบผสม Hardware Wallet 2 อัน + Flashdrive<span class="tp">แบบ 2</span></span><span class="tc" data-count="part-3"></span></a>
+<ol class="t2">
+<li><a href="#sec-3-1">3.1 สร้าง Key C บน Flashdrive</a></li>
+<li><a href="#sec-3-2">3.2 Format ทิ้ง เพื่อลบร่องรอยของ Key C (ทางเลือกที่ 1)</a></li>
+<li><a href="#sec-3-3">3.3 สร้าง Multisig Wallet บนคอมพิวเตอร์หลัก</a></li>
+<li><a href="#sec-3-4">3.4 โอนออกด้วย Hardware Wallet A + B</a></li>
+<li><a href="#sec-3-5">3.5 ทางเลือกที่ 2 : เก็บ Key C ไว้ใน Flashdrive เพื่อใช้เซ็น</a></li>
+<li><a href="#sec-3-6">3.6 แผนการเก็บรักษาแบบผสม</a></li>
+<li><a href="#sec-3-7">3.7 จุดแข็งและจุดอ่อนของแบบผสม</a></li>
+</ol></li>
+<li class="t1" data-toc="part-4" data-path="3"><a href="#part-4"><span class="tn">04</span><span class="tt">ลงมือทำแบบ Flashdrive ล้วน 3 อัน<span class="tp">แบบ 3</span></span><span class="tc" data-count="part-4"></span></a>
+<ol class="t2">
+<li><a href="#sec-4-1">4.1 เตรียม Flashdrive 3 อัน</a></li>
+<li><a href="#sec-4-2">4.2 สร้าง Seed และดึง xpub ทีละอัน</a></li>
+<li><a href="#sec-4-3">4.3 สร้าง Multisig Wallet บน Flashdrive ทุกอัน</a></li>
+<li><a href="#sec-4-4">4.4 ตรวจสอบว่าทุกเครื่องเห็น Wallet เดียวกัน</a></li>
+<li><a href="#sec-4-5">4.5 โอนออกด้วย PSBT แบบ 2-of-3</a></li>
+<li><a href="#sec-4-6">4.6 จุดแข็งและจุดอ่อนของแบบ Flashdrive ล้วน 3 อัน</a></li>
+</ol></li>
+<li class="t1" data-toc="part-5"><a href="#part-5"><span class="tn">05</span><span class="tt">เปรียบเทียบข้อดีข้อเสียของแต่ละแบบ</span><span class="tc" data-count="part-5"></span></a>
+<ol class="t2">
+</ol></li>
+<li class="t1" data-toc="part-6"><a href="#part-6"><span class="tn">06</span><span class="tt">คำแนะนำสำคัญและความเสี่ยงของ Multisig</span><span class="tc" data-count="part-6"></span></a>
+<ol class="t2">
+<li><a href="#sec-6-1">6.1 ความเสี่ยงด้านการ Backup และการกู้คืน</a></li>
+<li><a href="#sec-6-2">6.2 ความเสี่ยงด้านการตั้งค่า</a></li>
+<li><a href="#sec-6-3">6.3 ความเสี่ยงด้านการเก็บรักษา</a></li>
+<li><a href="#sec-6-4">6.4 ความเสี่ยงด้านค่าธรรมเนียมและความเป็นส่วนตัว</a></li>
+<li><a href="#sec-6-5">6.5 เมื่อกุญแจดอกใดดอกหนึ่งมีปัญหา</a></li>
+<li><a href="#sec-6-6">6.6 การวางแผนมรดก</a></li>
+<li><a href="#sec-6-7">6.7 เก็บ Output Descriptor ให้ปลอดภัย : PDF ใน VAULT และเข้ารหัสก่อนขึ้น Cloud</a></li>
+</ol></li>
+<li class="t1" data-toc="outro"><a href="#outro"><span class="tn">END</span><span class="tt">บทส่งท้าย</span><span class="tc" data-count="outro"></span></a>
+<ol class="t2">
+</ol></li>
+<li class="t1"><a href="#author"><span class="tn">PILOT</span><span class="tt">ผู้เขียน</span></a></li>
+</ol></nav>
+  <div class="side-foot">
+    <button class="btn theme-btn" data-theme-toggle aria-label="สลับธีม มืด/สว่าง"><span class="ti"></span><span class="tl">ธีมสว่าง</span></button>
+    <div class="fsz" role="group" aria-label="ขนาดตัวอักษร"><button class="btn" data-fs="-1" aria-label="ลดขนาดตัวอักษร">A−</button><button class="btn" data-fs="1" aria-label="เพิ่มขนาดตัวอักษร">A+</button></div>
+    <button class="btn danger" id="resetBtn" title="ล้างความคืบหน้าทั้งหมด" aria-label="ล้างความคืบหน้าทั้งหมด">↺ รีเซ็ต</button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="hero" id="top">
+    <img class="hero-img" id="heroImg" width="2688" height="1512" alt="ภาพปก Multisig Wallet with Flashdrive — Part 2" fetchpriority="high" data-dark="Pix-Multisig/Cover-dark.png" data-light="Pix-Multisig/Cover-bright.png">
+    <script>(function(i){i.src=i.getAttribute(document.documentElement.getAttribute("data-theme")==="light"?"data-light":"data-dark")})(document.getElementById("heroImg"));</script>
+    <noscript><img class="hero-img" src="Pix-Multisig/Cover-dark.png" width="2688" height="1512" alt="ภาพปก Multisig Wallet with Flashdrive — Part 2"></noscript>
+    <div class="hero-in">
+      <div class="sequel"><b>PART 2</b><span>ภาคต่อของ <a href="index.html">The Most Secure Flashdrive</a> — แนะนำให้ทำภาคแรกให้คล่องก่อน</span></div>
+      <div class="kicker">HOW TO · จับมือทำ MULTISIG 2-OF-3</div>
+      <h1>สร้าง <em>Multisig Wallet</em> ด้วย Flashdrive</h1>
+      <div class="chips">
+        <span>📅 ฉบับปรับปรุง 2026</span><span>⏱ ประมาณ 3–5 ชั่วโมง</span><span>🔑 2-of-3 · 3 แนวทาง</span>
+        <span>🧩 7 ส่วน · 60 ขั้นตอน</span><span>🛡 Don't Trust, Verify.</span>
+      </div>
+      <div class="cta"><a class="p" href="#audience">เริ่มบทเรียน ▶</a><a class="s" href="#part-0">เลือกแนวทาง</a><a class="s" href="#" id="resumeHero">ทำต่อจากเดิม</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="intro" id="intro" data-part="intro">
+      <p><strong>สำหรับผู้ที่อยากก้าวต่อจาก Single Signature</strong> หลังจากที่ท่านผู้อ่านได้ทำ <a href="https://learning.chontit.win/flashdrive" target="_blank" rel="noopener">The Most Secure Flashdrive</a> จนสามารถสร้าง Seedphrase จากลูกเต๋า เก็บไฟล์ Wallet ไว้ในไดรฟ์เข้ารหัส และเซ็นธุรกรรมแบบ PSBT ได้ด้วยตนเองแล้ว บทความนี้คือ “ภาคต่อ” ที่ผู้เขียนสัญญาไว้ในส่วนที่ 12 ของบทความแรกครับ นั่นคือการต่อยอดไปเป็น <strong>Multisig Wallet</strong> ซึ่งเป็นวิธีปิดจุดอ่อนที่ใหญ่ที่สุดของ Single Signature ได้อย่างตรงจุด</p>
+<p>ปี 2026 ได้สอนบทเรียนสำคัญให้พวกเราหลายเรื่องครับ ทั้ง<strong>กรณีของ Coldcard</strong> ที่ตัวสุ่มในเฟิร์มแวร์ทำงานผิดพลาดมานานหลายปีจน Seed ถูกไล่เดาได้ และ<strong>กรณีของ Ledger</strong> ที่อุปกรณ์บางล็อตถูกฝังชิปดักจับ Seedphrase ตั้งแต่ก่อนถึงมือผู้ซื้อ ทั้งสองเหตุการณ์มีจุดร่วมเดียวกันคือ “ถ้าเราฝากเงินทั้งหมดไว้กับกุญแจดอกเดียว เมื่อกุญแจดอกนั้นมีปัญหา เงินทั้งหมดก็จะหายไปพร้อมกัน” แต่ถ้า Wallet ของเราเป็น Multisig แบบ 2-of-3 ต่อให้กุญแจดอกใดดอกหนึ่งรั่วไหล ผู้ไม่ประสงค์ดีก็ยังโอนเงินออกไปไม่ได้ครับ</p>
+<p>ในบทความนี้ ผู้เขียนจะปูพื้นฐานของ Multisig อย่างละเอียดก่อน จากนั้นจะพาทำ 3 แนวทาง เรียงจากเข้าใจง่ายไปจนถึงควบคุมได้เองทั้งหมด ได้แก่ Hardware Wallet 3 อัน, แบบผสม Hardware Wallet + Flashdrive และ Flashdrive ล้วน 3 อัน พร้อมตารางเปรียบเทียบและข้อควรระวังสำคัญ เพื่อให้ท่านผู้อ่านเลือกแนวทางที่เหมาะกับตนเองได้ครับ</p>
+<p>อย่างไรก็ดี ผู้เขียนขอเน้นย้ำเหมือนบทความแรกว่า <strong>“บทความนี้อาจจะไม่ได้เหมาะกับทุกคน”</strong> เพราะ Multisig เพิ่มความปลอดภัยได้มากก็จริง แต่ก็เพิ่มความซับซ้อนในการเก็บรักษาและการกู้คืนตามไปด้วย ถ้าเข้าใจผิดเพียงจุดเดียว ก็อาจทำให้เข้าถึงเงินของตนเองไม่ได้เช่นกัน ดังนั้นขอให้อ่านให้เข้าใจทีละส่วน และทดลองกับเงินจำนวนเล็กน้อยก่อนเสมอครับ</p>
+<p class="go">ไปเริ่มต้นกันเลยครับ!</p>
+    </section>
+
+    <section class="part" id="audience" data-part="audience"><header class="part-h"><div class="part-tag">BRIEFING</div><h2>ก่อนขึ้นบิน: บทความนี้เหมาะกับใคร?</h2></header><div class="aud-grid"><div class="aud-card yes"><h2 class="aud-h">✓ บทความนี้เหมาะกับใคร?</h2>
+<ul class="aud-list">
+<li>ผู้ที่ทำ The Most Secure Flashdrive ตามบทความแรกสำเร็จแล้ว และคล่องกับการบูต Tails, ปลดล็อก VAULT และการเซ็น PSBT</li>
+<li>ผู้ที่เก็บบิตคอยน์จำนวนมากพอ จนรู้สึกว่า “Seed ชุดเดียว” เป็นความเสี่ยงที่ไม่อยากรับอีกต่อไป</li>
+<li>ผู้ที่มี Hardware Wallet อยู่แล้ว 1–2 อัน และอยากทำ Multisig โดยใช้ Flashdrive แทนการซื้อเพิ่ม</li>
+<li>ผู้ที่เคยทำตามบทความเก่าของผมเรื่อง “<a href="https://rightshift.to/articles/multisig-wallet" target="_blank" rel="noopener">จับมือทำ “อยากมี Multisig Wallet แบบฟรีๆ และปลอดภัยแน่นอน” ทำอย่างไรดี ?</a>” (ปี 2022) ซึ่งบางขั้นตอนเปลี่ยนไปแล้ว ขอให้ยึดถือขั้นตอนตามบทความนี้เป็นหลัก</li>
+<li>ผู้ที่วางแผนเรื่องมรดก หรืออยากกระจายกุญแจไว้หลายสถานที่</li>
+</ul>
+</div><div class="aud-card no"><h2 class="aud-h">✗ บทความนี้ไม่เหมาะกับใคร?</h2>
+<ul class="aud-list">
+<li>ผู้ที่ยังไม่เคยทำ Single Signature มาก่อน ผู้เขียนแนะนำให้กลับไปทำบทความแรกให้คล่องก่อนครับ</li>
+<li>ผู้ที่มีบิตคอยน์จำนวนไม่มาก Hardware Wallet 1 อันกับ Seedphrase บนแผ่นโลหะดี ๆ ก็เพียงพอแล้ว</li>
+<li>ผู้ที่ไม่สะดวกจะเก็บรักษาข้อมูลหลายชุดในหลายสถานที่ เพราะ Multisig ต้องอาศัยวินัยในการเก็บรักษามากกว่า Single Signature</li>
+<li>ผู้ที่ต้องโอนออกบ่อย ๆ ในชีวิตประจำวัน Multisig เหมาะกับการเก็บระยะยาวมากกว่า</li>
+</ul>
+</div></div>
+</section>
+<section class="part" id="part-0" data-part="part-0"><header class="part-h"><div class="part-tag">PART 00</div><h2><span class="pn">ส่วนที่ 0</span> ภาพรวมแนวคิด (Main Concept)</h2><div class="part-prog" data-prog="part-0"></div></header>
+<p>หัวใจของ Multisig คือการ “แยกกุญแจ” ครับ แทนที่จะมี Seed ชุดเดียวที่ควบคุมเงินทั้งหมด เราจะมี Seed หลายชุด (ในตัวอย่างนี้ 3 ชุด) ที่ถูกสร้างแยกกัน เก็บแยกกัน และไม่เคยมาอยู่รวมกันในอุปกรณ์เดียว จากนั้นนำเฉพาะ “กุญแจสาธารณะ” (xpub) ของแต่ละชุดมาผูกรวมกันเป็น Wallet เดียว โดยกำหนดกติกาว่า <strong>ต้องมีลายเซ็นอย่างน้อย 2 จาก 3 กุญแจ</strong> จึงจะโอนเงินออกได้</p>
+<p>บทความนี้แบ่งการลงมือทำเป็น 3 แนวทาง ดังนี้</p>
+<div class="tbl-wrap"><table class="tbl tbl-paths"><thead><tr><th><strong>แนวทาง</strong></th><th><strong><span class="kp kp-a">Key A</span></strong></th><th><strong><span class="kp kp-b">Key B</span></strong></th><th><strong><span class="kp kp-c">Key C</span> (สำรอง)</strong></th><th><strong>สรุปสั้น ๆ</strong></th></tr></thead><tbody><tr><td data-h="แนวทาง">แบบที่ 1 : Hardware Wallet 3 อัน (ส่วนที่ 2)</td><td data-h="Key A"><span class="kt kt-a">Hardware Wallet A</span></td><td data-h="Key B"><span class="kt kt-b">Hardware Wallet B</span></td><td data-h="Key C (สำรอง)"><span class="kt kt-c">Hardware Wallet C</span></td><td data-h="สรุปสั้น ๆ">ง่ายและสะดวกที่สุด แต่ค่าใช้จ่ายสูง</td></tr><tr><td data-h="แนวทาง">แบบที่ 2 : แบบผสม Hardware Wallet + Flashdrive (ส่วนที่ 3)</td><td data-h="Key A"><span class="kt kt-a">Hardware Wallet A</span></td><td data-h="Key B"><span class="kt kt-b">Hardware Wallet B</span></td><td data-h="Key C (สำรอง)">Flashdrive (Seed สำรองบนแผ่นโลหะแล้ว Format ทิ้ง หรือเก็บไว้ใน VAULT เพื่อใช้เซ็น)</td><td data-h="สรุปสั้น ๆ">สมดุลระหว่างความสะดวก ความปลอดภัย และค่าใช้จ่าย</td></tr><tr><td data-h="แนวทาง">แบบที่ 3 : Flashdrive ล้วน 3 อัน (ส่วนที่ 4)</td><td data-h="Key A"><span class="kt kt-a">Flashdrive A</span></td><td data-h="Key B"><span class="kt kt-b">Flashdrive B</span></td><td data-h="Key C (สำรอง)"><span class="kt kt-c">Flashdrive C</span></td><td data-h="สรุปสั้น ๆ">ควบคุมเองทั้งหมด ค่าใช้จ่ายต่ำที่สุด แต่ยุ่งยากที่สุด</td></tr></tbody></table></div>
+<div class="picker" role="group" aria-label="เลือกแนวทางของคุณ">
+<div class="picker-h"><span class="part-tag">SELECT YOUR ROUTE</span><b>เลือกแนวทางที่จะลงมือทำ</b><small>เมนูและความคืบหน้าจะนับเฉพาะแนวทางที่เลือก รวมกับขั้นตอนที่ใช้ร่วมกันทุกแนวทาง (หัวข้อ 6.7)</small></div>
+<div class="picker-o">
+<button data-path-set="1"><span class="pk-n">1</span><span class="pk-t">Hardware Wallet 3 อัน</span><span class="pk-k"><i class="kd hw"></i><i class="kd hw"></i><i class="kd hw"></i></span><small>ง่ายที่สุด · ค่าใช้จ่ายสูง</small></button>
+<button data-path-set="2"><span class="pk-n">2</span><span class="pk-t">แบบผสม HW + Flashdrive</span><span class="pk-k"><i class="kd hw"></i><i class="kd hw"></i><i class="kd fd"></i></span><small>สมดุลที่สุด</small></button>
+<button data-path-set="3"><span class="pk-n">3</span><span class="pk-t">Flashdrive ล้วน 3 อัน</span><span class="pk-k"><i class="kd fd"></i><i class="kd fd"></i><i class="kd fd"></i></span><small>ควบคุมเองทั้งหมด · ยุ่งยากที่สุด</small></button>
+</div><button class="picker-all" data-path-set="0">แสดงทุกแนวทาง</button></div>
+<div class="call call-note"><span class="call-i">ℹ</span><div>หมายเหตุ : ตัวอย่างในบทความใช้ 3 กุญแจ (2-of-3) เพราะเป็นรูปแบบที่สมดุลที่สุด แต่จริง ๆ แล้วจะใช้กี่อันก็ได้ เช่น 3-of-5 ขั้นตอนทุกอย่างเหมือนเดิม เพียงแค่ทำซ้ำตามจำนวนกุญแจ และปรับค่า Cosigners ใน Sparrow ให้ตรงกัน</div></div>
+<h4 class="lbl">และนี่คือลำดับการเรียนรู้ทั้งหมดของบทความนี้ครับ</h4>
+<ol class="roadmap">
+<li><a href="#part-1"><span class="rn">01</span><span class="rt">ทำความเข้าใจพื้นฐาน Multisig เปรียบเทียบกับ Single Signature และซอฟต์แวร์ที่รองรับ</span><span class="rs" data-prog-mini="part-1"></span></a></li>
+<li><a href="#part-2"><span class="rn">02</span><span class="rt">หลักการทำ Multisig อย่างง่ายด้วย Hardware Wallet 3 อัน</span><span class="rs" data-prog-mini="part-2"></span></a></li>
+<li><a href="#part-3"><span class="rn">03</span><span class="rt">ลงมือทำแบบผสม Hardware Wallet 2 อัน + Flashdrive</span><span class="rs" data-prog-mini="part-3"></span></a></li>
+<li><a href="#part-4"><span class="rn">04</span><span class="rt">ลงมือทำแบบ Flashdrive ล้วน 3 อัน</span><span class="rs" data-prog-mini="part-4"></span></a></li>
+<li><a href="#part-5"><span class="rn">05</span><span class="rt">เปรียบเทียบข้อดีข้อเสียของแต่ละแบบ</span><span class="rs" data-prog-mini="part-5"></span></a></li>
+<li><a href="#part-6"><span class="rn">06</span><span class="rt">คำแนะนำสำคัญและความเสี่ยงของ Multisig</span><span class="rs" data-prog-mini="part-6"></span></a></li>
+</ol>
+<figure class="fig fig-wide"><div class="fig-frame"><img src="Pix-Multisig/00-01.png" alt="แผนภาพภาพรวม: Seed 3 ชุด → xpub 3 ชุด → Multisig Wallet 2-of-3 → Watch-Only → PSBT เซ็น 2 ใน 3" width="1672" height="941" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/00-01.png</code></div></div><figcaption><span class="fnum">ภาพ 0-1</span>แผนภาพภาพรวม: Seed 3 ชุด → xpub 3 ชุด → Multisig Wallet 2-of-3 → Watch-Only → PSBT เซ็น 2 ใน 3</figcaption></figure>
+<h4 class="lbl">สิ่งที่ต้องเตรียม (ขึ้นอยู่กับแนวทางที่เลือก)</h4>
+<ul class="checklist">
+<li><label class="chk"><input type="checkbox" data-key="gear-35"><span class="box"></span><span>Flashdrive ที่ทำตามบทความแรกส่วนที่ 2–6 เรียบร้อยแล้ว (มี Tails OS, VAULT, SHARED, เครื่องมือ HTML และ Sparrow ที่ตรวจสอบแล้ว) แบบที่ 2 ใช้ 1 อัน แบบที่ 3 ใช้ 3 อัน</span></label></li>
+<li><label class="chk"><input type="checkbox" data-key="gear-36"><span class="box"></span><span>Hardware Wallet ที่รองรับ Multisig ร่วมกับ Sparrow เช่น Trezor, Ledger หรือ Blockstream Jade (แบบที่ 1 ใช้ 3 อัน แบบที่ 2 ใช้ 2 อัน) ซื้อจากเว็บไซต์ทางการของผู้ผลิตเท่านั้น</span></label></li>
+<li><label class="chk"><input type="checkbox" data-key="gear-37"><span class="box"></span><span>ลูกเต๋า 16 หน้า หรือลูกเต๋า 6 หน้า หรือเหรียญ</span></label></li>
+<li><label class="chk"><input type="checkbox" data-key="gear-38"><span class="box"></span><span>แผ่นโลหะสำหรับจด Seedphrase ตามจำนวนกุญแจ และกระดาษสำหรับจด Output Descriptor</span></label></li>
+<li><label class="chk"><input type="checkbox" data-key="gear-39"><span class="box"></span><span>คอมพิวเตอร์ของตนเองที่ติดตั้ง Sparrow แบบ Watch-Only ตามบทความแรกส่วนที่ 9</span></label></li>
+<li><label class="chk"><input type="checkbox" data-key="gear-40"><span class="box"></span><span>เวลาประมาณ 3–5 ชั่วโมง ในสถานที่ส่วนตัว ไม่มีกล้องวงจรปิด และวางโทรศัพท์มือถือให้ห่างตัว</span></label></li>
+</ul>
+</section>
+<section class="part" id="part-1" data-part="part-1"><header class="part-h"><div class="part-tag">PART 01</div><h2><span class="pn">ส่วนที่ 1</span> ทำความเข้าใจพื้นฐาน Multisig</h2><div class="part-prog" data-prog="part-1"></div></header>
+<div class="sub" id="sec-1-1"><h3>1.1 Multisig คืออะไร?</h3>
+<p>Multisig Wallet หรือ Multi-Signature Wallet ถ้าให้พูดภาษาชาวบ้านแบบเข้าใจง่าย ๆ คือกระเป๋าที่ต้องใช้กุญแจมากกว่า “หนึ่งดอก” ในการเซ็นธุรกรรม (Sign Transaction) ถ้าเทียบกับระบบธนาคารของโลกเงินเฟียต ก็จะคล้าย ๆ กับการเปิดบัญชีแบบ “บัญชีร่วม” ครับ</p>
+<p>กล่าวคือ ในระบบบัญชีร่วมของธนาคาร ถ้ากำหนดเงื่อนไขไว้ว่า “และ” การถอนเงินจำเป็นต้องไปลงนามด้วยกันทั้ง 2 คน (เทียบได้กับ Multisig 2-of-2) แต่ถ้ากำหนดไว้ว่า “หรือ” ใครคนใดคนหนึ่งก็สามารถไปถอนเงินได้ (เทียบได้กับ Multisig 1-of-2)</p>
+<p>ในโลกของบิตคอยน์นั้น การทำ Multisig ไม่ได้จำเป็นต้องกระจายกุญแจไปให้หลาย ๆ คน แต่ในทางกลับกัน เราคนเดียวสามารถถือกุญแจไว้หลายดอก แล้วนำไปเก็บไว้หลายสถานที่ เพื่อความปลอดภัยของเราเองล้วน ๆ เลยครับ และที่สำคัญ กติกาการเซ็นทั้งหมดถูกบังคับด้วยโปรโตคอลของบิตคอยน์เอง ไม่ต้องเชื่อใจธนาคารหรือบุคคลที่สามใด ๆ</p>
+</div>
+<div class="sub" id="sec-1-2"><h3>1.2 ตัวเลข m-of-n หมายถึงอะไร?</h3>
+<p>Multisig จะเขียนในรูปแบบ <strong>m-of-n</strong> โดย n คือจำนวนกุญแจทั้งหมด และ m คือจำนวนลายเซ็นขั้นต่ำที่ต้องใช้ในการโอนออก ตัวอย่างที่พบบ่อยมีดังนี้</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th><strong>รูปแบบ</strong></th><th><strong>ความหมาย</strong></th><th><strong>ข้อดี</strong></th><th><strong>ข้อควรระวัง</strong></th><th><strong>ความเหมาะสม</strong></th></tr></thead><tbody><tr><td data-h="รูปแบบ">1-of-2</td><td data-h="ความหมาย">มีกุญแจ 2 ดอก ใช้ดอกไหนก็โอนได้</td><td data-h="ข้อดี">ทำ Backup ง่าย</td><td data-h="ข้อควรระวัง">กุญแจหลุดดอกเดียวก็เสียเงินทั้งหมด ปลอดภัยไม่ต่างจาก Single Signature</td><td data-h="ความเหมาะสม">ไม่แนะนำ</td></tr><tr><td data-h="รูปแบบ">2-of-2</td><td data-h="ความหมาย">ต้องใช้กุญแจทั้ง 2 ดอก</td><td data-h="ข้อดี">ป้องกันการขโมยได้ดี</td><td data-h="ข้อควรระวัง">กุญแจหายดอกเดียว เงินจะติดอยู่ตลอดไป</td><td data-h="ความเหมาะสม">ไม่แนะนำสำหรับการเก็บระยะยาว</td></tr><tr><td data-h="รูปแบบ">2-of-3</td><td data-h="ความหมาย">มีกุญแจ 3 ดอก ใช้ 2 ดอกใดก็ได้</td><td data-h="ข้อดี">หลุด 1 ดอกเงินไม่หาย และหาย 1 ดอกก็ยังกู้ได้</td><td data-h="ข้อควรระวัง">ต้องเก็บรักษาข้อมูล 3 ชุดแยกกัน</td><td data-h="ความเหมาะสม"><strong>แนะนำ (ตัวอย่างในบทความนี้)</strong></td></tr><tr><td data-h="รูปแบบ">3-of-5</td><td data-h="ความหมาย">มีกุญแจ 5 ดอก ใช้ 3 ดอกใดก็ได้</td><td data-h="ข้อดี">ทนต่อการหายหรือหลุดได้มากถึง 2 ดอก</td><td data-h="ข้อควรระวัง">ซับซ้อนและใช้ค่าธรรมเนียมสูงขึ้น</td><td data-h="ความเหมาะสม">เหมาะกับเงินก้อนใหญ่มาก องค์กร หรือการวางแผนมรดก</td></tr></tbody></table></div>
+<p>หลักคิดง่าย ๆ คือ <strong>m ต้องมากกว่า 1</strong> (เพื่อป้องกันการขโมย) และ <strong>m ต้องน้อยกว่า n</strong> (เพื่อป้องกันการสูญหาย) ซึ่ง 2-of-3 คือจุดสมดุลที่ทนต่อความผิดพลาดได้ทั้งสองด้าน</p>
+</div>
+<div class="sub" id="sec-1-3"><h3>1.3 ส่วนประกอบสำคัญที่ต้องรู้จัก</h3>
+<p>ก่อนลงมือทำ ผู้เขียนอยากให้ท่านผู้อ่านรู้จักคำศัพท์เหล่านี้ให้แม่นก่อนครับ เพราะจะใช้ตลอดทั้งบทความ</p>
+<ul class="bul">
+<li><strong>Seedphrase (Private Key)</strong> : กุญแจตัวจริงที่ใช้เซ็นธุรกรรม แต่ละ Key มี Seed เป็นของตัวเองแยกกัน 100%</li>
+<li><strong>xpub (Extended Public Key)</strong> : “กุญแจสาธารณะแม่” ที่ใช้คำนวณ Address ได้ แต่ใช้เซ็นโอนเงินไม่ได้ ใน Multisig แต่ละ Key จะส่งออกเฉพาะ xpub ไปผูกรวมกัน ส่วน Seed จะไม่ออกจากอุปกรณ์ของตัวเองเลย</li>
+<li><strong>Master Fingerprint</strong> : รหัส 8 ตัวอักษร (เช่น a1b2c3d4) ที่ใช้ระบุว่า xpub นี้มาจาก Seed ชุดไหน ควรจดไว้คู่กับ Seed ทุกชุด</li>
+<li><strong>Derivation Path</strong> : “ที่อยู่” ของกุญแจในต้นไม้ของ Seed สำหรับ Multisig แบบ Native SegWit ต้องเป็น <strong><code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code></strong> ตามมาตรฐาน BIP48</li>
+<li><strong>Output Descriptor</strong> : ข้อความที่รวม xpub ทุกชุด Master Fingerprint, Derivation Path และกติกา m-of-n ไว้ในที่เดียว ถือเป็น <strong>“พิมพ์เขียว” หรือ “ผังโครงสร้าง” ของ Wallet</strong> ที่จำเป็นต่อการกู้คืน</li>
+<li><strong>Coordinator</strong> : โปรแกรมที่ใช้ผูก xpub เข้าด้วยกัน สร้าง Address และสร้าง PSBT ในบทความนี้ใช้ Sparrow ทั้งหมด</li>
+</ul>
+<p>Derivation Path <strong><code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code></strong> แต่ละตำแหน่งมีความหมายดังนี้</p>
+<ul class="bul">
+<li><strong>48&#x27;</strong> = Purpose สำหรับ Multisig (ถ้าเป็น 84&#x27; คือ Wallet แบบ Single Signature ตามบทความแรก ห้ามนำมาใช้)</li>
+<li><strong>0&#x27;</strong> = Coin Type ของ Bitcoin Mainnet (ถ้าเป็น 1&#x27; คือ Testnet)</li>
+<li><strong>0&#x27;</strong> = Account ลำดับแรก</li>
+<li><strong>2&#x27;</strong> = Script Type แบบ Native SegWit Multisig (P2WSH) (ถ้าเป็น 1&#x27; คือแบบ Nested SegWit หรือ P2SH-P2WSH)</li>
+</ul>
+<p>บางโปรแกรมจะเขียนเป็น <code>m/48h/0h/0h/2h</code> ซึ่งมีความหมายเดียวกันครับ (h กับ &#x27; ใช้แทนกันได้)</p>
+<div class="call call-warn"><span class="call-i">⚠</span><div><strong>ข้อผิดพลาดที่พบบ่อยที่สุด คือการนำ xpub จาก Wallet แบบ Single Signature (<code>m/84&#x27;/0&#x27;/0&#x27;</code>) มาใช้ใน Multisig หรือเลือก Script Type ไม่ตรงกัน ผลคือ Wallet จะสร้าง Address คนละชุด และอาจเซ็นหรือกู้คืนไม่ได้</strong></div></div>
+</div>
+<div class="sub" id="sec-1-4"><h3>1.4 ทำไม Output Descriptor (พิมพ์เขียวของ Wallet) ถึงสำคัญมาก?</h3>
+<p>ถ้าเปรียบ Seed แต่ละชุดเป็นลูกกุญแจ Output Descriptor ก็คือ “พิมพ์เขียว” หรือ “ผังโครงสร้าง” ของตู้เซฟ ที่บอกว่าตู้ใบนี้มีแม่กุญแจกี่ตัว แต่ละตัวเป็นของ Key ไหน และต้องไขพร้อมกันกี่ดอกจึงจะเปิดได้ นี่คือจุดที่ผู้เริ่มต้นเข้าใจผิดมากที่สุดครับ หลายคนคิดว่า “มี Seed 2 ใน 3 ชุดก็กู้ Wallet ได้แล้ว” ซึ่ง<strong>ไม่จริง</strong> เพราะ Address ของ Multisig ถูกคำนวณจาก xpub ของ <strong>ทุก</strong> Key รวมกัน ถ้าเรามี Seed เพียง 2 ชุด แต่ไม่รู้ xpub ของชุดที่ 3 เราจะคำนวณ Address เดิมไม่ได้เลย และหาเงินของตัวเองไม่เจอ</p>
+<p>ดังนั้นการกู้คืน Multisig 2-of-3 ต้องใช้ <strong>Seed 2 ชุด + Output Descriptor</strong> (หรือ xpub ของชุดที่ 3) เสมอ ผู้เขียนจึงแนะนำให้เก็บสำเนา Output Descriptor ไว้คู่กับ Seed <strong>ทุกชุด</strong> ในทุกสถานที่ครับ</p>
+<p>Output Descriptor ใช้โอนเงินออกไม่ได้ จึงไม่อันตรายเท่า Seed แต่ใครได้ไปก็จะเห็นยอดเงินและประวัติธุรกรรมทั้งหมดของเรา (สูญเสียความเป็นส่วนตัว) จึงควรเก็บเป็นความลับในระดับเดียวกับเอกสารทางการเงินครับ</p>
+<p><strong>ความเสี่ยงระยะยาวจาก Quantum Computer</strong> : Address แบบ Multisig (P2WSH) ที่ยังไม่เคยโอนออก จะแสดงบน Blockchain เพียงค่า Hash ของ Script ทำให้ Public Key ของทั้ง 3 Key ยังเป็นความลับ แต่ Output Descriptor มี xpub ครบทุกชุด ซึ่งใช้คำนวณ Public Key ของทุก Address ได้ทั้งหมด ปัจจุบันยังไม่มีใครคำนวณ Private Key ย้อนกลับจาก Public Key ได้ แต่ถ้าวันหนึ่ง Quantum Computer มีพลังมากพอจะทำได้ (ด้วย Shor&#x27;s Algorithm) ผู้ที่ถือ Descriptor ของเราจะคำนวณ Private Key ได้ครบทุก Key โดยไม่ต้องรอให้เราโอนออกก่อน ดังนั้นห้ามปล่อยให้ Output Descriptor หรือ xpub หลุดสู่อินเทอร์เน็ตแบบไม่เข้ารหัสเด็ดขาด (วิธีเก็บอย่างปลอดภัยดูหัวข้อ 6.7)</p>
+</div>
+<div class="sub" id="sec-1-5"><h3>1.5 เปรียบเทียบ Single Signature กับ Multisig</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th><strong>หัวข้อ</strong></th><th><strong>Single Signature</strong></th><th><strong>Multisig 2-of-3</strong></th></tr></thead><tbody><tr><td data-h="หัวข้อ">จุดล้มเหลวเพียงจุดเดียว (Single Point of Failure)</td><td data-h="Single Signature">มี Seed หลุดชุดเดียว เงินหายทั้งหมด</td><td data-h="Multisig 2-of-3">ไม่มี ต้องหลุดพร้อมกัน 2 ชุด พร้อม Wallet Descriptor จึงจะเสียเงิน</td></tr><tr><td data-h="หัวข้อ">Seed หรืออุปกรณ์สูญหาย</td><td data-h="Single Signature">ต้องมี Seed สำรองที่สมบูรณ์ ถ้าหายก็จบ</td><td data-h="Multisig 2-of-3">หายได้ 1 ชุด ยังกู้คืนได้ด้วย 2 ชุดที่เหลือ</td></tr><tr><td data-h="หัวข้อ">ความเสี่ยงจากผู้ผลิต (เช่น ตัวสุ่มผิดพลาด, Supply Chain)</td><td data-h="Single Signature">เสี่ยงเต็ม ๆ เพราะพึ่งพาผู้ผลิตรายเดียว</td><td data-h="Multisig 2-of-3">กระจายความเสี่ยงได้ด้วยการใช้ต่างยี่ห้อหรือต่างเทคโนโลยี</td></tr><tr><td data-h="หัวข้อ">การถูกบังคับข่มขู่ ($5 Wrench Attack)</td><td data-h="Single Signature">ผู้ร้ายบังคับเอากุญแจดอกเดียวก็พอ</td><td data-h="Multisig 2-of-3">กุญแจเก็บคนละสถานที่ ไม่สามารถโอนได้ทันที</td></tr><tr><td data-h="หัวข้อ">ข้อมูลที่ต้อง Backup</td><td data-h="Single Signature">Seed 1 ชุด (+ Passphrase ถ้ามี)</td><td data-h="Multisig 2-of-3">Seed 3 ชุด + Output Descriptor</td></tr><tr><td data-h="หัวข้อ">ความยากในการตั้งค่าและโอนออก</td><td data-h="Single Signature">ง่าย</td><td data-h="Multisig 2-of-3">ซับซ้อน ต้องเซ็นด้วยอุปกรณ์ 2 ชิ้น</td></tr><tr><td data-h="หัวข้อ">ค่าธรรมเนียมต่อธุรกรรม</td><td data-h="Single Signature">ต่ำ</td><td data-h="Multisig 2-of-3">สูงกว่า (ข้อมูลต่อ Input ใหญ่กว่าประมาณ 1.5 เท่า)</td></tr><tr><td data-h="หัวข้อ">ความเป็นส่วนตัวบน Blockchain</td><td data-h="Single Signature">ธุรกรรมกลมกลืนกับผู้ใช้ทั่วไป</td><td data-h="Multisig 2-of-3">เมื่อโอนออก คนภายนอกจะรู้ว่าเป็น Multisig</td></tr><tr><td data-h="หัวข้อ">การรองรับของ Wallet อื่น ๆ</td><td data-h="Single Signature">รองรับเกือบทุก Wallet</td><td data-h="Multisig 2-of-3">รองรับเฉพาะ Wallet ที่มีฟังก์ชัน Multisig (ดูรายชื่อในหัวข้อ 1.6)</td></tr><tr><td data-h="หัวข้อ">การวางแผนมรดก</td><td data-h="Single Signature">ทายาทได้ Seed ก็ได้ทั้งหมด (เสี่ยงทั้งก่อนและหลัง)</td><td data-h="Multisig 2-of-3">แบ่งกุญแจให้หลายฝ่ายถือได้ ไม่มีใครถือครองได้ฝ่ายเดียว</td></tr></tbody></table></div>
+<div class="call call-sum"><span class="call-i">✈</span><div><strong>สรุปจากผู้เขียน</strong> : Multisig ไม่ได้ “ดีกว่า” Single Signature ในทุกด้านครับ มันแลกความสะดวกกับความปลอดภัย ถ้าเงินที่เก็บมีมูลค่าสูงจนการสูญเสียจะกระทบชีวิตอย่างรุนแรง Multisig คุ้มค่ากับความยุ่งยากที่เพิ่มขึ้นแน่นอน แต่ถ้าเป็นเงินใช้จ่ายระยะสั้น Single Signature ยังเหมาะสมกว่า</div></div>
+</div>
+<div class="sub" id="sec-1-6"><h3>1.6 ซอฟต์แวร์ที่รองรับ Multisig</h3>
+<p>โปรแกรมที่ใช้สร้างและจัดการ Multisig (Coordinator) มีให้เลือกหลายตัวครับ ถ้าใช้ Multisig แบบ Native SegWit (P2WSH) ตามมาตรฐาน Output Descriptor เหมือนกัน ก็สามารถนำ Wallet ที่สร้างจากโปรแกรมหนึ่งไปเปิดในอีกโปรแกรมหนึ่งได้ (ยกเว้นรูปแบบพิเศษ เช่น Miniscript ของ Liana หรือ Taproot Multisig ของ Nunchuk ที่ต้องใช้โปรแกรมที่รองรับรูปแบบนั้นโดยเฉพาะ) บทความนี้ใช้ Sparrow เป็นหลัก เพราะทำงานบน Tails แบบ Offline ได้ และรองรับ Hardware Wallet แทบทุกยี่ห้อ</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th><strong>โปรแกรม</strong></th><th><strong>แพลตฟอร์ม</strong></th><th><strong>จุดเด่น</strong></th><th><strong>จุดด้อย</strong></th></tr></thead><tbody><tr><td data-h="โปรแกรม">Sparrow Wallet</td><td data-h="แพลตฟอร์ม">Desktop (Windows, macOS, Linux)</td><td data-h="จุดเด่น">หน้าจอแสดงรายละเอียดธุรกรรมชัดเจน รองรับ Hardware Wallet ทั้งแบบสาย USB, microSD และ QR Code ใช้งานบน Tails แบบ Offline ได้ และเชื่อมต่อ Node ของตนเองได้</td><td data-h="จุดด้อย">ไม่มีแอปมือถือ ยังไม่รองรับ Taproot Multisig (MuSig2) และมีเมนูจำนวนมากซึ่งอาจทำให้มือใหม่สับสน</td></tr><tr><td data-h="โปรแกรม">Electrum</td><td data-h="แพลตฟอร์ม">Desktop (Windows, macOS, Linux) และ Android</td><td data-h="จุดเด่น">รองรับ Multisig มาตั้งแต่ปี 2014 จึงมีประวัติการใช้งานยาวนานที่สุด โปรแกรมมีขนาดเล็ก และรองรับการนำเข้า xpub จาก Hardware Wallet</td><td data-h="จุดด้อย">หน้าจอค่อนข้างเก่าและเข้าใจยากสำหรับมือใหม่ ค่าเริ่มต้นใช้ Seed รูปแบบของ Electrum เอง (ต้องเลือกนำเข้าแบบ BIP39 เอง) และต้องเชื่อมต่อ Electrum Server</td></tr><tr><td data-h="โปรแกรม">Nunchuk</td><td data-h="แพลตฟอร์ม">iOS, Android, Desktop</td><td data-h="จุดเด่น">ใช้งานบนมือถือได้สะดวก รองรับ TAPSIGNER ผ่าน NFC รองรับ Taproot Multisig (MuSig2) ที่ช่วยลดค่าธรรมเนียมและทำให้ธุรกรรมดูเหมือน Single Signature และไม่ต้องยืนยันตัวตน (No KYC)</td><td data-h="จุดด้อย">บริการเสริมบางอย่าง (เช่น กุญแจช่วยเหลือและการวางแผนมรดก) มีค่าใช้จ่าย และ Taproot Multisig ยังมีโปรแกรมอื่นที่รองรับน้อย</td></tr><tr><td data-h="โปรแกรม">BlueWallet</td><td data-h="แพลตฟอร์ม">iOS, Android</td><td data-h="จุดเด่น">สร้าง Multisig Vault บนมือถือได้ (ค่าเริ่มต้น 2-of-3) ทำงานร่วมกับ Wallet อื่นที่รองรับ PSBT เช่น Electrum, Specter และ Coldcard และเหมาะใช้เป็น Watch-Only สำหรับดูยอดและรับเงิน</td><td data-h="จุดด้อย">ถ้าสร้าง Seed ไว้ในแอปมือถือ กุญแจนั้นจะอยู่บนอุปกรณ์ที่ต่ออินเทอร์เน็ต จึงควรใช้คู่กับ Hardware Wallet หรือ Flashdrive</td></tr><tr><td data-h="โปรแกรม">Specter Desktop</td><td data-h="แพลตฟอร์ม">Desktop (Windows, macOS, Linux) หรือติดตั้งบนเซิร์ฟเวอร์ของตนเอง</td><td data-h="จุดเด่น">ออกแบบมาเพื่อ Multisig ร่วมกับ Hardware Wallet แบบ Airgapped โดยเฉพาะ ทำงานบน Bitcoin Core ของตนเอง และยังออกเวอร์ชันใหม่อย่างต่อเนื่อง</td><td data-h="จุดด้อย">ต้องมี Bitcoin Core Node ของตนเอง การติดตั้งและตั้งค่ายุ่งยากกว่าโปรแกรมอื่น</td></tr><tr><td data-h="โปรแกรม">Caravan (Unchained)</td><td data-h="แพลตฟอร์ม">Web Browser (ไฟล์ HTML/JavaScript รันในเครื่องตนเองได้)</td><td data-h="จุดเด่น">เป็นแบบ Stateless ไม่เก็บข้อมูลใด ๆ เหมาะสำหรับตรวจสอบ Address และใช้กู้คืน Wallet อย่างอิสระ รองรับได้สูงสุด 7-of-N และทำงานกับ Hardware Wallet ที่สร้าง PSBT ได้</td><td data-h="จุดด้อย">ต้องเก็บไฟล์ตั้งค่า Wallet เองและโหลดใหม่ทุกครั้งที่ใช้ ฟังก์ชันอำนวยความสะดวกน้อยกว่าโปรแกรมอื่น</td></tr><tr><td data-h="โปรแกรม">Bitcoin Keeper</td><td data-h="แพลตฟอร์ม">iOS, Android (มีแอปเสริมบน Desktop)</td><td data-h="จุดเด่น">Open Source รองรับ m-of-n ตามต้องการ ส่ง PSBT ระหว่างผู้ร่วมเซ็นได้ในตัว และมีเครื่องมือวางแผนมรดก</td><td data-h="จุดด้อย">เครื่องมือวางแผนมรดกและบริการเสริมบางส่วนต้องสมัครสมาชิกแบบเสียเงิน</td></tr><tr><td data-h="โปรแกรม">Bitcoin Safe</td><td data-h="แพลตฟอร์ม">Desktop (Windows, macOS, Linux)</td><td data-h="จุดเด่น">มีตัวช่วยตั้งค่า (Setup Wizard) Multisig ที่เข้าใจง่าย มีโหมดทดลองบน Testnet และส่ง PSBT พร้อมแชตเข้ารหัสระหว่างผู้ร่วมเซ็นผ่าน Nostr</td><td data-h="จุดด้อย">เป็นโปรแกรมที่ค่อนข้างใหม่ ผ่านการใช้งานจริงน้อยกว่าโปรแกรมรุ่นเก่า</td></tr><tr><td data-h="โปรแกรม">Liana</td><td data-h="แพลตฟอร์ม">Desktop (Windows, macOS, Linux)</td><td data-h="จุดเด่น">ใช้ Miniscript สร้างกุญแจสำรองที่ใช้ได้เมื่อเวลาผ่านไป (Timelock) เหมาะกับการวางแผนมรดก กุญแจสำรอง และ Multisig ที่ลดหรือเพิ่มจำนวนลายเซ็นตามเวลา</td><td data-h="จุดด้อย">ต้องโอนเงินให้ตัวเองเป็นระยะเพื่อรีเซ็ต Timelock และเป็น Wallet รูปแบบเฉพาะ ต้องกู้คืนด้วยโปรแกรมที่รองรับ Miniscript</td></tr><tr><td data-h="โปรแกรม">Bitcoin Core</td><td data-h="แพลตฟอร์ม">Desktop (Full Node)</td><td data-h="จุดเด่น">เป็นซอฟต์แวร์อ้างอิงของ Bitcoin รองรับ Multisig ผ่าน Output Descriptor และตรวจสอบทุกอย่างด้วย Node ของตนเอง</td><td data-h="จุดด้อย">ไม่มีหน้าจอช่วยตั้งค่า Multisig แบบทีละขั้นตอน ต้องใช้คำสั่ง (Command) เป็นหลัก</td></tr></tbody></table></div>
+<p><strong>บริการ Multisig แบบมีผู้ช่วย (Collaborative Custody)</strong> เช่น Unchained และ Casa จะถือกุญแจ 1 ดอกไว้ช่วยเซ็นหรือช่วยกู้คืน จุดแข็งคือมีผู้เชี่ยวชาญช่วยดูแลและวางแผนมรดกให้ จุดอ่อนคือมีค่าบริการรายปี บางบริการต้องยืนยันตัวตน (KYC) และต้องไว้ใจผู้ให้บริการในระดับหนึ่ง บทความนี้จึงไม่ได้ลงรายละเอียด ส่วนแอปของผู้ผลิต Hardware Wallet บางราย เช่น BitBoxApp ไม่มีหน้าจอสร้าง Multisig ในตัว จึงต้องใช้ร่วมกับโปรแกรมในตารางด้านบน เช่น Sparrow, Electrum หรือ Nunchuk</p>
+</div>
+</section>
+<section class="part" id="part-2" data-part="part-2" data-path="1"><header class="part-h"><div class="part-tag">PART 02</div><h2><span class="pn">ส่วนที่ 2</span> หลักการทำ Multisig อย่างง่ายด้วย Hardware Wallet 3 อัน</h2><div class="pathtag">แนวทาง 1 / 3</div><div class="env env-online"><span class="dot"></span>คอมพิวเตอร์หลัก + Hardware Wallet ×3</div><div class="part-prog" data-prog="part-2"></div></header>
+<p>แบบนี้เป็นวิธีที่ง่ายและเป็นที่นิยมที่สุดครับ เหมาะสำหรับการทำความเข้าใจกระบวนการ Multisig ทั้งหมด เพราะกุญแจทุกดอกอยู่ในอุปกรณ์ที่มีหน้าจอยืนยันของตัวเอง และทำทุกอย่างบนคอมพิวเตอร์หลักได้เลยโดยไม่ต้องบูต Tails หลักการมีเพียงว่า เราใช้ Hardware Wallet 3 อัน แต่ละอันถือกุญแจ 1 ดอก ดังนี้</p>
+<ul class="bul">
+<li><strong><span class="kp kp-a">Key A</span> : <span class="kt kt-a">Hardware Wallet A</span></strong></li>
+<li><strong><span class="kp kp-b">Key B</span> : <span class="kt kt-b">Hardware Wallet B</span></strong></li>
+<li><strong><span class="kp kp-c">Key C</span> : <span class="kt kt-c">Hardware Wallet C</span></strong></li>
+</ul>
+<p>จากนั้นนำ xpub ของทั้ง 3 อันมารวมกันเป็น Wallet แบบ 2-of-3 ใน Sparrow เวลาโอนออกก็ใช้ Hardware Wallet อันใดก็ได้ 2 อันเซ็น ส่วนอันที่เหลือเป็นกุญแจสำรอง ยิ่ง Hardware Wallet ทั้ง 3 อันมาจากผู้ผลิตต่างกันมากเท่าไร (Multi-vendor) ความเสี่ยงจากปัญหาของผู้ผลิตรายใดรายหนึ่งก็ยิ่งน้อยลงเท่านั้น</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/02-01.png" alt="แผนภาพแบบ Hardware Wallet 3 อัน : Hardware Wallet A + B + C รวมเป็น Wallet 2-of-3 ใน Sparrow และดูยอดแบบ Watch-Only บน BlueWallet" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/02-01.png</code></div></div><figcaption><span class="fnum">ภาพ 2-1</span>แผนภาพแบบ Hardware Wallet 3 อัน : <span class="kt kt-a">Hardware Wallet A</span> + <span class="kt kt-b">B</span> + <span class="kt kt-c">C</span> รวมเป็น Wallet 2-of-3 ใน Sparrow และดูยอดแบบ Watch-Only บน BlueWallet</figcaption></figure>
+<div class="sub" id="sec-2-1"><h3>2.1 Hardware Wallet ที่รองรับ Multisig กับ Sparrow</h3>
+<p>Sparrow รองรับ Hardware Wallet แทบทุกยี่ห้อที่นิยมในปัจจุบัน แบ่งตามวิธีเชื่อมต่อได้ 2 กลุ่ม คือแบบต่อสาย USB (Connected Hardware Wallet) และแบบไม่ต่อสาย ใช้ QR Code หรือ microSD (Airgapped Hardware Wallet) โดยข้อมูลในตารางเป็นข้อมูล ณ เดือนธันวาคม 2026 ควรตรวจสอบรุ่นและเฟิร์มแวร์ล่าสุดกับผู้ผลิตอีกครั้งก่อนใช้งาน</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ยี่ห้อ / รุ่น</th><th>การเชื่อมต่อกับ Sparrow</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td data-h="ยี่ห้อ / รุ่น">Trezor Safe 3, Safe 5, Model T, Model One (รุ่นที่ใหม่กว่านี้ ให้ตรวจสอบกับ Sparrow เวอร์ชันล่าสุด)</td><td data-h="การเชื่อมต่อกับ Sparrow">สาย USB</td><td data-h="หมายเหตุ">Model One และ Model T เลิกจำหน่ายแล้ว แต่ยังได้อัปเดตด้านความปลอดภัยถึงอย่างน้อยปี 2036 / Model One ไม่มี Secure Element</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">Ledger Nano X, Nano S Plus, Flex, Stax</td><td data-h="การเชื่อมต่อกับ Sparrow">สาย USB (Sparrow ไม่ใช้ Bluetooth)</td><td data-h="หมายเหตุ">ครั้งแรกที่เซ็นจะขอให้ยืนยันข้อมูล Wallet บนหน้าจอ / ใช้แอป Bitcoin เวอร์ชันล่าสุด / Nano S รุ่นแรกไม่ได้รับอัปเดตแล้ว</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">Blockstream Jade / Jade Plus</td><td data-h="การเชื่อมต่อกับ Sparrow">สาย USB หรือ QR Code</td><td data-h="หมายเหตุ">ราคาเอื้อมถึง ใช้งานแบบ Airgapped ผ่านกล้องได้ / ครั้งแรกจะขอให้ยืนยันข้อมูล Wallet บนหน้าจอ</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">BitBox02</td><td data-h="การเชื่อมต่อกับ Sparrow">สาย USB</td><td data-h="หมายเหตุ">แอป BitBoxApp สร้าง Multisig เองไม่ได้ ต้องใช้คู่กับ Sparrow</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">Coldcard Mk4 / Q (ทางเลือก)</td><td data-h="การเชื่อมต่อกับ Sparrow">สาย USB หรือ microSD</td><td data-h="หมายเหตุ">ทอยลูกเต๋าเพิ่ม Entropy ได้ / ต้องนำเข้าไฟล์ Wallet Multisig เข้าตัวเครื่องก่อนเซ็น / ติดตามประกาศเฟิร์มแวร์ปี 2026</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">Foundation Passport</td><td data-h="การเชื่อมต่อกับ Sparrow">QR Code หรือ microSD</td><td data-h="หมายเหตุ">Airgapped / ต้องนำเข้าไฟล์ Wallet Multisig เข้าตัวเครื่องก่อนเซ็น</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">Keystone</td><td data-h="การเชื่อมต่อกับ Sparrow">QR Code</td><td data-h="หมายเหตุ">Airgapped / นำเข้าข้อมูล Wallet ผ่าน QR Code ก่อนเซ็น</td></tr><tr><td data-h="ยี่ห้อ / รุ่น">SeedSigner / Krux</td><td data-h="การเชื่อมต่อกับ Sparrow">QR Code</td><td data-h="หมายเหตุ">ประกอบเอง (DIY) ไม่เก็บ Seed ในเครื่อง ต้องสแกน Seed และข้อมูล Wallet ทุกครั้ง</td></tr></tbody></table></div>
+<h4 class="lbl">หลักการเลือก Hardware Wallet สำหรับ Multisig</h4>
+<ul class="bul">
+<li><strong>ใช้ต่างยี่ห้อกันให้มากที่สุดเท่าที่ทำได้</strong> ถ้ายี่ห้อใดมีช่องโหว่ เช่น กรณีประกาศแจ้งเตือนด้านความปลอดภัยของเฟิร์มแวร์ Coldcard ในปี 2026 กุญแจที่เหลือก็ยังปลอดภัย</li>
+<li><strong>ซื้อจากเว็บไซต์ทางการของผู้ผลิตเท่านั้น</strong> หลีกเลี่ยงตัวแทนจำหน่ายที่ไม่รู้จักหรือราคาถูกผิดปกติ และตรวจสอบความถูกต้องของอุปกรณ์ตามวิธีของผู้ผลิตก่อนใช้งาน</li>
+<li><strong>อัปเดตเฟิร์มแวร์เป็นเวอร์ชันล่าสุดก่อนสร้าง Wallet</strong> เพราะบางรุ่นเพิ่งรองรับ Multisig ในรูปแบบที่ Sparrow ใช้ในเฟิร์มแวร์รุ่นหลัง ๆ</li>
+<li><strong>รุ่นที่เลิกจำหน่ายแล้วยังใช้ได้</strong> ถ้าผู้ผลิตยังออกอัปเดตด้านความปลอดภัยให้ เช่น Trezor Model One และ Model T ที่เลิกจำหน่ายตั้งแต่ 8 มกราคม 2026 แต่ยังได้อัปเดตด้านความปลอดภัยที่สำคัญไปจนถึงอย่างน้อยปี 2036</li>
+</ul>
+</div>
+<div class="sub" id="sec-2-2"><h3>2.2 ขั้นตอนโดยรวม</h3>
+<p>ไม่ว่าจะใช้ Hardware Wallet ยี่ห้อใด ขั้นตอนหลักจะเหมือนกัน 5 ข้อ ดังนี้</p>
+<ul class="bul">
+<li><strong>ตั้งค่า Hardware Wallet ทีละอัน</strong> ด้วยแอปของผู้ผลิต สร้าง Seed ใหม่ จดลงแผ่นโลหะ และติดป้าย <span class="kp kp-a">Key A</span>, <span class="kp kp-b">Key B</span> และ <span class="kp kp-c">Key C</span></li>
+<li><strong>สร้าง Wallet 2-of-3 ใน Sparrow</strong> โดยดึง xpub จาก Hardware Wallet ทั้ง 3 อัน</li>
+<li><strong>Backup Output Descriptor</strong> (พิมพ์เขียวของ Wallet) เก็บไว้คู่กับ Seed ทุกชุด</li>
+<li><strong>Export Wallet ไปเป็น Watch-Only บน BlueWallet</strong> เพื่อดูยอดบนมือถือ และเทียบ Address แรกกับ Sparrow</li>
+<li><strong>โอนออก</strong> ด้วยการเซ็น PSBT จาก Hardware Wallet 2 ใน 3 อัน แล้ว Broadcast</li>
+</ul>
+</div>
+<div class="sub" id="sec-2-3"><h3>2.3 การสาธิต : Trezor Model One + Trezor Safe 3 + Ledger Nano X</h3>
+<p>ผู้เขียนมี Hardware Wallet อยู่ 3 อัน คือ <strong>Trezor Model One, Trezor Safe 3 และ Ledger Nano X</strong> จึงขอใช้ชุดนี้ทำให้ดูนะครับ โดยกำหนดให้ Trezor Model One เป็น <span class="kt kt-a">Hardware Wallet A</span>, Trezor Safe 3 เป็น <span class="kt kt-b">Hardware Wallet B</span> และ Ledger Nano X เป็น <span class="kt kt-c">Hardware Wallet C</span> ส่วนยี่ห้ออื่นตามตารางในหัวข้อ 2.1 ก็ทำด้วยหลักการเดียวกัน อาจต่างกันเพียงชื่อแอปของผู้ผลิตและวิธีเชื่อมต่อเท่านั้น</p>
+<div class="call call-warn"><span class="call-i">⚠</span><div>ข้อสังเกต : ชุดนี้มี Trezor 2 อัน จึงเป็น Multi-vendor จาก 2 ผู้ผลิต ไม่ใช่ 3 ผู้ผลิต ถ้าวันหนึ่งเกิดช่องโหว่ที่กระทบ Trezor ทุกรุ่นพร้อมกัน ก็อาจกระทบได้ถึง 2 Key ข้อดีคือ Model One กับ Safe 3 เป็นฮาร์ดแวร์คนละรุ่น (Safe 3 มี Secure Element ส่วน Model One ไม่มี) ผู้เขียนจึงเก็บ Trezor ทั้ง 2 อันไว้คนละสถานที่เสมอ และถ้ามีงบประมาณในอนาคตก็ควรเปลี่ยน Trezor 1 อันเป็นยี่ห้ออื่น เช่น Blockstream Jade หรือ BitBox02 (การเปลี่ยนกุญแจต้องสร้าง Wallet ใหม่แล้วย้ายเงินไป)</div></div>
+<article class="step" id="step-2-1" data-step="step-2-1"><header class="step-h"><span class="step-no"><small>STEP</small>2.1</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-1"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ตั้งค่า Hardware Wallet ทีละอันด้วยแอปของผู้ผลิต (Trezor Suite สำหรับ Trezor Model One และ Trezor Safe 3, Ledger Wallet สำหรับ Ledger Nano X แล้วติดตั้งแอป Bitcoin) อัปเดตเฟิร์มแวร์ให้เป็นเวอร์ชันล่าสุด สร้าง Seed ใหม่ จดลงแผ่นโลหะ และติดป้ายชื่อ <strong><span class="kp kp-a">Key A</span> (Trezor Model One), <span class="kp kp-b">Key B</span> (Trezor Safe 3) และ <span class="kp kp-c">Key C</span> (Ledger Nano X)</strong> ไว้ที่ตัวอุปกรณ์และแผ่นโลหะของแต่ละอัน</p>
+<div class="call call-tip"><span class="call-i">✦</span><div>เคล็ดลับ : Trezor Safe 3 รุ่นใหม่จะเสนอ Backup แบบ 20 คำ (SLIP39) เป็นค่าเริ่มต้น ถ้าต้องการให้กู้คืนกับ Wallet อื่นและเครื่องมือในบทความแรกได้ง่าย ให้เลือก Backup แบบ 12 หรือ 24 คำ (BIP39) แทน ส่วน Trezor Model One ควรอัปเดตเฟิร์มแวร์เป็น 1.13.0 ขึ้นไป ซึ่งเพิ่มการรองรับ Multisig แบบเรียงกุญแจอัตโนมัติ (sortedmulti) ที่ Sparrow ใช้</div></div>
+</div></article>
+<article class="step" id="step-2-2" data-step="step-2-2"><header class="step-h"><span class="step-no"><small>STEP</small>2.2</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-2"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ปิดแอปของผู้ผลิตทั้งหมดก่อนเชื่อมต่อกับ Sparrow (ถ้าเปิดค้างไว้ Sparrow อาจมองไม่เห็นอุปกรณ์) สำหรับ Ledger ให้ปลดล็อกเครื่องและเปิดแอป Bitcoin บนตัวเครื่องไว้ ส่วน Trezor ให้ปลดล็อกด้วย PIN ไว้</p>
+</div></article>
+<article class="step" id="step-2-3" data-step="step-2-3"><header class="step-h"><span class="step-no"><small>STEP</small>2.3</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-3"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ใน Sparrow บนคอมพิวเตอร์หลัก ไปที่ File <span class="arr">▸</span> New Wallet ตั้งชื่อ Wallet แล้วที่แท็บ Settings กำหนด Policy Type เป็น <strong>Multi Signature</strong> เลื่อนแถบ Cosigners เป็น <strong>2 of 3</strong> และเลือก Script Type เป็น <strong>Native Segwit (P2WSH)</strong></p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/02-02.png" alt="หน้าต่าง Settings ของ Sparrow : Multi Signature / 2 of 3 / Native Segwit (P2WSH) พร้อม Keystore 3 แท็บ (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="623" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/02-02.png</code></div></div><figcaption><span class="fnum">ภาพ 2-2</span>หน้าต่าง Settings ของ Sparrow : Multi Signature / 2 of 3 / Native Segwit (P2WSH) พร้อม Keystore 3 แท็บ (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-2-4" data-step="step-2-4"><header class="step-h"><span class="step-no"><small>STEP</small>2.4</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-4"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ที่แท็บ Keystore 1–3 ให้เสียบอุปกรณ์ทีละอัน แล้วเลือก <strong>Connected Hardware Wallet</strong> <span class="arr">▸</span> Scan <span class="arr">▸</span> Import Keystore ของอุปกรณ์นั้น (กดยืนยันบนตัวเครื่องถ้ามีการถาม) เมื่อเสร็จแล้วถอดออก แล้วเสียบอุปกรณ์อันถัดไปสำหรับ Keystore ถัดไป</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/02-03.png" alt="ตัวเลือก Keystore : Connected Hardware Wallet / Airgapped Hardware Wallet / New or Imported Software Wallet / xPub / Watch Only Wallet" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/02-03.png</code></div></div><figcaption><span class="fnum">ภาพ 2-3</span>ตัวเลือก Keystore : Connected Hardware Wallet / Airgapped Hardware Wallet / New or Imported Software Wallet / xPub / Watch Only Wallet</figcaption></figure>
+</div></article>
+<article class="step" id="step-2-5" data-step="step-2-5"><header class="step-h"><span class="step-no"><small>STEP</small>2.5</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-5"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ตรวจว่า Derivation ของทุก Keystore เป็น <strong><code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code></strong> และ Master Fingerprint ของทั้ง 3 Keystore ไม่ซ้ำกัน (จดค่าเหล่านี้ไว้คู่กับ Seed แต่ละชุด) จากนั้นคลิก Apply ตั้ง Wallet Password แล้ว Sparrow จะแสดงหน้าต่าง <strong>Backup Multisig Wallet?</strong> ให้บันทึก Output Descriptor (คลิก Save PDF... เพื่อพิมพ์เก็บเป็น QR Code ได้)</p>
+</div></article>
+<article class="step" id="step-2-6" data-step="step-2-6"><header class="step-h"><span class="step-no"><small>STEP</small>2.6</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-6"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>Export ไปเป็น Watch-Only บน BlueWallet</strong> ที่แท็บ Settings ของ Sparrow คลิก Export... แล้วเลือกตัวเลือกของ BlueWallet สำหรับ Multisig (หรือ Output Descriptor) <span class="arr">▸</span> Show… จะได้ QR Code จากนั้นเปิด BlueWallet บนมือถือ <span class="arr">▸</span> Add Wallet <span class="arr">▸</span> Import Wallet แล้วสแกน QR Code นี้ เราจะได้ Wallet แบบ Watch-Only ที่ดูยอดและสร้าง Address รับเงินได้ แต่โอนเงินออกไม่ได้</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/02-04.png" alt="Sparrow ▸ Settings ▸ Export… แสดง QR Code สำหรับนำเข้า BlueWallet (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="469" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/02-04.png</code></div></div><figcaption><span class="fnum">ภาพ 2-4</span>Sparrow <span class="arr">▸</span> Settings <span class="arr">▸</span> Export… แสดง QR Code สำหรับนำเข้า BlueWallet (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-2-7" data-step="step-2-7"><header class="step-h"><span class="step-no"><small>STEP</small>2.7</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-7"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เปิด Address แรก (index 0) ทั้งในแท็บ Addresses ของ Sparrow และในหน้ารับเงินของ BlueWallet ต้องตรงกันทุกตัวอักษร (Address ของ Multisig แบบนี้จะขึ้นต้นด้วย bc1q และยาว 62 ตัวอักษร) ถ้าไม่ตรง ห้ามรับเงินเด็ดขาด จากนั้นทดลองรับเงินจำนวนเล็กน้อย</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/02-05.png" alt="เทียบ Address แรกบน Sparrow กับ BlueWallet" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/02-05.png</code></div></div><figcaption><span class="fnum">ภาพ 2-5</span>เทียบ Address แรกบน Sparrow กับ BlueWallet</figcaption></figure>
+</div></article>
+<article class="step" id="step-2-8" data-step="step-2-8"><header class="step-h"><span class="step-no"><small>STEP</small>2.8</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-2-8"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เวลาโอนออก สร้างธุรกรรมในแท็บ Send แล้วคลิก Finalize Transaction for Signing จากนั้นเสียบ Hardware Wallet อันที่ 1 (เช่น Trezor Safe 3) คลิก Sign ตรวจ Address ปลายทาง จำนวนเงิน และค่าธรรมเนียมบนหน้าจอแล้วกดยืนยัน ถอดออกแล้วเสียบอันที่ 2 (เช่น Ledger Nano X) คลิก Sign อีกครั้ง เมื่อได้ลายเซ็นครบ 2 จาก 2 แล้วจึงคลิก Broadcast Transaction ส่วน Trezor Model One เก็บไว้เป็นกุญแจสำรอง</p>
+<div class="call call-note"><span class="call-i">ℹ</span><div>หมายเหตุ : ในการเซ็นครั้งแรก Hardware Wallet บางยี่ห้อ เช่น Ledger จะขึ้นหน้าจอให้ยืนยันข้อมูลของ Wallet Multisig ก่อน (จำนวนลายเซ็น 2 of 3 และข้อมูลของแต่ละ Key) ให้ตรวจว่าตรงกับที่จดไว้แล้วกดยืนยัน ทำเพียงครั้งเดียว ส่วน Trezor ไม่มีขั้นตอนนี้</div></div>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/02-06.png" alt="PSBT ได้ลายเซ็นครบ 2 จาก 2 พร้อม Broadcast" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/02-06.png</code></div></div><figcaption><span class="fnum">ภาพ 2-6</span>PSBT ได้ลายเซ็นครบ 2 จาก 2 พร้อม Broadcast</figcaption></figure>
+</div></article>
+</div>
+<div class="sub" id="sec-2-4"><h3>2.4 จุดแข็งและจุดอ่อนของแบบ Hardware Wallet 3 อัน</h3>
+<h4 class="lbl lbl-pro">จุดแข็ง</h4>
+<ul class="pc pros">
+<li>สะดวกที่สุด ทำทุกขั้นตอนบนคอมพิวเตอร์หลักได้ ไม่ต้องบูต Tails</li>
+<li>ทุกกุญแจมีหน้าจอยืนยันธุรกรรมของตัวเอง มัลแวร์บนคอมพิวเตอร์ทำอะไรได้ยาก</li>
+<li>มี PIN ป้องกัน และหลายรุ่นล้างข้อมูลตัวเองเมื่อใส่ PIN ผิดตามจำนวนครั้งที่กำหนด</li>
+<li>กระจายความเสี่ยงได้ด้วยการใช้ Hardware Wallet ต่างยี่ห้อกัน</li>
+</ul>
+<h4 class="lbl lbl-con">จุดอ่อน</h4>
+<ul class="pc cons">
+<li>ค่าใช้จ่ายสูงที่สุด เพราะต้องมี Hardware Wallet 3 อัน</li>
+<li>ยังต้องเชื่อใจตัวสุ่มและห่วงโซ่การจัดส่งของผู้ผลิตทุกราย (รุ่นทั่วไปเพิ่ม Entropy จากลูกเต๋าไม่ได้)</li>
+<li>ถ้าใช้ยี่ห้อเดียวกัน 2 อันแบบชุดสาธิตนี้ ความเสี่ยงจากผู้ผลิตรายเดียวจะกระทบได้ถึง 2 Key</li>
+<li>ต้องดูแลอัปเดตเฟิร์มแวร์ และเรียนรู้วิธีใช้งานของอุปกรณ์ทุกอัน</li>
+</ul>
+</div>
+</section>
+<section class="part" id="part-3" data-part="part-3" data-path="2"><header class="part-h"><div class="part-tag">PART 03</div><h2><span class="pn">ส่วนที่ 3</span> แบบผสม Hardware Wallet 2 อัน + Flashdrive</h2><div class="pathtag">แนวทาง 2 / 3</div><div class="env env-mixed"><span class="dot"></span>Tails ⇄ คอมพิวเตอร์หลัก + Hardware Wallet ×2</div><div class="part-prog" data-prog="part-3"></div></header>
+<p>แนวทางนี้ผสม Hardware Wallet 2 อัน เข้ากับ Flashdrive จากบทความแรก 1 อัน โดยแบ่งหน้าที่ของกุญแจทั้ง 3 ดอกดังนี้</p>
+<ul class="bul">
+<li><strong><span class="kp kp-a">Key A</span> : <span class="kt kt-a">Hardware Wallet A</span></strong> กุญแจสำหรับเซ็นดอกที่ 1 ใช้งานผ่านคอมพิวเตอร์หลัก</li>
+<li><strong><span class="kp kp-b">Key B</span> : <span class="kt kt-b">Hardware Wallet B</span></strong> กุญแจสำหรับเซ็นดอกที่ 2 ใช้งานผ่านคอมพิวเตอร์หลัก</li>
+<li><strong><span class="kp kp-c">Key C</span> : Flashdrive</strong> Seed ที่สร้างจากลูกเต๋าบน Tails ตรวจสอบที่มาของ Entropy ได้เอง 100% ไม่ต้องเชื่อใจผู้ผลิตรายใด</li>
+</ul>
+<p>สำหรับ <span class="kp kp-c">Key C</span> ท่านผู้อ่านเลือกใช้งานได้ 2 แบบ ดังนี้ครับ</p>
+<ul class="bul">
+<li><strong>ทางเลือกที่ 1 : Seed สำรองแล้ว Format ทิ้ง (ขั้นตอนหลักของส่วนนี้)</strong> จด Seed และ xpub ของ <span class="kp kp-c">Key C</span> แล้ว Format ไดรฟ์ VAULT ทิ้ง <span class="kp kp-c">Key C</span> จะอยู่บนแผ่นโลหะเพียงอย่างเดียว การโอนออกตามปกติใช้ <span class="kt kt-a">Hardware Wallet A</span> + <span class="kt kt-b">B</span> เซ็นบนคอมพิวเตอร์หลักได้เลย ไม่ต้องบูต Tails และนำ <span class="kp kp-c">Key C</span> ออกมาใช้เฉพาะเมื่อ Hardware Wallet อันใดอันหนึ่งสูญหายหรือเสียหาย</li>
+<li><strong>ทางเลือกที่ 2 : เก็บ <span class="kp kp-c">Key C</span> ไว้ใน Flashdrive เพื่อใช้เซ็น (หัวข้อ 3.5)</strong> <span class="kp kp-c">Key C</span> อยู่ในไฟล์ Wallet ภายใน VAULT ที่เข้ารหัสด้วย LUKS ใช้เซ็นบน Tails คู่กับ Hardware Wallet อันใดอันหนึ่งได้ เหมาะกับผู้ที่อยากมีทางเซ็นสำรองโดยไม่ต้องนำ Seed ไปกรอกใหม่</li>
+</ul>
+<p>ในการสาธิตส่วนนี้ ผู้เขียนใช้ <strong>Trezor Safe 3 เป็น <span class="kt kt-a">Hardware Wallet A</span> และ Ledger Nano X เป็น <span class="kt kt-b">Hardware Wallet B</span></strong> ส่วนยี่ห้ออื่นตามตารางในหัวข้อ 2.1 ก็ทำด้วยหลักการเดียวกันครับ</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-01.png" alt="แผนภาพแบบผสม : Hardware Wallet A + Hardware Wallet B ใช้เซ็นปกติ / Key C (Flashdrive) เป็นกุญแจสำรอง หรือใช้เซ็นบน Tails" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-01.png</code></div></div><figcaption><span class="fnum">ภาพ 3-1</span>แผนภาพแบบผสม : <span class="kt kt-a">Hardware Wallet A</span> + <span class="kt kt-b">Hardware Wallet B</span> ใช้เซ็นปกติ / <span class="kp kp-c">Key C</span> (Flashdrive) เป็นกุญแจสำรอง หรือใช้เซ็นบน Tails</figcaption></figure>
+<div class="sub" id="sec-3-1"><h3>3.1 สร้าง <span class="kp kp-c">Key C</span> บน Flashdrive</h3>
+<article class="step" id="step-3-1" data-step="step-3-1"><header class="step-h"><span class="step-no"><small>STEP</small>3.1</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-1"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้า Tails ตั้งค่า Administration Password และ Offline Mode ตามบทความแรกขั้นตอนที่ 3.4 จากนั้นเปิด Files แล้ว Unlock VAULT และเปิด SHARED</p>
+</div></article>
+<article class="step" id="step-3-2" data-step="step-3-2"><header class="step-h"><span class="step-no"><small>STEP</small>3.2</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-2"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทอยลูกเต๋าและสร้าง Seedphrase ด้วย <code>BIP39-Generator.html</code> และ Cross-check ด้วย <code>bip39-standalone.html</code> ตามบทความแรกส่วนที่ 7 จด Seed ลงกระดาษแล้วตอกลงแผ่นโลหะ ติดป้ายว่า <strong><span class="kp kp-c">Key C</span></strong></p>
+</div></article>
+<article class="step" id="step-3-3" data-step="step-3-3"><header class="step-h"><span class="step-no"><small>STEP</small>3.3</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-3"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เปิด Sparrow จาก <code>VAULT/apps/Sparrow/bin</code> ถ้าเลือก<strong>ทางเลือกที่ 1</strong> ไม่ต้องย้าย Home Folder เข้า VAULT (ข้ามขั้นตอนที่ 6.8 ของบทความแรก) เพื่อให้ทุกอย่างของ <span class="kp kp-c">Key C</span> อยู่ใน RAM เท่านั้น และถูกล้างทิ้งทันทีเมื่อปิดเครื่อง ส่วน<strong>ทางเลือกที่ 2</strong> ให้ย้าย Home Folder เข้า VAULT ตามปกติ</p>
+</div></article>
+<article class="step" id="step-3-4" data-step="step-3-4"><header class="step-h"><span class="step-no"><small>STEP</small>3.4</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-4"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ไปที่ File <span class="arr">▸</span> New Wallet ตั้งชื่อชั่วคราว เช่น xpub-C แล้วคลิก Create Wallet ที่แท็บ Settings กำหนด Policy Type เป็น <strong>Multi Signature</strong> เลื่อนแถบ Cosigners เป็น <strong>2 of 3</strong> และเลือก Script Type เป็น <strong>Native Segwit (P2WSH)</strong></p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-02.png" alt="Policy Type : Multi Signature / Cosigners 2 of 3 / Native Segwit (P2WSH) (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="623" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-02.png</code></div></div><figcaption><span class="fnum">ภาพ 3-2</span>Policy Type : Multi Signature / Cosigners 2 of 3 / Native Segwit (P2WSH) (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-5" data-step="step-3-5"><header class="step-h"><span class="step-no"><small>STEP</small>3.5</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-5"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ที่แท็บ Keystore 1 เลือก <strong>New or Imported Software Wallet</strong> <span class="arr">▸</span> Mnemonic Words (BIP39) กรอก Seed ของ <span class="kp kp-c">Key C</span> แล้วคลิก Create Keystore <span class="arr">▸</span> Import Keystore เมื่อ Sparrow แสดงช่อง Derivation ให้ตรวจว่าเป็น <strong><code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code></strong> ทุกตัวอักษรก่อนยืนยัน (Sparrow ใส่ค่านี้ให้อัตโนมัติตาม Policy Type และ Script Type ที่เลือกไว้ ถ้าไม่ตรง แสดงว่าตั้งค่าในขั้นตอนที่ 3.4 ผิด ให้ย้อนกลับไปแก้ก่อน)</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-03.png" alt="Import Keystore ตรวจ Derivation m/48&amp;#x27;/0&amp;#x27;/0&amp;#x27;/2&amp;#x27; (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="622" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-03.png</code></div></div><figcaption><span class="fnum">ภาพ 3-3</span>Import Keystore ตรวจ Derivation m/48&amp;#x27;/0&amp;#x27;/0&amp;#x27;/2&amp;#x27; (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-6" data-step="step-3-6"><header class="step-h"><span class="step-no"><small>STEP</small>3.6</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-6"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>แท็บ Keystore 1 จะแสดงข้อมูล 3 อย่างที่ต้องใช้ ได้แก่ <strong>Master fingerprint</strong>, <strong>Derivation</strong> และ <strong>xPub</strong> ให้เปิด Text Editor (กดปุ่ม Super แล้วพิมพ์ Text Editor) แล้วคัดลอกทั้ง 3 ค่ามาวางทีละบรรทัด (Key : C / Master fingerprint / Derivation / xPub ห้ามตกหล่นแม้แต่ตัวเดียว) บันทึกไฟล์ลง <strong>SHARED</strong> ชื่อ key-C-ตามด้วย Master fingerprint (เช่น <code>key-C-a1b2c3d4.txt</code>) และจด Master fingerprint ลงบนแผ่นโลหะหรือกระดาษคู่กับ Seed ของ <span class="kp kp-c">Key C</span> ด้วย การคัดลอก xpub ผ่านคลิปบอร์ดทำได้ เพราะ xpub ใช้โอนเงินไม่ได้ แต่ห้ามคัดลอก Seed ด้วยวิธีนี้เด็ดขาด</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-04.png" alt="แท็บ Keystore 1 แสดง Master fingerprint / Derivation / xPub (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="622" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-04.png</code></div></div><figcaption><span class="fnum">ภาพ 3-4</span>แท็บ Keystore 1 แสดง Master fingerprint / Derivation / xPub (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-05.png" alt="ไฟล์ key-C ใน Text Editor บันทึกลง SHARED (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="469" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-05.png</code></div></div><figcaption><span class="fnum">ภาพ 3-5</span>ไฟล์ key-C ใน Text Editor บันทึกลง SHARED (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-7" data-step="step-3-7"><header class="step-h"><span class="step-no"><small>STEP</small>3.7</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-7"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ปิดแท็บ Wallet ชั่วคราว xpub-C <strong>โดยไม่ต้องกด Apply</strong> เพราะเราใช้หน้าจอนี้เพื่อดึง xpub เท่านั้น (ถ้า Sparrow ถามว่าจะบันทึกหรือไม่ ให้เลือกไม่บันทึก) ปิด Tor Browser แล้ว <strong>Power Off Tails</strong></p>
+</div></article>
+</div>
+<div class="sub" id="sec-3-2"><h3>3.2 Format ทิ้ง เพื่อลบร่องรอยของ <span class="kp kp-c">Key C</span> (ทางเลือกที่ 1)</h3>
+<p>ถ้าทำตามขั้นตอนที่ 3.3–3.7 อย่างถูกต้อง Seed ของ <span class="kp kp-c">Key C</span> จะเคยอยู่แค่ใน RAM และหายไปตั้งแต่ตอน Power Off แล้วครับ แต่เพื่อความสบายใจ 100% และเพื่อให้แน่ใจว่าไม่มีไฟล์ใดของ <span class="kp kp-c">Key C</span> หลงเหลืออยู่ใน VAULT เลย ผู้เขียนแนะนำให้ Format ไดรฟ์ VAULT ใหม่ทั้งหมด (ถ้าเลือกทางเลือกที่ 2 ให้ข้ามหัวข้อนี้ไปได้เลย)</p>
+<article class="step" id="step-3-8" data-step="step-3-8"><header class="step-h"><span class="step-no"><small>STEP</small>3.8</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-8"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้า Tails (Administration Password + Offline Mode) เปิด Apps <span class="arr">▸</span> Utilities <span class="arr">▸</span> Disks เลือก Flashdrive แล้วคลิกที่ส่วน LUKS ของ VAULT <strong>(ข้อควรระวังคือห้ามเลือกผิดนะครับ)</strong> คลิกไอคอนรูปเฟือง <span class="arr">▸</span> Format Partition… ตั้งชื่อ <strong>VAULT</strong> เลือก Type เป็น “Internal disk for use with Linux systems only (Ext4)” ติ๊ก “Password protect volume (LUKS)” แล้วตั้ง <strong>Passphrase ใหม่</strong> (ไม่ซ้ำกับของเดิม) จากนั้นคลิก Format</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-06.png" alt="Disks ▸ ไอคอนเฟือง ▸ Format Partition ของ VAULT" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-06.png</code></div></div><figcaption><span class="fnum">ภาพ 3-6</span>Disks <span class="arr">▸</span> ไอคอนเฟือง <span class="arr">▸</span> Format Partition ของ VAULT</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-9" data-step="step-3-9"><header class="step-h"><span class="step-no"><small>STEP</small>3.9</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-9"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทำขั้นตอนที่ 4.12 ของบทความแรก (ตรวจสิทธิ์การเขียนไฟล์ และ Take Ownership ถ้าจำเป็น) แล้วสร้างโฟลเดอร์ apps, tools และ sparrow-home ใน VAULT ใหม่ จากนั้นคัดลอกเครื่องมือ HTML และ Sparrow จาก <code>SHARED/tools</code> กลับเข้า VAULT ตามขั้นตอนที่ 6.2–6.6 (แนะนำให้ตรวจค่า Hash ซ้ำอีกครั้งด้วย Kleopatra) เพื่อให้ Flashdrive พร้อมใช้งานครั้งต่อไป</p>
+</div></article>
+<article class="step" id="step-3-10" data-step="step-3-10"><header class="step-h"><span class="step-no"><small>STEP</small>3.10</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-10"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทำลายกระดาษผลการทอยลูกเต๋าของ <span class="kp kp-c">Key C</span> (หรือเก็บรักษาเทียบเท่า Seed) และนำแผ่นโลหะ <span class="kp kp-c">Key C</span> พร้อมสำเนา key-C (Master fingerprint และ xPub) ไปเก็บไว้ในสถานที่ที่แยกจาก <span class="kt kt-a">Hardware Wallet A</span> และ <span class="kt kt-b">B</span></p>
+<div class="call call-tip"><span class="call-i">✦</span><div>ทางเลือก : ถ้าต้องการความมั่นใจสูงสุด สามารถ Flash Tails ลง Flashdrive ใหม่ทั้งอันตามบทความแรกส่วนที่ 2–6 แทนการ Format เฉพาะ VAULT ได้เช่นกัน แต่จะใช้เวลามากกว่า และต้องคัดลอกไฟล์ key-C ออกจาก SHARED ไปเก็บไว้ก่อน</div></div>
+</div></article>
+</div>
+<div class="sub" id="sec-3-3"><h3>3.3 สร้าง Multisig Wallet บนคอมพิวเตอร์หลัก</h3>
+<article class="step" id="step-3-11" data-step="step-3-11"><header class="step-h"><span class="step-no"><small>STEP</small>3.11</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-11"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ตั้งค่า <span class="kt kt-a">Hardware Wallet A</span> (ผู้เขียนใช้ Trezor Safe 3) และ <span class="kt kt-b">Hardware Wallet B</span> (ผู้เขียนใช้ Ledger Nano X) ด้วยแอปของผู้ผลิต อัปเดตเฟิร์มแวร์ จด Seed ลงแผ่นโลหะ ติดป้าย <span class="kp kp-a">Key A</span> และ <span class="kp kp-b">Key B</span> (สำหรับ Trezor Safe 3 ให้เลือก Backup แบบ 12 หรือ 24 คำตามเคล็ดลับในหัวข้อ 2.3) หรือจะใช้ตัวที่มีอยู่แล้วก็ได้ ถ้ามั่นใจว่า Seed ไม่ได้สร้างจากอุปกรณ์หรือเฟิร์มแวร์ที่ผู้ผลิตประกาศว่ามีช่องโหว่ จากนั้นปิดแอปของผู้ผลิตทั้งหมด</p>
+</div></article>
+<article class="step" id="step-3-12" data-step="step-3-12"><header class="step-h"><span class="step-no"><small>STEP</small>3.12</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-12"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เสียบ Flashdrive แล้วคัดลอกไฟล์ key-C จาก SHARED มาไว้ในคอมพิวเตอร์หลัก กด Eject แล้วเปิด Sparrow ไปที่ File <span class="arr">▸</span> New Wallet ตั้งชื่อ <strong>multisig-2of3</strong> แล้วตั้งค่า Multi Signature / 2 of 3 / Native Segwit (P2WSH)</p>
+</div></article>
+<article class="step" id="step-3-13" data-step="step-3-13"><header class="step-h"><span class="step-no"><small>STEP</small>3.13</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-13"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ใส่ Keystore ทั้ง 3 ดังนี้</p>
+<ul class="bul">
+<li><strong>Keystore 1 (<span class="kp kp-a">Key A</span> : <span class="kt kt-a">Hardware Wallet A</span>)</strong> : เสียบ Trezor Safe 3 แล้วปลดล็อกด้วย PIN เลือก <strong>Connected Hardware Wallet</strong> <span class="arr">▸</span> Scan <span class="arr">▸</span> Import Keystore จากนั้นถอดออก</li>
+<li><strong>Keystore 2 (<span class="kp kp-b">Key B</span> : <span class="kt kt-b">Hardware Wallet B</span>)</strong> : เสียบ Ledger Nano X ปลดล็อกแล้วเปิดแอป Bitcoin เลือก <strong>Connected Hardware Wallet</strong> <span class="arr">▸</span> Scan <span class="arr">▸</span> Import Keystore</li>
+<li><strong>Keystore 3 (<span class="kp kp-c">Key C</span> : Flashdrive)</strong> : เลือก <strong>xPub / Watch Only Wallet</strong> แล้วคัดลอกค่า xPub, Master fingerprint และ Derivation จากไฟล์ key-C มาวางในช่องที่ตรงกัน</li>
+</ul>
+<p>ตรวจทุก Keystore อีกครั้งว่า Derivation เป็น <code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code> ครบทั้ง 3 Keystore และ Master fingerprint ทั้ง 3 ชุดไม่ซ้ำกัน และตรงกับที่จดไว้คู่กับ Seed</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-07.png" alt="Keystore ทั้ง 3 : Trezor Safe 3 / Ledger Nano X / xPub Watch Only (Key C)" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-07.png</code></div></div><figcaption><span class="fnum">ภาพ 3-7</span>Keystore ทั้ง 3 : Trezor Safe 3 / Ledger Nano X / xPub Watch Only (<span class="kp kp-c">Key C</span>)</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-14" data-step="step-3-14"><header class="step-h"><span class="step-no"><small>STEP</small>3.14</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-14"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>คลิก Apply แล้วตั้ง Wallet Password Sparrow จะแสดงหน้าต่าง <strong>Backup Multisig Wallet?</strong> ให้บันทึก Output Descriptor (คลิก Save PDF... เก็บไว้ด้วย) แล้วพิมพ์หรือคัดลอกเก็บไว้ 3 สำเนา สำหรับเก็บคู่กับ Seed ทุกชุด (วิธีเก็บไฟล์ PDF ให้ปลอดภัยดูหัวข้อ 6.7 และห้ามบันทึกลงโฟลเดอร์ที่ซิงก์ขึ้น Cloud อัตโนมัติ เช่น OneDrive, iCloud Drive หรือ Google Drive)</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-08.png" alt="หน้าต่าง Backup Multisig Wallet? และปุ่ม Save PDF (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="701" height="540" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-08.png</code></div></div><figcaption><span class="fnum">ภาพ 3-8</span>หน้าต่าง Backup Multisig Wallet? และปุ่ม Save PDF (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-15" data-step="step-3-15"><header class="step-h"><span class="step-no"><small>STEP</small>3.15</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-15"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>Export ไปเป็น Watch-Only บน BlueWallet และตรวจ Address แรก</strong> ทำแบบเดียวกับขั้นตอนที่ 2.6–2.7 คือ ที่แท็บ Settings คลิก Export... เลือกตัวเลือกของ BlueWallet สำหรับ Multisig (หรือ Output Descriptor) <span class="arr">▸</span> Show… แล้วสแกน QR Code ใน BlueWallet <span class="arr">▸</span> Add Wallet <span class="arr">▸</span> Import Wallet จากนั้นเทียบ Address แรก (index 0) ใน Sparrow กับ BlueWallet ต้องตรงกันทุกตัวอักษร ถ้าไม่ตรง ห้ามรับเงินเด็ดขาด</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-09.png" alt="เทียบ Address แรกของ Multisig บน Sparrow และ BlueWallet" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-09.png</code></div></div><figcaption><span class="fnum">ภาพ 3-9</span>เทียบ Address แรกของ Multisig บน Sparrow และ BlueWallet</figcaption></figure>
+</div></article>
+</div>
+<div class="sub" id="sec-3-4"><h3>3.4 โอนออกด้วย <span class="kt kt-a">Hardware Wallet A</span> + <span class="kt kt-b">B</span></h3>
+<article class="step" id="step-3-16" data-step="step-3-16"><header class="step-h"><span class="step-no"><small>STEP</small>3.16</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-16"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทดลองรับเงินจำนวนเล็กน้อยก่อน จากนั้นสร้างธุรกรรมในแท็บ Send คลิก Create Transaction แล้วคลิก Finalize Transaction for Signing</p>
+</div></article>
+<article class="step" id="step-3-17" data-step="step-3-17"><header class="step-h"><span class="step-no"><small>STEP</small>3.17</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-17"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เสียบ <span class="kt kt-a">Hardware Wallet A</span> (Trezor Safe 3) คลิก Sign ตรวจ Address ปลายทาง จำนวนเงิน ค่าธรรมเนียม และเงินทอนบนหน้าจอให้ละเอียด แล้วกดยืนยัน จำนวนลายเซ็นจะเพิ่มเป็น 1 จาก 2</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-10.png" alt="PSBT ได้ลายเซ็น 1 จาก 2 จาก Trezor Safe 3" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-10.png</code></div></div><figcaption><span class="fnum">ภาพ 3-10</span>PSBT ได้ลายเซ็น 1 จาก 2 จาก Trezor Safe 3</figcaption></figure>
+</div></article>
+<article class="step" id="step-3-18" data-step="step-3-18"><header class="step-h"><span class="step-no"><small>STEP</small>3.18</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-18"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ถอด Trezor ออก เสียบ <span class="kt kt-b">Hardware Wallet B</span> (Ledger Nano X) แล้วเปิดแอป Bitcoin คลิก Sign ตรวจรายละเอียดบนหน้าจออีกครั้งแล้วกดยืนยัน (ครั้งแรก Ledger จะขอให้ยืนยันข้อมูล Wallet Multisig ก่อน ให้ตรวจแล้วกดยืนยัน) เมื่อได้ลายเซ็นครบ 2 จาก 2 แล้วจึงคลิก Broadcast Transaction</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-11.png" alt="PSBT ได้ลายเซ็นครบ 2 จาก 2 พร้อม Broadcast" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-11.png</code></div></div><figcaption><span class="fnum">ภาพ 3-11</span>PSBT ได้ลายเซ็นครบ 2 จาก 2 พร้อม Broadcast</figcaption></figure>
+</div></article>
+</div>
+<div class="sub" id="sec-3-5"><h3>3.5 ทางเลือกที่ 2 : เก็บ <span class="kp kp-c">Key C</span> ไว้ใน Flashdrive เพื่อใช้เซ็น</h3>
+<p>ถ้าเลือกทางนี้ ให้ข้ามหัวข้อ 3.2 (ไม่ต้อง Format) และในขั้นตอนที่ 3.3 ให้ย้าย Home Folder ของ Sparrow เข้า VAULT ตามปกติ จากนั้นทำหัวข้อ 3.3 บนคอมพิวเตอร์หลักให้เสร็จก่อน แล้วทำต่อดังนี้</p>
+<article class="step" id="step-3-19" data-step="step-3-19"><header class="step-h"><span class="step-no"><small>STEP</small>3.19</span><span class="chip chip-online">คอมพิวเตอร์หลัก</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-19"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เปิด Wallet multisig-2of3 ที่แท็บ Settings คลิก Keystore ของ <span class="kp kp-a">Key A</span> และ <span class="kp kp-b">Key B</span> ทีละอัน แล้วคัดลอก Master fingerprint, Derivation และ xPub ลงไฟล์ <code>key-A.txt</code> และ <code>key-B.txt</code> ในรูปแบบเดียวกับขั้นตอนที่ 3.6 จากนั้นบันทึกทั้ง 2 ไฟล์ และไฟล์ Output Descriptor ลง SHARED ของ Flashdrive แล้วกด Eject</p>
+</div></article>
+<article class="step" id="step-3-20" data-step="step-3-20"><header class="step-h"><span class="step-no"><small>STEP</small>3.20</span><span class="chip chip-offline">Tails</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-20"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้า Tails เปิด Sparrow (Home Folder ใน VAULT) ไปที่ File <span class="arr">▸</span> New Wallet ตั้งชื่อ <strong>multisig-2of3</strong> ตั้งค่า Multi Signature / 2 of 3 / Native Segwit (P2WSH) แล้วใส่ Keystore ของ <span class="kp kp-a">Key A</span> และ <span class="kp kp-b">Key B</span> เป็น <strong>xPub / Watch Only Wallet</strong> จากไฟล์ <code>key-A.txt</code> และ <code>key-B.txt</code> ส่วน Keystore ของ <span class="kp kp-c">Key C</span> เลือก <strong>New or Imported Software Wallet</strong> แล้วกรอก Seed ของ <span class="kp kp-c">Key C</span></p>
+</div></article>
+<article class="step" id="step-3-21" data-step="step-3-21"><header class="step-h"><span class="step-no"><small>STEP</small>3.21</span><span class="chip chip-offline">Tails</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-21"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>คลิก Apply แล้วตั้ง Wallet Password ที่แข็งแรงและไม่ซ้ำกับ Passphrase ของ LUKS จากนั้นเปิดแท็บ Addresses ตรวจว่า Address แรกตรงกับ Wallet บนคอมพิวเตอร์หลักทุกตัวอักษร</p>
+</div></article>
+<article class="step" id="step-3-22" data-step="step-3-22"><header class="step-h"><span class="step-no"><small>STEP</small>3.22</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-3-22"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เวลาโอนออกด้วย <span class="kp kp-c">Key C</span> ให้สร้างธุรกรรมบนคอมพิวเตอร์หลัก แล้ว Save Transaction ลง <code>SHARED/psbt</code> บูตเข้า Tails เปิดไฟล์ด้วย File <span class="arr">▸</span> Open Transaction <span class="arr">▸</span> File... ตรวจรายละเอียดแล้วคลิก Sign (ได้ 1 จาก 2) แล้ว Save Transaction ลง SHARED จากนั้นกลับมาที่คอมพิวเตอร์หลัก เปิดไฟล์ที่เซ็นแล้ว เสียบ <span class="kt kt-a">Hardware Wallet A</span> หรือ B อันใดอันหนึ่งเพื่อเซ็นอีก 1 ลายเซ็น แล้วคลิก Broadcast Transaction (เหมือนขั้นตอนที่ 10.1–10.7 ของบทความแรก)</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/03-12.png" alt="PSBT ได้ลายเซ็นจาก Key C บน Tails แล้วนำมาเซ็นต่อด้วย Hardware Wallet (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="773" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/03-12.png</code></div></div><figcaption><span class="fnum">ภาพ 3-12</span>PSBT ได้ลายเซ็นจาก <span class="kp kp-c">Key C</span> บน Tails แล้วนำมาเซ็นต่อด้วย Hardware Wallet (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+</div>
+<div class="sub" id="sec-3-6"><h3>3.6 แผนการเก็บรักษาแบบผสม</h3>
+<p>หลักการสำคัญที่สุดคือ <strong>แต่ละสถานที่ต้องมีกุญแจได้เพียง 1 ดอกเท่านั้น</strong> เพราะใน 2-of-3 ใครเข้าถึงกุญแจ 2 ดอกได้ในที่เดียว ก็โอนเงินได้ทั้งหมด ตัวอย่างการจัดเก็บมีดังนี้</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>สถานที่</th><th>สิ่งที่เก็บ</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td data-h="สถานที่">สถานที่ 1 (เช่น บ้าน)</td><td data-h="สิ่งที่เก็บ"><span class="kt kt-a">Hardware Wallet A</span> + แผ่นโลหะ Seed ของ <span class="kp kp-a">Key A</span> + สำเนา Output Descriptor</td><td data-h="หมายเหตุ"><span class="kp kp-a">Key A</span></td></tr><tr><td data-h="สถานที่">สถานที่ 2 (เช่น บ้านญาติที่ไว้ใจได้)</td><td data-h="สิ่งที่เก็บ"><span class="kt kt-b">Hardware Wallet B</span> + แผ่นโลหะ Seed ของ <span class="kp kp-b">Key B</span> + สำเนา Output Descriptor</td><td data-h="หมายเหตุ"><span class="kp kp-b">Key B</span></td></tr><tr><td data-h="สถานที่">สถานที่ 3 (เช่น ตู้เซฟธนาคาร)</td><td data-h="สิ่งที่เก็บ">แผ่นโลหะ Seed ของ <span class="kp kp-c">Key C</span> + ไฟล์ key-C + สำเนา Output Descriptor (และ Flashdrive ถ้าเลือกทางเลือกที่ 2)</td><td data-h="หมายเหตุ"><span class="kp kp-c">Key C</span></td></tr></tbody></table></div>
+<p>ถ้าต้องการความสะดวกโดยเก็บ <span class="kt kt-a">Hardware Wallet A</span> และ <span class="kt kt-b">B</span> ไว้ที่บ้านด้วยกัน ก็พอทำได้ เพราะทั้งสองอุปกรณ์มี PIN ป้องกันอยู่ แต่ <strong>แผ่นโลหะ Seed ทุกแผ่นต้องแยกไปอยู่คนละสถานที่ และห้ามอยู่ที่เดียวกับอุปกรณ์ของ Key อื่นเด็ดขาด</strong> ท่านผู้อ่านสามารถปรับสถานที่ได้ตามความเหมาะสม แต่ต้องยึดหลักนี้ไว้เสมอครับ</p>
+</div>
+<div class="sub" id="sec-3-7"><h3>3.7 จุดแข็งและจุดอ่อนของแบบผสม</h3>
+<h4 class="lbl lbl-pro">จุดแข็ง</h4>
+<ul class="pc pros">
+<li>ใช้ Hardware Wallet ที่มีอยู่แล้ว 2 อัน (ควรต่างผู้ผลิตกัน) เพิ่มเพียง Flashdrive หลักร้อยบาท</li>
+<li>การโอนออกตามปกติสะดวกเกือบเท่าแบบที่ 1 เพราะเซ็นด้วย <span class="kt kt-a">Hardware Wallet A</span> + <span class="kt kt-b">B</span> บนคอมพิวเตอร์หลักได้เลย</li>
+<li><span class="kp kp-c">Key C</span> มาจากลูกเต๋าที่ตรวจสอบที่มาของ Entropy ได้เอง ไม่ต้องเชื่อใจผู้ผลิตรายใด</li>
+<li>กระจายความเสี่ยงได้ 3 ทาง คือ ผู้ผลิต <span class="kt kt-a">Hardware Wallet A</span>, ผู้ผลิต <span class="kt kt-b">Hardware Wallet B</span> และ Tails ปัญหาของผู้ผลิตรายใดรายหนึ่งกระทบได้เพียง 1 Key</li>
+<li>ทางเลือกที่ 1 ทำให้ <span class="kp kp-c">Key C</span> ไม่อยู่ในอุปกรณ์อิเล็กทรอนิกส์ใดเลย ส่วนทางเลือกที่ 2 มีทางเซ็นสำรองเมื่อ Hardware Wallet อันใดอันหนึ่งใช้งานไม่ได้</li>
+</ul>
+<h4 class="lbl lbl-con">จุดอ่อน</h4>
+<ul class="pc cons">
+<li>ต้องเข้าใจเครื่องมือหลายแบบพร้อมกัน ทั้ง Hardware Wallet 2 อัน, Tails และกุญแจบนแผ่นโลหะ</li>
+<li><span class="kp kp-a">Key A</span> และ <span class="kp kp-b">Key B</span> ยังต้องเชื่อใจตัวสุ่มและห่วงโซ่การจัดส่งของผู้ผลิต (แต่เป็นคนละราย)</li>
+<li><span class="kp kp-c">Key C</span> เคยอยู่ใน RAM ของคอมพิวเตอร์ขณะสร้าง จึงต้องใช้คอมพิวเตอร์ของตนเองที่ไว้ใจได้</li>
+<li>ทางเลือกที่ 1 : ถ้าวันหนึ่งต้องใช้ <span class="kp kp-c">Key C</span> ต้องนำ Seed ไปกรอกในอุปกรณ์ใดอุปกรณ์หนึ่ง ซึ่งเป็นจังหวะที่ต้องระวังเป็นพิเศษ</li>
+<li>ทางเลือกที่ 2 : Flashdrive ไม่มีหน้าจอยืนยันแยก และไม่มีระบบล้างตัวเองเมื่อใส่รหัสผิด</li>
+</ul>
+</div>
+</section>
+<section class="part" id="part-4" data-part="part-4" data-path="3"><header class="part-h"><div class="part-tag">PART 04</div><h2><span class="pn">ส่วนที่ 4</span> ลงมือทำแบบ Flashdrive ล้วน 3 อัน</h2><div class="pathtag">แนวทาง 3 / 3</div><div class="env env-offline"><span class="dot"></span>Tails OS · Flashdrive ×3</div><div class="part-prog" data-prog="part-4"></div></header>
+<p>แนวทางนี้คือการทำ Multisig โดยไม่ต้องพึ่งพาผู้ผลิต Hardware Wallet เลยแม้แต่รายเดียว ทุกกุญแจสร้างจากลูกเต๋าที่เราตรวจสอบได้เอง ใช้เครื่องมือที่เราตรวจลายเซ็นเอง และเซ็นบน Tails แบบ Offline ทั้งหมด ค่าใช้จ่ายเพียงหลักร้อยบาท แต่ต้องแลกด้วยความยุ่งยากในการโอนออกที่มากที่สุดครับ</p>
+<div class="sub" id="sec-4-1"><h3>4.1 เตรียม Flashdrive 3 อัน</h3>
+<article class="step" id="step-4-1" data-step="step-4-1"><header class="step-h"><span class="step-no"><small>STEP</small>4.1</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-1"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทำบทความแรกส่วนที่ 2–6 กับ Flashdrive ทุกอัน และติดป้ายชื่อ <strong>A, B และ C</strong> ไว้ที่ตัว Flashdrive ถ้าเป็นไปได้ให้ใช้ Flashdrive ต่างยี่ห้อกัน เพื่อลดความเสี่ยงที่ทุกอันจะเสียพร้อมกันจากสาเหตุเดียวกัน และตั้ง Passphrase ของ LUKS กับ Wallet Password ของแต่ละอันไม่ซ้ำกัน</p>
+</div></article>
+</div>
+<div class="sub" id="sec-4-2"><h3>4.2 สร้าง Seed และดึง xpub ทีละอัน</h3>
+<article class="step" id="step-4-2" data-step="step-4-2"><header class="step-h"><span class="step-no"><small>STEP</small>4.2</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-2"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้า Tails ของ <span class="kt kt-a">Flashdrive A</span> (Administration Password + Offline Mode) Unlock VAULT เปิด Sparrow และย้าย Home Folder เข้า VAULT ตามขั้นตอนที่ 6.7–6.8 ของบทความแรก จากนั้นทอยลูกเต๋าและสร้าง Seed ของ <span class="kp kp-a">Key A</span> ตามส่วนที่ 7 จดลงแผ่นโลหะ ติดป้ายว่า <span class="kp kp-a">Key A</span></p>
+</div></article>
+<article class="step" id="step-4-3" data-step="step-4-3"><header class="step-h"><span class="step-no"><small>STEP</small>4.3</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-3"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ดึง xpub ด้วยวิธีเดียวกับขั้นตอนที่ 3.4–3.7 (Wallet ชั่วคราวชื่อ xpub-A ไม่ต้องกด Apply) บันทึกไฟล์ <code>key-A-xxxxxxxx.txt</code> ลง SHARED แล้ว Power Off Tails</p>
+</div></article>
+<article class="step" id="step-4-4" data-step="step-4-4"><header class="step-h"><span class="step-no"><small>STEP</small>4.4</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-4"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทำขั้นตอนที่ 4.2–4.3 ซ้ำกับ <span class="kt kt-b">Flashdrive B</span> และ <span class="kt kt-c">C</span> โดยทอยลูกเต๋าใหม่ทุกครั้ง จนได้ไฟล์ key-A, key-B และ key-C ครบ 3 ไฟล์</p>
+<div class="call call-note"><span class="call-i">ℹ</span><div>สำหรับแนวทางนี้ สามารถใช้ D16 Entropy Roller แทนลูกเต๋าได้ตามเงื่อนไขในบทความแรกหัวข้อ 1.4 (ต้องผ่าน Elias Extractor ทุกครั้ง) แต่ผู้เขียนแนะนำอย่างยิ่งให้อย่างน้อย 1 Key มาจากลูกเต๋าจริง</div></div>
+</div></article>
+<article class="step" id="step-4-5" data-step="step-4-5"><header class="step-h"><span class="step-no"><small>STEP</small>4.5</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-5"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้าระบบปฏิบัติการหลัก แล้วคัดลอกไฟล์ key ทั้ง 3 ไฟล์ไปไว้ใน SHARED ของ <strong>ทุก</strong> Flashdrive และเก็บสำเนาไว้ในคอมพิวเตอร์หลักด้วย (กด Eject ทุกครั้งก่อนดึง Flashdrive ออก)</p>
+</div></article>
+</div>
+<div class="sub" id="sec-4-3"><h3>4.3 สร้าง Multisig Wallet บน Flashdrive ทุกอัน</h3>
+<article class="step" id="step-4-6" data-step="step-4-6"><header class="step-h"><span class="step-no"><small>STEP</small>4.6</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-6"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้า Tails ของ <span class="kt kt-a">Flashdrive A</span> เปิด Sparrow (Home Folder ใน VAULT) ไปที่ File <span class="arr">▸</span> New Wallet ตั้งชื่อ <strong>multisig-2of3</strong> (ใช้ชื่อเดียวกันทั้ง 3 อัน) แล้วตั้งค่า Multi Signature / 2 of 3 / Native Segwit (P2WSH)</p>
+</div></article>
+<article class="step" id="step-4-7" data-step="step-4-7"><header class="step-h"><span class="step-no"><small>STEP</small>4.7</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-7"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ใส่ Keystore ตามลำดับ A, B, C ให้เหมือนกันทุก Flashdrive (Sparrow จะเรียงกุญแจให้อัตโนมัติ ลำดับจึงไม่ทำให้ Address เปลี่ยน แต่การใส่ให้เหมือนกันจะช่วยให้ตรวจสอบได้ง่าย)</p>
+<ul class="bul">
+<li><strong>Keystore ของ Flashdrive นี้เอง</strong> : เลือก New or Imported Software Wallet แล้วกรอก Seed ของตัวเอง (Derivation <code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code>)</li>
+<li><strong>Keystore ของอีก 2 Key</strong> : เลือก <strong>xPub / Watch Only Wallet</strong> แล้วเปิดไฟล์ key ของ Key นั้นจาก SHARED คัดลอกค่า xPub, Master fingerprint และ Derivation มาวางในช่องที่ตรงกัน</li>
+</ul>
+<p>ตรวจทุก Keystore อีกครั้งว่า Master fingerprint ตรงกับที่จดไว้คู่กับ Seed แต่ละชุด และ Derivation เป็น <code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code> ครบทั้ง 3 Keystore</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/04-01.png" alt="Keystore แบบ xPub / Watch Only Wallet กรอก xPub / Master fingerprint / Derivation (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="716" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/04-01.png</code></div></div><figcaption><span class="fnum">ภาพ 4-1</span>Keystore แบบ xPub / Watch Only Wallet กรอก xPub / Master fingerprint / Derivation (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-4-8" data-step="step-4-8"><header class="step-h"><span class="step-no"><small>STEP</small>4.8</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-8"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>คลิก Apply แล้วตั้ง Wallet Password ไฟล์ <code>multisig-2of3.mv.db</code> จะถูกบันทึกใน <code>VAULT/sparrow-home/wallets</code> จากนั้นบันทึก Output Descriptor (Save PDF...) เก็บไว้ใน VAULT และคัดลอกไฟล์ลง SHARED เฉพาะเพื่อใช้ในขั้นตอนที่ 4.10 (ลบออกจาก SHARED เมื่อใช้งานเสร็จ) แล้ว Power Off Tails</p>
+</div></article>
+<article class="step" id="step-4-9" data-step="step-4-9"><header class="step-h"><span class="step-no"><small>STEP</small>4.9</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-9"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทำขั้นตอนที่ 4.6–4.8 ซ้ำกับ <span class="kt kt-b">Flashdrive B</span> และ <span class="kt kt-c">C</span> โดยแต่ละอันกรอก Seed ของตัวเอง ส่วนอีก 2 Key เป็น xPub</p>
+<div class="call call-tip"><span class="call-i">✦</span><div>ทางเลือก : ถ้าต้องการให้ <span class="kt kt-c">Flashdrive C</span> เป็นกุญแจสำรองแบบเดียวกับ <span class="kp kp-c">Key C</span> ในส่วนที่ 3 ก็สามารถข้ามการสร้าง Wallet บน <span class="kt kt-c">Flashdrive C</span> แล้ว Format VAULT ของ <span class="kt kt-c">Flashdrive C</span> ทิ้งได้เช่นกัน</div></div>
+</div></article>
+</div>
+<div class="sub" id="sec-4-4"><h3>4.4 ตรวจสอบว่าทุกเครื่องเห็น Wallet เดียวกัน</h3>
+<article class="step" id="step-4-10" data-step="step-4-10"><header class="step-h"><span class="step-no"><small>STEP</small>4.10</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-10"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บนคอมพิวเตอร์หลัก เปิด Sparrow ไปที่ File <span class="arr">▸</span> Import Wallet <span class="arr">▸</span> Output Descriptor แล้วเลือกไฟล์ Descriptor จาก SHARED ของ <span class="kt kt-a">Flashdrive A</span> จะได้ Wallet Multisig แบบ Watch-Only (และนำเข้า BlueWallet ได้เหมือนขั้นตอนที่ 3.15)</p>
+</div></article>
+<article class="step" id="step-4-11" data-step="step-4-11"><header class="step-h"><span class="step-no"><small>STEP</small>4.11</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-11"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>ตรวจสอบแบบ 4 ทาง</strong> เปิดแท็บ Addresses ของ Sparrow บน <span class="kt kt-a">Flashdrive A</span>, <span class="kt kt-b">B</span>, <span class="kt kt-c">C</span> และบนคอมพิวเตอร์หลัก Address แรก (index 0) ต้องตรงกันทุกตัวอักษร ถ้าเครื่องใดไม่ตรง ห้ามรับเงินเด็ดขาด ให้ย้อนตรวจ xPub, Master fingerprint และ Derivation ของ Keystore ในเครื่องนั้น</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/04-02.png" alt="เทียบ Address แรกของ Multisig ทุกเครื่อง (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="716" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/04-02.png</code></div></div><figcaption><span class="fnum">ภาพ 4-2</span>เทียบ Address แรกของ Multisig ทุกเครื่อง (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+</div>
+<div class="sub" id="sec-4-5"><h3>4.5 โอนออกด้วย PSBT แบบ 2-of-3</h3>
+<article class="step" id="step-4-12" data-step="step-4-12"><header class="step-h"><span class="step-no"><small>STEP</small>4.12</span><span class="chip chip-online">คอมพิวเตอร์หลัก</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-12"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ทดลองรับเงินจำนวนเล็กน้อยก่อน จากนั้นสร้างธุรกรรมในแท็บ Send คลิก Finalize Transaction for Signing แล้ว Save Transaction ลง <code>SHARED/psbt</code> ของ <span class="kt kt-a">Flashdrive A</span></p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/04-03.png" alt="Watch-Only Wallet แจ้งว่าธุรกรรมนี้ต้องใช้ 2 ลายเซ็น คลิก Save Transaction เพื่อบันทึกไฟล์ PSBT (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="716" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/04-03.png</code></div></div><figcaption><span class="fnum">ภาพ 4-3</span>Watch-Only Wallet แจ้งว่าธุรกรรมนี้ต้องใช้ 2 ลายเซ็น คลิก Save Transaction เพื่อบันทึกไฟล์ PSBT (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-4-13" data-step="step-4-13"><header class="step-h"><span class="step-no"><small>STEP</small>4.13</span><span class="chip chip-key kc-a">Flashdrive A</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-13"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>บูตเข้า Tails เปิด Wallet multisig-2of3 ไปที่ File <span class="arr">▸</span> Open Transaction <span class="arr">▸</span> File... ตรวจ Address ปลายทาง จำนวนเงิน ค่าธรรมเนียม และเงินทอนให้ละเอียด แล้วคลิก Sign จำนวนลายเซ็นจะเพิ่มเป็น 1 จาก 2 จากนั้น Save Transaction ลง SHARED</p>
+</div></article>
+<article class="step" id="step-4-14" data-step="step-4-14"><header class="step-h"><span class="step-no"><small>STEP</small>4.14</span><span class="chip chip-key kc-b">Flashdrive B</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-14"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>ย้ายไฟล์ PSBT ที่เซ็นแล้วไปไว้ใน SHARED ของ <span class="kt kt-b">Flashdrive B</span> (ผ่านคอมพิวเตอร์หลัก) บูตเข้า Tails ของ <span class="kt kt-b">Flashdrive B</span> เปิดไฟล์ ตรวจรายละเอียดอีกครั้ง แล้วคลิก Sign จะได้ลายเซ็นครบ 2 จาก 2 จากนั้น Save Transaction</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/04-04.png" alt="PSBT ได้ลายเซ็นครบ 2 จาก 2 (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)" width="1024" height="727" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/04-04.png</code></div></div><figcaption><span class="fnum">ภาพ 4-4</span>PSBT ได้ลายเซ็นครบ 2 จาก 2 (ภาพจากบทความเดิมปี 2022 ตัวเลขในภาพเป็นลำดับขั้นตอนของบทความเดิม)</figcaption></figure>
+</div></article>
+<article class="step" id="step-4-15" data-step="step-4-15"><header class="step-h"><span class="step-no"><small>STEP</small>4.15</span><span class="chip chip-online">คอมพิวเตอร์หลัก</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-4-15"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p>เปิดไฟล์ที่ได้ลายเซ็นครบแล้ว และคลิก Broadcast Transaction (เหมือนขั้นตอนที่ 10.7 ของบทความแรก) ส่วน <span class="kt kt-c">Flashdrive C</span> ให้เก็บไว้เป็นกุญแจสำรองในอีกสถานที่หนึ่ง</p>
+<div class="call call-tip"><span class="call-i">✦</span><div>เคล็ดลับ : ถ้ามีคอมพิวเตอร์ที่มีช่อง USB 2 ช่อง สามารถเสียบ <span class="kt kt-b">Flashdrive B</span> ไว้ระหว่างที่บูต Tails จาก <span class="kt kt-a">Flashdrive A</span> แล้วคัดลอกไฟล์ PSBT ไปยัง SHARED ของ B ได้เลยโดยไม่ต้องกลับไปที่คอมพิวเตอร์หลัก แต่ต้องระวังอย่าเลือกไดรฟ์ผิด และห้าม Unlock VAULT ของ Flashdrive อีกอันในเซสชันเดียวกันเด็ดขาด เพื่อไม่ให้ Seed 2 ชุดมาอยู่ในเครื่องเดียวกัน</div></div>
+</div></article>
+</div>
+<div class="sub" id="sec-4-6"><h3>4.6 จุดแข็งและจุดอ่อนของแบบ Flashdrive ล้วน 3 อัน</h3>
+<h4 class="lbl lbl-pro">จุดแข็ง</h4>
+<ul class="pc pros">
+<li>ค่าใช้จ่ายต่ำที่สุด ใช้เพียง Flashdrive 3 อัน ราคาหลักร้อยบาท</li>
+<li>ไม่พึ่งพาผู้ผลิต Hardware Wallet รายใดเลย และทุก Key ตรวจสอบที่มาของ Entropy ได้เอง 100%</li>
+<li>ซอฟต์แวร์ทุกชิ้น (Tails, Sparrow และเครื่องมือ HTML) เป็น Open-Source และตรวจลายเซ็นได้ด้วยตนเอง</li>
+<li>ทุก Flashdrive ใช้ขั้นตอนเดียวกัน จึงทบทวนและซ้อมกู้คืนได้ง่าย</li>
+</ul>
+<h4 class="lbl lbl-con">จุดอ่อน</h4>
+<ul class="pc cons">
+<li>การโอนออกยุ่งยากที่สุด ต้องบูต Tails อย่างน้อย 2 ครั้งต่อธุรกรรม</li>
+<li>ไม่มีหน้าจอยืนยันธุรกรรมที่แยกจากคอมพิวเตอร์ ต้องอาศัยการตรวจรายละเอียดบน Tails อย่างรอบคอบ</li>
+<li>ทุก Key ยังต้องเชื่อใจฮาร์ดแวร์ของคอมพิวเตอร์ที่ใช้ (เช่น Keylogger แบบฮาร์ดแวร์ หรือเฟิร์มแวร์ที่ถูกดัดแปลง)</li>
+<li>ความปลอดภัยเมื่ออุปกรณ์ถูกขโมยขึ้นกับความแข็งแรงของ Passphrase ทุก Flashdrive และหน่วยความจำแฟลชเสื่อมได้ตามอายุ</li>
+</ul>
+</div>
+</section>
+<section class="part" id="part-5" data-part="part-5"><header class="part-h"><div class="part-tag">PART 05</div><h2><span class="pn">ส่วนที่ 5</span> เปรียบเทียบข้อดีข้อเสียของแต่ละแบบ</h2><div class="part-prog" data-prog="part-5"></div></header>
+<div class="tbl-wrap"><table class="tbl tbl-cmp"><thead><tr><th><strong>เกณฑ์</strong></th><th><strong>แบบที่ 1 : Hardware Wallet 3 อัน</strong></th><th><strong>แบบที่ 2 : ผสม Hardware Wallet + Flashdrive</strong></th><th><strong>แบบที่ 3 : Flashdrive ล้วน 3 อัน</strong></th></tr></thead><tbody><tr><td data-h="เกณฑ์">ค่าใช้จ่าย</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">สูงที่สุด (หลักหมื่นบาทขึ้นไป)</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">ปานกลาง (Hardware Wallet 2 อัน + Flashdrive หลักร้อยบาท)</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ต่ำที่สุด (หลักร้อยบาท)</td></tr><tr><td data-h="เกณฑ์">ความสะดวกในการโอนออก</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">สะดวกที่สุด ทำบนคอมพิวเตอร์หลักได้เลย</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">สะดวกใกล้เคียงแบบที่ 1 เมื่อเซ็นด้วย <span class="kt kt-a">Hardware Wallet A</span> + <span class="kt kt-b">B</span> (ต้องบูต Tails เฉพาะตอนใช้ <span class="kp kp-c">Key C</span> ในทางเลือกที่ 2)</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ยุ่งยากที่สุด บูต Tails 2 ครั้ง</td></tr><tr><td data-h="เกณฑ์">ตรวจสอบที่มาของ Entropy ได้เอง</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">รุ่นทั่วไปทำไม่ได้ (บางรุ่นเฉพาะทาง เช่น Coldcard ทอยลูกเต๋าเพิ่ม Entropy ได้)</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive"><span class="kp kp-c">Key C</span> ได้ 100%</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ได้ 100% ทุก Key</td></tr><tr><td data-h="เกณฑ์">ความเสี่ยงจากผู้ผลิตและห่วงโซ่การจัดส่ง</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">กระจายได้ด้วยการใช้ต่างยี่ห้อ แต่ยังต้องเชื่อใจผู้ผลิตทุกราย</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">ปานกลาง <span class="kp kp-a">Key A</span> และ <span class="kp kp-b">Key B</span> ต้องเชื่อใจผู้ผลิต 2 ราย ส่วน <span class="kp kp-c">Key C</span> ไม่ต้อง</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ต่ำที่สุด ไม่พึ่งพาผู้ผลิต Hardware Wallet</td></tr><tr><td data-h="เกณฑ์">หน้าจอยืนยันธุรกรรมที่แยกจากคอมพิวเตอร์</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">มีทุก Key</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">มี 2 Key (<span class="kt kt-a">Hardware Wallet A</span> และ <span class="kt kt-b">B</span>)</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ไม่มี ต้องอาศัยการตรวจบน Tails</td></tr><tr><td data-h="เกณฑ์">อุปกรณ์ถูกขโมย</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">ป้องกันได้ดีมาก (PIN + ล้างตัวเองเมื่อใส่ผิด)</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">ดี (Hardware Wallet มี PIN และ <span class="kp kp-c">Key C</span> แยกเก็บ)</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ขึ้นกับความแข็งแรงของ Passphrase ของทุก Flashdrive</td></tr><tr><td data-h="เกณฑ์">กุญแจสำรองที่ไม่เคยอยู่ในอุปกรณ์ออนไลน์หรือถาวร</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">ไม่มี</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">มี (<span class="kp kp-c">Key C</span> ถ้าเลือกทางเลือกที่ 1)</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ไม่มี (ยกเว้นเลือกทางเลือก Format ทิ้ง)</td></tr><tr><td data-h="เกณฑ์">ความยากในการตั้งค่า</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">ปานกลาง</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">สูง</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">สูงที่สุด</td></tr><tr><td data-h="เกณฑ์">ความทนทานในระยะยาว</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">ดี แต่ต้องอัปเดตเฟิร์มแวร์ 3 อุปกรณ์</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">ดี</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ปานกลาง (หน่วยความจำแฟลชเสื่อมได้) ต้องพึ่ง Seed บนแผ่นโลหะ</td></tr><tr><td data-h="เกณฑ์">เหมาะกับ</td><td data-h="แบบที่ 1 : Hardware Wallet 3 อัน">ผู้ที่เน้นความสะดวกและมีงบประมาณ</td><td data-h="แบบที่ 2 : ผสม Hardware Wallet + Flashdrive">ผู้ที่มี Hardware Wallet อยู่แล้ว 2 อัน และอยากได้กุญแจที่ตรวจสอบ Entropy ได้เอง</td><td data-h="แบบที่ 3 : Flashdrive ล้วน 3 อัน">ผู้ที่ต้องการควบคุมทุกอย่างด้วยตนเองและไม่ต้องโอนออกบ่อย</td></tr></tbody></table></div>
+<div class="call call-sum"><span class="call-i">✈</span><div><strong>สรุปจากผู้เขียน</strong> : ไม่มีแบบไหนที่ดีที่สุดสำหรับทุกคนครับ แต่ละแบบแลกเปลี่ยนกันระหว่างความสะดวก ค่าใช้จ่าย และระดับความเชื่อใจที่ต้องมีต่อผู้ผลิต ผู้เขียนขอให้ท่านผู้อ่านพิจารณาจากคำถามเหล่านี้ ได้แก่ ต้องโอนออกบ่อยแค่ไหน มีงบประมาณเท่าไร มี Hardware Wallet อยู่แล้วหรือไม่ อยากพึ่งพาผู้ผลิตมากน้อยเพียงใด และพร้อมดูแลขั้นตอนที่ซับซ้อนได้แค่ไหน จากนั้นเลือกแบบที่ตอบโจทย์ของตนเองมากที่สุด และทดลองกับเงินจำนวนเล็กน้อยก่อนเสมอ</div></div>
+</section>
+<section class="part" id="part-6" data-part="part-6"><header class="part-h"><div class="part-tag">PART 06</div><h2><span class="pn">ส่วนที่ 6</span> คำแนะนำสำคัญและความเสี่ยงของ Multisig</h2><div class="part-prog" data-prog="part-6"></div></header>
+<p>Multisig ช่วยลดความเสี่ยงจากการถูกขโมยได้อย่างมาก แต่ในทางกลับกันก็เพิ่มความเสี่ยงที่ “เราเองจะเข้าถึงเงินของตัวเองไม่ได้” ถ้าวางแผนไม่ดี ผู้เขียนจึงรวบรวมข้อควรระวังจากประสบการณ์ไว้ดังนี้ครับ</p>
+<div class="sub" id="sec-6-1"><h3>6.1 ความเสี่ยงด้านการ Backup และการกู้คืน</h3>
+<ul class="bul">
+<li><strong>ห้ามลืม Output Descriptor (พิมพ์เขียวของ Wallet)</strong> : เก็บสำเนาไว้คู่กับ Seed ทุกชุด ทุกสถานที่ จะเป็นไฟล์ PDF ที่พิมพ์ออกมา หรือจด xpub ทั้ง 3 ชุดก็ได้ ถ้าทำ Descriptor หาย แม้จะมี Seed ครบ 2 ชุด ก็อาจกู้ Wallet ไม่ได้ครับ วิธีเก็บไฟล์ PDF ใน VAULT และการเข้ารหัสก่อนสำรองขึ้น Cloud ดูหัวข้อ 6.7</li>
+<li><strong>จด Master Fingerprint คู่กับ Seed ทุกชุด</strong> : ช่วยให้รู้ว่าแผ่นโลหะแต่ละแผ่นคือ Key ไหน โดยไม่ต้องนำ Seed ไปกรอกในอุปกรณ์ใด</li>
+<li><strong>ซ้อมกู้คืน (Recovery Drill) ก่อนใช้งานจริง</strong> : สมมติว่า Key ใด Key หนึ่งหายไป แล้วลองสร้าง Wallet ใหม่บน Tails จาก Seed 2 ชุด + xpub ของชุดที่ 3 (หรือนำเข้า Output Descriptor) ตรวจว่า Address แรกตรงกับ Wallet เดิม แล้วจึงลบ Wallet ทดสอบทิ้ง</li>
+<li><strong>BIP39 Passphrase</strong> : ใช้ได้ แต่ทุก Key ที่ใช้ Passphrase จะมี xpub เปลี่ยนไป และต้องเก็บ Passphrase แยกเพิ่มอีกชั้น ผู้เริ่มต้นแนะนำให้ข้ามไปก่อน เพราะ Multisig ก็ปลอดภัยในระดับสูงอยู่แล้ว</li>
+</ul>
+</div>
+<div class="sub" id="sec-6-2"><h3>6.2 ความเสี่ยงด้านการตั้งค่า</h3>
+<ul class="bul">
+<li><strong>Derivation Path และ Script Type ต้องตรงกันทุก Key</strong> : <code>m/48&#x27;/0&#x27;/0&#x27;/2&#x27;</code> และ Native Segwit (P2WSH) เท่านั้น ห้ามนำ xpub ของ Single Signature (m/84&#x27;) มาใช้</li>
+<li><strong>ตรวจ Address ทุกเครื่องก่อนรับเงินครั้งแรก</strong> : ถ้าที่ใดไม่ตรงแม้ตัวอักษรเดียว ห้ามรับเงินเด็ดขาด</li>
+<li><strong>ถ้า Hardware Wallet ขอให้ยืนยันข้อมูล Wallet ในครั้งแรกที่เซ็น</strong> : เช่น Ledger และ Jade ให้ตรวจจำนวนลายเซ็น (2 of 3) และ Master fingerprint ของทุก Key ให้ตรงกับที่จดไว้ก่อนกดยืนยัน</li>
+<li><strong>ทดลองรับและโอนออกด้วยเงินจำนวนเล็กน้อยก่อนเสมอ</strong> : ให้ครบทั้งกระบวนการ ตั้งแต่สร้าง PSBT เซ็น 2 ใน 3 จนถึง Broadcast ก่อนฝากเงินจำนวนมาก</li>
+</ul>
+</div>
+<div class="sub" id="sec-6-3"><h3>6.3 ความเสี่ยงด้านการเก็บรักษา</h3>
+<ul class="bul">
+<li><strong>ห้ามเก็บ Seed 2 ชุดไว้ที่เดียวกัน</strong> : เพราะใน 2-of-3 ใครเข้าถึง Seed 2 ชุดได้ ก็โอนเงินได้ทั้งหมดทันที</li>
+<li><strong>ห้ามเก็บอุปกรณ์ไว้กับ Seed ของอีก Key</strong> : เช่น <span class="kt kt-b">Flashdrive B</span> กับแผ่นโลหะ <span class="kp kp-a">Key A</span> ในตู้เซฟเดียวกัน</li>
+<li><strong>กรอก Seed หลายชุดในเครื่องเดียว หรือแยกทีละ Key?</strong> : การกรอก Seed ครบทุกชุดใน Sparrow ครั้งเดียว (วิธีในบทความปี 2022) มีจุดแข็งคือสะดวก และเซ็นครบได้ในครั้งเดียว แต่จุดอ่อนคือช่วงเวลานั้นคอมพิวเตอร์เครื่องนั้นกลายเป็นจุดล้มเหลวเพียงจุดเดียว ส่วนการแยกสร้างและแยกเก็บทีละ Key (วิธีในบทความนี้) ลดความเสี่ยงได้มากกว่า แต่ใช้เวลาและขั้นตอนมากกว่า ให้พิจารณาตามระดับความเสี่ยงที่ตนเองรับได้</li>
+<li><strong>กระจายความเสี่ยงด้านเทคโนโลยี</strong> : ใช้ต่างยี่ห้อ ต่างรุ่น หรือต่างเทคโนโลยี (Hardware Wallet + Flashdrive) ถ้าเป็นไปได้ให้ใช้ Tails ต่างเวอร์ชัน และสร้างแต่ละ Key บนคอมพิวเตอร์คนละเครื่อง</li>
+</ul>
+</div>
+<div class="sub" id="sec-6-4"><h3>6.4 ความเสี่ยงด้านค่าธรรมเนียมและความเป็นส่วนตัว</h3>
+<ul class="bul">
+<li><strong>ค่าธรรมเนียมสูงกว่า Single Signature</strong> : ควรรับเงินเป็นก้อนใหญ่น้อยครั้ง และรวม UTXO (Consolidate) ในช่วงที่ค่าธรรมเนียมต่ำ</li>
+<li><strong>ความเป็นส่วนตัว</strong> : เมื่อโอนออก คนภายนอกจะรู้ว่าเป็น Multisig และถ้าเชื่อมต่อ Public Server ผู้ให้บริการจะเห็น Address ทั้งหมดของ Wallet และยอดเงินของเรา ผู้เขียนแนะนำให้เชื่อมต่อ Bitcoin Node ของตนเอง (ตามขั้นตอนที่ 9.4 ของบทความแรก)</li>
+<li><strong>Output Descriptor และไฟล์ key</strong> : ใช้โอนเงินไม่ได้ แต่เปิดเผยยอดเงินทั้งหมด และเปิดเผย Public Key ของทุก Address (เสี่ยงต่อ Quantum Computer ในอนาคต) ห้ามเก็บบน Cloud หรือส่งผ่านแชตโดยไม่เข้ารหัส ถ้าต้องการสำรองขึ้น Cloud ให้เข้ารหัสด้วย Passphrase ก่อนตามหัวข้อ 6.7</li>
+<li><strong>Watch-Only Wallet คือการนำพิมพ์เขียวไปไว้บนอุปกรณ์ออนไลน์</strong> : BlueWallet และ Sparrow บนคอมพิวเตอร์หลักต้องเก็บ xpub ทั้ง 3 ชุดไว้ในเครื่องจึงจะดูยอดได้ ถือเป็นความเสี่ยงที่ยอมรับเพื่อความสะดวก ให้จำกัดไว้เพียงอุปกรณ์ที่ไว้ใจได้ 1–2 เครื่อง เปิดการเข้ารหัสใน BlueWallet ใช้ Node ของตนเอง และห้ามถ่ายภาพ QR Code ด้วยกล้องมือถือ เพราะภาพมักถูกสำรองขึ้น Cloud อัตโนมัติ</li>
+</ul>
+</div>
+<div class="sub" id="sec-6-5"><h3>6.5 เมื่อกุญแจดอกใดดอกหนึ่งมีปัญหา</h3>
+<ul class="bul">
+<li><strong>Key หาย หรือสงสัยว่าหลุด</strong> : ให้ถือว่า Wallet เดิมเหลือความปลอดภัยแบบ “2 ใน 2” ทันที ใช้ 2 Key ที่เหลือโอนเงินทั้งหมดไปยัง Multisig ชุดใหม่ที่สร้าง Key ใหม่ทดแทนโดยเร็วที่สุด อย่ารอจนเกิดปัญหากับ Key ที่สอง</li>
+<li><strong>ผู้ผลิต Hardware Wallet ประกาศช่องโหว่</strong> : ตรวจสอบว่า Key ของเราอยู่ในกลุ่มที่ได้รับผลกระทบหรือไม่ ถ้าใช่ให้เปลี่ยน Key นั้นและย้ายเงินตามข้อด้านบน (ข้อดีของ Multisig คือเงินยังไม่หายในระหว่างนี้)</li>
+<li><strong>Flashdrive เสีย</strong> : ไม่ต้องตกใจครับ ทำ Flashdrive ใหม่ตามบทความแรก แล้วสร้าง Wallet ใหม่จาก Seed บนแผ่นโลหะ + Output Descriptor ได้ทันที</li>
+</ul>
+</div>
+<div class="sub" id="sec-6-6"><h3>6.6 การวางแผนมรดก</h3>
+<ul class="bul">
+<li>เขียนคู่มือสั้น ๆ ไว้สำหรับทายาท อธิบายว่ามีกุญแจกี่ดอก เก็บไว้ที่ใดบ้าง ต้องใช้กี่ดอก และต้องใช้ Output Descriptor ร่วมด้วย (ห้ามเขียน Seed ลงในคู่มือ)</li>
+<li>พิจารณาให้บุคคลที่ไว้ใจได้หรือสถานที่ต่างกันถือกุญแจคนละดอก โดยไม่มีใครถือครบ 2 ดอกเพียงลำพัง</li>
+<li>ทบทวนแผนอย่างน้อยปีละครั้ง พร้อมกับการซ้อมกู้คืน</li>
+</ul>
+</div>
+<div class="sub" id="sec-6-7"><h3>6.7 เก็บ Output Descriptor ให้ปลอดภัย : PDF ใน VAULT และเข้ารหัสก่อนขึ้น Cloud</h3>
+<p>Sparrow สามารถ Export Output Descriptor เป็นไฟล์ PDF ได้ ทั้งจากปุ่ม Save PDF... ในหน้าต่าง Backup Multisig Wallet? (ขั้นตอนที่ 3.14) หรือที่แท็บ Settings <span class="arr">▸</span> Export… <span class="arr">▸</span> Output Descriptor <span class="arr">▸</span> Show… <span class="arr">▸</span> Save PDF... ในไฟล์จะมีทั้ง QR Code และข้อความ Descriptor และ Sparrow นำเข้า Wallet จากไฟล์ PDF นี้ได้โดยตรง (File <span class="arr">▸</span> Import Wallet <span class="arr">▸</span> Output Descriptor) ผู้เขียนแนะนำให้เก็บเป็น 3 ชั้นครับ</p>
+<ul class="bul">
+<li><strong>ชั้นที่ 1 สำเนากระดาษ</strong> : พิมพ์หรือจดเก็บคู่กับ Seed ทุกชุด ทุกสถานที่ เป็นหลักที่ใช้กู้คืน ไม่ต้องพึ่งไฟล์หรืออินเทอร์เน็ต</li>
+<li><strong>ชั้นที่ 2 ไฟล์ PDF ใน VAULT</strong> : VAULT เข้ารหัสด้วย LUKS อยู่แล้ว จึงเก็บไฟล์ PDF ได้โดยตรง ห้ามทิ้งไว้ใน SHARED เพราะไม่ได้เข้ารหัส และ Windows/macOS มองเห็นได้</li>
+<li><strong>ชั้นที่ 3 สำเนาบน Cloud (ไม่บังคับ)</strong> : กันกรณีสถานที่เก็บเสียหายพร้อมกัน เช่น ไฟไหม้หรือน้ำท่วม แต่ต้องเข้ารหัสด้วย Passphrase บน Tails ก่อนเสมอ ห้ามอัปโหลดไฟล์ PDF ต้นฉบับเด็ดขาด</li>
+</ul>
+<p>เครื่องมือเข้ารหัสไฟล์ที่มีมาใน Tails อยู่แล้วคือ <strong>Kleopatra</strong> ซึ่งเป็นหน้าต่างแบบกราฟิกของ GnuPG (มาตรฐาน OpenPGP) ไฟล์ที่ได้ (.gpg) ถอดรหัสได้ทุกระบบ ได้แก่ Kleopatra (Gpg4win) บน Windows, GPG Suite บน macOS และคำสั่ง gpg บน Linux จึงไม่ผูกติดกับโปรแกรมใดโปรแกรมหนึ่ง</p>
+<h4 class="stage"><span class="stage-k">ก</span>Export Output Descriptor เป็นไฟล์ PDF</h4>
+<article class="step" id="step-6-1" data-step="step-6-1"><header class="step-h"><span class="step-no"><small>STEP</small>6.1</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-1"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>เปิด Wallet แล้วไปที่ Export</strong> แนะนำให้ทำบน Tails เพื่อบันทึกไฟล์ลง VAULT ได้โดยตรง (แบบ Flashdrive ล้วนในส่วนที่ 4 และทางเลือกที่ 2 ของส่วนที่ 3 มี Wallet อยู่ใน VAULT อยู่แล้ว) บูตเข้า Tails แบบ Offline ปลดล็อก VAULT เปิด Sparrow แล้วเปิด Wallet multisig-2of3 ไปที่แท็บ Settings แล้วคลิก Export… ที่ด้านล่าง</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-01.png" alt="แท็บ Settings ของ Wallet multisig-2of3 และปุ่ม Export…" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-01.png</code></div></div><figcaption><span class="fnum">ภาพ 6-1</span>แท็บ Settings ของ Wallet multisig-2of3 และปุ่ม Export…</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-2" data-step="step-6-2"><header class="step-h"><span class="step-no"><small>STEP</small>6.2</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-2"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>เลือก Output Descriptor</strong> ในหน้าต่าง Export Wallet หาแถว Output Descriptor แล้วคลิก Show… จะแสดง QR Code ของพิมพ์เขียว</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-02.png" alt="หน้าต่าง Export Wallet แถว Output Descriptor และปุ่ม Show…" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-02.png</code></div></div><figcaption><span class="fnum">ภาพ 6-2</span>หน้าต่าง Export Wallet แถว Output Descriptor และปุ่ม Show…</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-3" data-step="step-6-3"><header class="step-h"><span class="step-no"><small>STEP</small>6.3</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-3"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>คลิก Save PDF...</strong> ที่มุมล่างของหน้าต่าง QR Code</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-03.png" alt="หน้าต่าง QR Code ของ Output Descriptor และปุ่ม Save PDF..." loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-03.png</code></div></div><figcaption><span class="fnum">ภาพ 6-3</span>หน้าต่าง QR Code ของ Output Descriptor และปุ่ม Save PDF...</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-4" data-step="step-6-4"><header class="step-h"><span class="step-no"><small>STEP</small>6.4</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-4"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>บันทึกลง VAULT</strong> ในหน้าต่าง Save ให้เลือกไดรฟ์ VAULT เท่านั้น ห้ามบันทึกลง SHARED เพราะไม่ได้เข้ารหัส ถ้า Flashdrive หลุดไปถึงมือคนอื่น ใครก็เปิดอ่านได้ทันที ตั้งชื่อไฟล์ เช่น multisig-2of3.pdf แล้วคลิก Save</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-04.png" alt="หน้าต่าง Save เลือกไดรฟ์ VAULT และตั้งชื่อไฟล์" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-04.png</code></div></div><figcaption><span class="fnum">ภาพ 6-4</span>หน้าต่าง Save เลือกไดรฟ์ VAULT และตั้งชื่อไฟล์</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-5" data-step="step-6-5"><header class="step-h"><span class="step-no"><small>STEP</small>6.5</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-5"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>กรณี Wallet อยู่บนคอมพิวเตอร์หลักเท่านั้น</strong> (ทางเลือกที่ 1 ของส่วนที่ 3) Windows/macOS เปิด VAULT ไม่ได้ จึงต้องบันทึกผ่าน SHARED ชั่วคราว (ห้ามบันทึกลง Documents, Desktop หรือโฟลเดอร์ที่ซิงก์ขึ้น Cloud) แล้วบูตเข้า Tails ทันที ปลดล็อก VAULT เปิด Files คลิกขวาที่ไฟล์ PDF ใน SHARED <span class="arr">▸</span> Cut แล้วเข้าไปที่ VAULT คลิกขวาในพื้นที่ว่าง <span class="arr">▸</span> Paste ห้ามทิ้งไฟล์ค้างไว้ใน SHARED (ไฟล์ที่ลบจาก Flashdrive ยังอาจกู้คืนได้ ถ้าต้องการล้างร่องรอยให้หมด ให้ Format SHARED แบบเปิด Erase ตามส่วนที่ 11 ของบทความแรก หลังย้ายไฟล์อื่นที่ต้องใช้ออกก่อน)</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-05.png" alt="Files ใน Tails ย้ายไฟล์ PDF จาก SHARED เข้า VAULT" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-05.png</code></div></div><figcaption><span class="fnum">ภาพ 6-5</span>Files ใน Tails ย้ายไฟล์ PDF จาก SHARED เข้า VAULT</figcaption></figure>
+<h4 class="stage"><span class="stage-k">ข</span>เข้ารหัสไฟล์ PDF ด้วย Kleopatra</h4>
+</div></article>
+<article class="step" id="step-6-6" data-step="step-6-6"><header class="step-h"><span class="step-no"><small>STEP</small>6.6</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-6"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>เปิด Kleopatra</strong> กดปุ่ม Super แล้วพิมพ์ Kleopatra คลิกเพื่อเปิดโปรแกรม</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-06.png" alt="ค้นหาและเปิด Kleopatra ใน Tails" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-06.png</code></div></div><figcaption><span class="fnum">ภาพ 6-6</span>ค้นหาและเปิด Kleopatra ใน Tails</figcaption></figure>
+<div class="call call-note"><span class="call-i">ℹ</span><div>หมายเหตุ : ครั้งแรกที่เปิด Kleopatra อาจมีข้อความแนะนำให้สร้าง Certificate (คู่กุญแจ OpenPGP) ให้ข้ามไปได้เลยครับ เพราะเราจะเข้ารหัสด้วย Passphrase ซึ่งไม่ต้องใช้กุญแจ</div></div>
+</div></article>
+<article class="step" id="step-6-7" data-step="step-6-7"><header class="step-h"><span class="step-no"><small>STEP</small>6.7</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-7"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>คลิก Sign/Encrypt…</strong> บนแถบเครื่องมือ แล้วเลือกไฟล์ multisig-2of3.pdf ใน VAULT จากนั้นคลิก Open</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-07.png" alt="ปุ่ม Sign/Encrypt… บนแถบเครื่องมือของ Kleopatra" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-07.png</code></div></div><figcaption><span class="fnum">ภาพ 6-7</span>ปุ่ม Sign/Encrypt… บนแถบเครื่องมือของ Kleopatra</figcaption></figure>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-08.png" alt="เลือกไฟล์ PDF ใน VAULT" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-08.png</code></div></div><figcaption><span class="fnum">ภาพ 6-8</span>เลือกไฟล์ PDF ใน VAULT</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-8" data-step="step-6-8"><header class="step-h"><span class="step-no"><small>STEP</small>6.8</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-8"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>เลือกเฉพาะ Encrypt with password</strong> ในหน้าต่าง Sign/Encrypt Files ให้เอาติ๊กออกจาก Sign as, Encrypt for me และ Encrypt for others แล้วติ๊กเฉพาะ Encrypt with password ส่วน Output ปล่อยตามค่าเดิม (ไฟล์ .gpg จะถูกสร้างใน VAULT ข้างไฟล์ต้นฉบับ) จากนั้นคลิก Encrypt</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-09.png" alt="หน้าต่าง Sign/Encrypt Files ติ๊กเฉพาะ Encrypt with password" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-09.png</code></div></div><figcaption><span class="fnum">ภาพ 6-9</span>หน้าต่าง Sign/Encrypt Files ติ๊กเฉพาะ Encrypt with password</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-9" data-step="step-6-9"><header class="step-h"><span class="step-no"><small>STEP</small>6.9</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-9"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>ตั้ง Passphrase</strong> กรอก Passphrase 2 ครั้ง แนะนำแบบ Diceware 6–7 คำ ห้ามซ้ำกับ Passphrase ของ VAULT และ Wallet Password แล้วคลิก OK จดเก็บ Passphrase ไว้คู่กับสำเนา Descriptor ชั้นที่ 1 (ผู้ที่เจอกระดาษก็เห็น Descriptor อยู่แล้ว จึงไม่เพิ่มความเสี่ยง แต่ถ้าลืม Passphrase ไฟล์บน Cloud จะใช้ไม่ได้ทันที)</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-10.png" alt="หน้าต่างกรอก Passphrase สำหรับเข้ารหัสไฟล์" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-10.png</code></div></div><figcaption><span class="fnum">ภาพ 6-10</span>หน้าต่างกรอก Passphrase สำหรับเข้ารหัสไฟล์</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-10" data-step="step-6-10"><header class="step-h"><span class="step-no"><small>STEP</small>6.10</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-10"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>ตรวจผลการเข้ารหัส</strong> Kleopatra จะแจ้งว่าเข้ารหัสสำเร็จ คลิก Finish ใน VAULT จะมีไฟล์ใหม่ชื่อ multisig-2of3.pdf.gpg อยู่ข้างไฟล์ PDF เดิม</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-11.png" alt="Kleopatra แจ้งว่าเข้ารหัสสำเร็จ และไฟล์ .gpg ใน VAULT" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-11.png</code></div></div><figcaption><span class="fnum">ภาพ 6-11</span>Kleopatra แจ้งว่าเข้ารหัสสำเร็จ และไฟล์ .gpg ใน VAULT</figcaption></figure>
+<h4 class="stage"><span class="stage-k">ค</span>ทดสอบถอดรหัสก่อนอัปโหลด</h4>
+</div></article>
+<article class="step" id="step-6-11" data-step="step-6-11"><header class="step-h"><span class="step-no"><small>STEP</small>6.11</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-11"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>ปิดเครื่องแล้วบูต Tails ใหม่</strong> เพราะ Tails จะจำ Passphrase ไว้ชั่วคราวระหว่างการใช้งาน ถ้าทดสอบทันที อาจถอดรหัสได้โดยไม่ถามรหัส ทำให้ไม่รู้ว่าจด Passphrase ไว้ถูกต้องหรือไม่</p>
+</div></article>
+<article class="step" id="step-6-12" data-step="step-6-12"><header class="step-h"><span class="step-no"><small>STEP</small>6.12</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-12"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>คลิก Decrypt/Verify…</strong> ใน Kleopatra เลือกไฟล์ multisig-2of3.pdf.gpg แล้วกรอก Passphrase ตามที่จดไว้</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-12.png" alt="ปุ่ม Decrypt/Verify… และหน้าต่างกรอก Passphrase" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-12.png</code></div></div><figcaption><span class="fnum">ภาพ 6-12</span>ปุ่ม Decrypt/Verify… และหน้าต่างกรอก Passphrase</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-13" data-step="step-6-13"><header class="step-h"><span class="step-no"><small>STEP</small>6.13</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-13"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>บันทึกไฟล์ทดสอบ</strong> สร้างโฟลเดอร์ชื่อ test ใน VAULT ก่อน แล้วในหน้าต่าง Decrypt/Verify Files เปลี่ยน Output folder เป็น <code>VAULT/test</code> คลิก Save All แล้วเปิดไฟล์ PDF ที่ได้ ตรวจว่า QR Code และข้อความ Descriptor ครบถ้วน จากนั้นลบโฟลเดอร์ test ทิ้ง</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-13.png" alt="หน้าต่าง Decrypt/Verify Files กำหนด Output folder และคลิก Save All" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-13.png</code></div></div><figcaption><span class="fnum">ภาพ 6-13</span>หน้าต่าง Decrypt/Verify Files กำหนด Output folder และคลิก Save All</figcaption></figure>
+<h4 class="stage"><span class="stage-k">ง</span>นำไฟล์ขึ้น Cloud</h4>
+</div></article>
+<article class="step" id="step-6-14" data-step="step-6-14"><header class="step-h"><span class="step-no"><small>STEP</small>6.14</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-14"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>คัดลอกและเปลี่ยนชื่อไฟล์</strong> ใน Files คลิกขวาที่ไฟล์ multisig-2of3.pdf.gpg <span class="arr">▸</span> Copy แล้ววาง (Paste) ใน SHARED จากนั้นคลิกขวา <span class="arr">▸</span> Rename ตั้งชื่อที่ไม่บอกเนื้อหา เช่น backup-2026.gpg แล้ว Power Off Tails</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-14.png" alt="คัดลอกไฟล์ .gpg ไป SHARED และเปลี่ยนชื่อเป็น backup-2026.gpg" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-14.png</code></div></div><figcaption><span class="fnum">ภาพ 6-14</span>คัดลอกไฟล์ .gpg ไป SHARED และเปลี่ยนชื่อเป็น backup-2026.gpg</figcaption></figure>
+</div></article>
+<article class="step" id="step-6-15" data-step="step-6-15"><header class="step-h"><span class="step-no"><small>STEP</small>6.15</span><label class="mark" title="ทำขั้นตอนนี้เสร็จแล้ว"><input type="checkbox" data-key="step-6-15"><span class="box"></span><span class="done-t">ทำแล้ว</span></label></header><div class="step-b"><p><strong>อัปโหลดขึ้น Cloud</strong> บนคอมพิวเตอร์หลัก เปิดไดรฟ์ SHARED แล้วอัปโหลดไฟล์ backup-2026.gpg ขึ้น Cloud ที่ใช้ (Google Drive, iCloud, OneDrive ฯลฯ) เมื่อเสร็จแล้วลบไฟล์ออกจาก SHARED</p>
+<figure class="fig"><div class="fig-frame"><img src="Pix-Multisig/06-15.png" alt="อัปโหลดไฟล์ backup-2026.gpg ขึ้น Cloud" loading="lazy" decoding="async"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพประกอบ</span><code>Pix-Multisig/06-15.png</code></div></div><figcaption><span class="fnum">ภาพ 6-15</span>อัปโหลดไฟล์ backup-2026.gpg ขึ้น Cloud</figcaption></figure>
+<div class="call call-note"><span class="call-i">ℹ</span><div>หมายเหตุ : เมื่อต้องการกู้คืน ให้ดาวน์โหลดไฟล์ .gpg จาก Cloud แล้วถอดรหัสด้วย Kleopatra บน Tails ตามขั้นตอนที่ 6.12–6.13 (บนคอมพิวเตอร์ทั่วไปใช้ Gpg4win บน Windows หรือ GPG Suite บน macOS ได้เช่นกัน แต่ไฟล์ที่ถอดรหัสแล้วจะอยู่บนเครื่องที่ต่ออินเทอร์เน็ต)</div></div>
+<details class="adv"><summary><span>⌨</span> ทางเลือกสำหรับผู้ที่ถนัด Terminal <small>(ไม่บังคับ)</small></summary><p>ใช้คำสั่ง gpg ซึ่งมีใน Tails เช่นกัน และกำหนดให้เข้ารหัสด้วย AES-256 ได้ชัดเจน (เผื่ออนาคตด้าน Quantum Computer) ตัวอย่างคำสั่ง (ปรับชื่อไฟล์ให้ตรงกับของจริง) ระบบจะถาม Passphrase 2 ครั้ง</p>
+<div class="cmd"><pre><code>gpg --symmetric --cipher-algo AES256 -o /media/amnesia/SHARED/backup-2026.gpg /media/amnesia/VAULT/multisig-2of3.pdf</code></pre><button class="copy" data-copy="gpg --symmetric --cipher-algo AES256 -o /media/amnesia/SHARED/backup-2026.gpg /media/amnesia/VAULT/multisig-2of3.pdf" title="คัดลอกคำสั่ง" aria-label="คัดลอกคำสั่ง">⧉</button></div>
+<p>ถอดรหัสด้วยคำสั่ง <code>gpg -d -o ชื่อไฟล์.pdf backup-2026.gpg</code> หรือเปิดไฟล์ด้วย Kleopatra / Gpg4win / GPG Suite ก็ได้ครับ</p>
+</details>
+<div class="call call-know" role="note"><span class="call-i">⚠</span><div><div class="know-t"><strong>ห้ามปล่อยให้ Output Descriptor หรือ xpub หลุดสู่อินเทอร์เน็ตแบบไม่เข้ารหัส</strong></div>
+<p>ห้ามถ่ายภาพ QR Code ด้วยกล้องมือถือ ห้ามส่งทางแชตหรืออีเมล ห้ามบันทึกลงโฟลเดอร์ที่ซิงก์ขึ้น Cloud อัตโนมัติ (OneDrive, iCloud Drive, Google Drive) และห้ามนำไปกรอกในเว็บหรือแอปติดตามพอร์ต เพราะนอกจากจะเปิดเผยยอดเงินแล้ว ยังเปิดเผย Public Key ของทุก Address ซึ่งอาจถูกใช้คำนวณหา Private Key ได้ หาก Quantum Computer พัฒนาไปถึงขั้นนั้นในอนาคต</p>
+</div></div>
+<hr class="div">
+</div></article>
+</div>
+</section>
+<section class="part" id="outro" data-part="outro"><header class="part-h"><div class="part-tag">DEBRIEF</div><h2>บทส่งท้าย</h2></header>
+<p>ถึงตรงนี้ผู้เขียนหวังว่าท่านผู้อ่านจะเห็นภาพแล้วว่า Multisig ไม่ได้ยากเกินกว่าที่จะทำเองได้ครับ หัวใจสำคัญมีเพียง 3 ข้อ คือ <strong>แยกสร้าง แยกเก็บ และห้ามลืม Output Descriptor (พิมพ์เขียวของ Wallet)</strong> ส่วนจะเลือกแบบไหน ก็ขึ้นอยู่กับงบประมาณ ความถี่ในการโอนออก และระดับความมั่นใจของแต่ละท่าน</p>
+<p>บทเรียนจากปี 2026 ทำให้ผู้เขียนเชื่อมากขึ้นว่า ความปลอดภัยที่แท้จริงไม่ได้มาจากอุปกรณ์ที่แพงที่สุด แต่มาจากการไม่ฝากความเชื่อใจทั้งหมดไว้ที่จุดเดียว และจากการตรวจสอบทุกอย่างด้วยตนเอง Don&#x27;t Trust, Verify.</p>
+<p>หากมีรายละเอียดส่วนไหนที่ไม่ชัดเจน หรือไม่ครอบคลุม สามารถ DM มาหาผู้เขียน หรือคอมเมนต์ไว้ในบทความนี้ได้เลยครับ พบกันใหม่ในบทความหน้า สวัสดีครับ ^_^</p>
+</section>
+
+    <section class="author" id="author">
+<div class="author-in">
+<div class="author-txt"><div class="part-tag">PILOT PROFILE</div>
+<h3>Chollatis Maneewong - Korat Bitcoiner ^_^</h3>
+<p>แรกเริ่มเดิมทีก็เข้ามาศึกษาตลาดของ Cryptocurrency เหมือนคนอื่น ๆ เค้าแหละครับ เข้ามาเพื่อที่สนใจหากำไรไปเรื่อย ๆ แต่แล้วเมื่อได้เริ่มต้นฟังคลิปของอาจารย์ตั๊มย้อนหลัง <a href="https://www.youtube.com/watch?v=9XLDTDczXqo" target="_blank" rel="noopener">Bitcoin Talk #51 : Welcome welcome! (05/01/2021)</a> เมื่อช่วงต้นปี 2022 หลังจากนั้นผมก็ได้ตกลงไปในหลุมกระต่ายเรียบร้อย และยังคงหาเวลาว่างเพื่อศึกษาต่อมาเรื่อย ๆ และอยากบอกทุกคนว่า “ยิ่งรู้จัก ยิ่งรักเธอ”</p>
+<div class="tip"><span class="tip-k">⚡ ช่องทางรับสินน้ำใจ (Lightning)</span>
+<span class="fp"><code>chontit@getalby.com</code><button class="copy" data-copy="chontit@getalby.com" title="คัดลอก" aria-label="คัดลอก Lightning Address">⧉</button></span></div>
+<p class="motto">Don't Trust, Verify.</p></div>
+<figure class="fig qr"><div class="fig-frame"><img src="Pix/tip-qr.png" alt="QR Code Lightning Address chontit@getalby.com" loading="lazy"><div class="ph"><span class="ph-ico">◱</span><span>รอภาพ QR</span><code>Pix/tip-qr.png</code></div></div><figcaption>⚡ สแกนด้วย Lightning Wallet</figcaption></figure>
+</div></section>
+    <footer class="foot">© 2026 Chollatis Maneewong · Korat Bitcoiner · learning.chontit.win<br>เนื้อหานี้เพื่อการศึกษา โปรดศึกษาและประเมินความเสี่ยงด้วยตนเองก่อนลงมือทำกับเงินจริง</footer>
+  </div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ภาพขยาย"><button class="btn x" aria-label="ปิด">✕</button><img alt=""><p></p></div>
+<button id="totop" aria-label="กลับขึ้นด้านบน">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY='msig2026:progress', FKEY='tmsf2026:fs', PKEY='msig2026:path';
+  var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+             set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var done=store.get(KEY,{});
+
+  /* ---------- toast ---------- */
+  var toastT; function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},1600)}
+
+  /* ---------- progress ---------- */
+  var allSteps=$$('.step'), steps=allSteps, path=String(store.get(PKEY,'0'));
+  function scope(){ return path==='0'?allSteps:allSteps.filter(function(s){var p=s.closest('section.part');return p&&(!p.dataset.path||p.dataset.path===path)}) }
+  function refresh(){
+    steps=scope();
+    var total=steps.length,n=0;
+    allSteps.forEach(function(s){s.classList.toggle('done',!!done[s.dataset.step])});
+    steps.forEach(function(s){if(done[s.dataset.step])n++});
+    $('#totN').textContent=total;
+    var pct=total?Math.round(n/total*100):0;
+    $$('[data-ring]').forEach(function(r){r.style.setProperty('--p',pct);r.dataset.v=pct+'%'});
+    $('#doneN').textContent=n;
+    $$('section.part').forEach(function(sec){
+      var ss=$$('.step',sec); if(!ss.length) return;
+      var d=ss.filter(function(s){return done[s.dataset.step]}).length, id=sec.id, lab=d+'/'+ss.length;
+      var full=d===ss.length;
+      $$('[data-count="'+id+'"],[data-prog-mini="'+id+'"]').forEach(function(el){el.textContent=(full?'✓ ':'')+lab;el.classList.toggle('full',full)});
+      var pp=$('[data-prog="'+id+'"]',sec); if(pp) pp.textContent='· '+lab+' ขั้นตอน';
+    });
+  }
+  $$('input[type=checkbox][data-key]').forEach(function(cb){
+    cb.checked=!!done[cb.dataset.key];
+    cb.addEventListener('change',function(){
+      if(cb.checked) done[cb.dataset.key]=1; else delete done[cb.dataset.key];
+      store.set(KEY,done); refresh();
+      if(cb.checked && cb.closest('.step')){ if(steps.every(function(s){return done[s.dataset.step]})) toast('🎉 Mission complete! Multisig พร้อมใช้งาน'); }
+    });
+  });
+  function setPath(p,user){
+    path=String(p); document.body.dataset.path=path; store.set(PKEY,path);
+    $$('[data-path-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pathSet===path?'true':'false')});
+    $$('.toc li.t1[data-path]').forEach(function(li){li.classList.toggle('off',path!=='0'&&li.dataset.path!==path)});
+    $$('section.part[data-path]').forEach(function(sec){sec.classList.toggle('off',path!=='0'&&sec.dataset.path!==path)});
+    refresh();
+    if(user) toast(path==='0'?'แสดงทุกแนวทาง':'เลือกแนวทางที่ '+path+' แล้ว · นับความคืบหน้าเฉพาะแนวทางนี้');
+  }
+  $$('[data-path-set]').forEach(function(b){b.addEventListener('click',function(){setPath(b.dataset.pathSet,true)})});
+  setPath(path,false);
+
+  function resume(e){
+    if(e) e.preventDefault();
+    var next=steps.filter(function(s){return !done[s.dataset.step]})[0];
+    closeNav();
+    if(!next){toast('ทำครบทุกขั้นตอนแล้ว ✓');return}
+    goTo(next);
+    next.classList.add('flash'); setTimeout(function(){next.classList.remove('flash')},1800);
+  }
+  $('#resumeBtn').addEventListener('click',resume);
+  $('#resumeHero').addEventListener('click',resume);
+
+  var rb=$('#resetBtn'),rbT;
+  rb.addEventListener('click',function(){
+    if(rb.dataset.arm){done={};store.set(KEY,done);$$('input[data-key]').forEach(function(c){c.checked=false});refresh();
+      rb.textContent='↺ รีเซ็ต';delete rb.dataset.arm;toast('ล้างความคืบหน้าแล้ว');return}
+    rb.dataset.arm=1;rb.textContent='ยืนยัน?';clearTimeout(rbT);
+    rbT=setTimeout(function(){delete rb.dataset.arm;rb.textContent='↺ รีเซ็ต'},3000);
+  });
+
+  /* ---------- font size ---------- */
+  var fs=store.get(FKEY,0);
+  function applyFs(){document.documentElement.style.setProperty('--fs',(window.innerWidth<=720?16:17)+fs+'px')}
+  applyFs(); window.addEventListener('resize',applyFs);
+  $$('[data-fs]').forEach(function(b){b.addEventListener('click',function(){fs=Math.max(-2,Math.min(5,fs+ +b.dataset.fs));store.set(FKEY,fs);applyFs()})});
+
+  /* ---------- precise anchor scrolling (corrects for lazy images loading mid-scroll) ---------- */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav={t:null,until:0,last:-1,stable:0};
+  function padTop(){return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0}
+  function anchorOf(el){return (el.matches&&el.matches('section.part,.author,.intro')&&el.firstElementChild)||el}
+  function targetY(el){return Math.max(0,anchorOf(el).getBoundingClientRect().top+window.scrollY-padTop())}
+  function goTo(el,push){
+    if(!el) return;
+    if(push && el.id){try{history.pushState(null,'','#'+el.id)}catch(e){}}
+    nav.t=el; nav.until=Date.now()+4000; nav.last=-1; nav.stable=0;
+    window.scrollTo({top:targetY(el),behavior:reduce?'auto':'smooth'});
+    clearInterval(nav.iv);
+    nav.iv=setInterval(function(){
+      if(!nav.t||Date.now()>nav.until){clearInterval(nav.iv);nav.t=null;return}
+      var y=window.scrollY;
+      if(Math.abs(y-nav.last)<1){nav.stable++}else{nav.stable=0}
+      nav.last=y;
+      var drift=anchorOf(nav.t).getBoundingClientRect().top-padTop();
+      if(nav.stable>=2 && Math.abs(drift)>3){window.scrollTo({top:targetY(nav.t),behavior:'auto'});nav.stable=0}
+    },120);
+  }
+  function cancelNav(){nav.t=null}
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,function(e){
+    if(ev==='mousedown'&&e.target.closest&&e.target.closest('a[href^="#"]')) return; cancelNav()},{passive:true})});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    e.preventDefault(); goTo(el,true);
+  });
+  window.addEventListener('load',function(){ if(location.hash){var el=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(el) goTo(el)} });
+
+  /* ---------- theme ---------- */
+  var TKEY='tmsf2026:theme', root=document.documentElement, meta=$('meta[name="theme-color"]');
+  function applyTheme(t){
+    root.setAttribute('data-theme',t);
+    var hi=document.getElementById('heroImg'); if(hi){var ns=hi.getAttribute(t==='light'?'data-light':'data-dark'); if(hi.getAttribute('src')!==ns) hi.setAttribute('src',ns);}
+    if(meta) meta.setAttribute('content',t==='light'?'#f3f6fb':'#050c16');
+    $$('[data-theme-toggle]').forEach(function(b){
+      b.setAttribute('aria-pressed',t==='light'?'true':'false');
+      b.title=t==='light'?'เปลี่ยนเป็นธีมมืด':'เปลี่ยนเป็นธีมสว่าง';
+      var l=$('.tl',b); if(l) l.textContent=t==='light'?'ธีมมืด':'ธีมสว่าง';
+    });
+  }
+  applyTheme(root.getAttribute('data-theme')==='light'?'light':'dark');
+  $$('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='light'?'dark':'light'; applyTheme(t); store.set(TKEY,t);
+  })});
+
+  /* ---------- drawer ---------- */
+  var body=document.body, mb=$('#menuBtn');
+  function closeNav(){body.classList.remove('nav-open');mb.setAttribute('aria-expanded','false')}
+  mb.addEventListener('click',function(){var o=body.classList.toggle('nav-open');mb.setAttribute('aria-expanded',o?'true':'false')});
+  $('#scrim').addEventListener('click',closeNav);
+  $$('.toc a').forEach(function(a){a.addEventListener('click',closeNav)});
+
+  /* ---------- scrollspy ---------- */
+  var tocItems={}; $$('.toc li.t1').forEach(function(li){var a=$('a',li);tocItems[a.getAttribute('href').slice(1)]=li});
+  var subLinks={}; $$('.toc .t2 a').forEach(function(a){subLinks[a.getAttribute('href').slice(1)]=a});
+  var topSec=$('#topSec'), curPart=null;
+  var targets=$$('#intro,section.part,#author');
+  var subs=$$('.sub[id]');
+  function spy(){
+    var y=window.scrollY+120, cp=null, cs=null;
+    targets.forEach(function(t){if(t.offsetTop<=y) cp=t});
+    subs.forEach(function(t){if(t.offsetTop<=y && cp && cp.contains(t)) cs=t});
+    if(cp!==curPart){
+      curPart=cp;
+      $$('.toc li.active').forEach(function(l){l.classList.remove('active')});
+      if(cp && tocItems[cp.id]){var li=tocItems[cp.id];li.classList.add('active');
+        var side=$('.toc'); var r=li.getBoundingClientRect(), sr=side.getBoundingClientRect();
+        if(r.top<sr.top||r.bottom>sr.bottom) side.scrollTop+=r.top-sr.top-60;}
+      var tag=cp?$('.part-tag',cp):null; topSec.textContent=tag?tag.textContent:'MISSION BRIEF';
+    }
+    $$('.toc .t2 a.active').forEach(function(a){a.classList.remove('active')});
+    if(cs && subLinks[cs.id]) subLinks[cs.id].classList.add('active');
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    $('#readbar').style.width=(h>0?window.scrollY/h*100:0)+'%';
+    $('#totop').classList.toggle('on',window.scrollY>800);
+  }
+  var ticking=false; window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){spy();ticking=false})}},{passive:true});
+  window.addEventListener('load',spy); spy();
+  $('#totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  /* ---------- images: missing placeholder + lightbox ---------- */
+  $$('.fig img').forEach(function(img){
+    function miss(){img.closest('.fig').classList.add('missing')}
+    img.addEventListener('error',miss);
+    if(img.complete && img.naturalWidth===0 && img.getAttribute('src')) miss();
+  });
+  var lb=$('#lb');
+  function openLb(img){var cap=img.closest('figure');$('img',lb).classList.toggle('qr-lb',!!img.closest('.qr'));$('img',lb).src=img.currentSrc||img.src;$('img',lb).alt=img.alt;
+    $('p',lb).textContent=cap&&$('figcaption',cap)?$('figcaption',cap).textContent:img.alt;lb.classList.add('on');$('.x',lb).focus()}
+  $$('.fig img').forEach(function(img){img.addEventListener('click',function(){openLb(img)})});
+  lb.addEventListener('click',function(){lb.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('on');closeNav()}});
+
+  /* ---------- copy ---------- */
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy');res()}catch(e){rej(e)}document.body.removeChild(ta)});
+  }
+  $$('.copy').forEach(function(b){b.addEventListener('click',function(){
+    copyText(b.dataset.copy).then(function(){b.classList.add('ok');b.textContent='✓';toast('คัดลอกแล้ว');
+      setTimeout(function(){b.classList.remove('ok');b.textContent='⧉'},1400)},function(){toast('คัดลอกไม่สำเร็จ')});
+  })});
+})();
+</script>
+</body>
+</html>
